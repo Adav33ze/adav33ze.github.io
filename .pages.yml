@@ -1,305 +1,470 @@
 media:
-  input: public/images/portfolio
-  output: images/portfolio
-  url: https://adav33ze.com
+  - name: portfolio_media
+    label: Portfolio media
+    input: public/images/portfolio
+    output: /images/portfolio
+    categories: [image, video]
+    rename: safe
+  - name: site_images
+    label: Site images
+    input: public/images
+    output: /images
+    categories: [image]
+    rename: safe
+
+settings:
+  content:
+    merge: true
 
 content:
-  - name: hero
-    label: Homepage Hero
-    type: file
-    path: data/hero.json
-    format: json
-    fields:
-      - name: mode
-        label: Hero Mode
-        type: select
-        default: single
-        required: true
-        options:
-          - label: Single Image
-            value: single
-          - label: Slideshow
-            value: slideshow
-          - label: Video
-            value: video
-      - name: image
-        label: Single Image (used when mode is Single Image)
-        type: image
-      - name: alt
-        label: Single Image Alt Text
-        type: string
-      - name: video
-        label: Video (used when mode is Video)
+  - name: homepage
+    label: Homepage
+    type: group
+    items:
+      - name: hero
+        label: Hero
         type: file
-        options:
-          accept: "video/mp4,video/webm,video/quicktime"
-          input: public/videos/hero
-          output: videos/hero
-      - name: videoPoster
-        label: "Video Poster / Fallback Image (shown while video loads, or on unsupported devices)"
-        type: image
-      - name: videoAlt
-        label: Video Alt / Description Text
-        type: string
-      - name: slides
-        label: Slideshow Slides (used when mode is Slideshow)
-        type: object
-        list: true
+        path: data/hero.json
+        format: json
+        operations:
+          delete: false
         fields:
-          - name: mediaType
-            label: Slide Type
+          - name: mode
+            label: Media style
             type: select
+            required: true
+            default: single
+            description: Choose which media appears behind the homepage introduction.
             options:
-              - label: Image
-                value: image
-              - label: Video
-                value: video
+              values:
+                - name: single
+                  label: Single image
+                - name: slideshow
+                  label: Image slideshow
+                - name: video
+                  label: Video
           - name: image
-            label: "Image (used when Slide Type is Image)"
+            label: Main image
             type: image
-          - name: video
-            label: "Video (used when Slide Type is Video)"
-            type: file
+            required: true
+            description: Used for Single image mode and as a fallback if video cannot play.
             options:
-              accept: "video/mp4,video/webm,video/quicktime"
-              input: public/videos/hero
-              output: videos/hero
-          - name: videoPoster
-            label: "Video Poster (used when Slide Type is Video)"
-            type: image
+              media: portfolio_media
+              categories: [image]
           - name: alt
-            label: Alt / Description Text
+            label: Main image description
             type: string
+            required: true
+            description: Briefly describe the visible project for screen readers and search engines.
+          - name: video
+            label: Hero video
+            type: file
+            description: Used only when Media style is Video.
+            options:
+              media: portfolio_media
+              categories: [video]
+              extensions: [mp4, webm, mov]
+          - name: videoPoster
+            label: Video poster image
+            type: image
+            description: Shown while the hero video loads. Falls back to Main image when empty.
+            options:
+              media: portfolio_media
+              categories: [image]
+          - name: subheadline
+            label: Definition
+            type: string
+            description: The short italic definition below “adavize”. Defaults to “bringer of fortune.”
+          - name: body
+            label: Supporting text
+            type: text
+            description: Optional short introduction beneath the definition.
+          - name: location
+            label: Location line
+            type: string
+            description: Optional location or availability line.
+          - name: slides
+            label: Slideshow images
+            type: object
+            list:
+              collapsible:
+                collapsed: true
+                summary: "{alt}"
+            description: Used only when Media style is Image slideshow. Add at least two images.
+            fields:
+              - name: image
+                label: Image
+                type: image
+                required: true
+                options:
+                  media: portfolio_media
+                  categories: [image]
+              - name: alt
+                label: Image description
+                type: string
+                required: true
 
-  - name: profile
-    label: Profile Image
-    type: file
-    path: data/profile.json
-    format: json
-    fields:
-      - name: image
-        label: Profile Photo
-        type: image
-      - name: alt
-        label: Image Alt Text
-        type: string
+      - name: profile
+        label: Profile image
+        type: file
+        path: data/profile.json
+        format: json
+        operations:
+          delete: false
+        fields:
+          - name: image
+            label: Profile photo
+            type: image
+            required: true
+            options:
+              media: site_images
+              categories: [image]
+          - name: alt
+            label: Photo description
+            type: string
+            required: true
+            description: Identify Abdulrahman and his profession for screen readers and search engines.
+
+      - name: testimonials
+        label: Testimonials
+        type: file
+        path: data/testimonials.json
+        format: json
+        operations:
+          delete: false
+        fields:
+          - name: testimonials
+            label: Testimonials
+            type: object
+            list:
+              collapsible:
+                collapsed: true
+                summary: "{name} — {title}"
+            fields:
+              - name: quote
+                label: Quote
+                type: text
+                required: true
+              - name: name
+                label: Client name
+                type: string
+                required: true
+              - name: title
+                label: Project or role
+                type: string
+                required: true
+                description: For example, “Villa QAG, Abuja”.
+              - name: year
+                label: Year
+                type: string
+                required: true
+                pattern:
+                  regex: '^(19|20)\d{2}$'
+                  message: Enter a four-digit year, for example 2025.
 
   - name: portfolio
-    label: Portfolio Projects
+    label: Portfolio projects
     type: file
     path: data/portfolio.json
     format: json
+    operations:
+      delete: false
     fields:
       - name: projects
         label: Projects
         type: object
-        list: true
+        list:
+          min: 1
+          collapsible:
+            collapsed: true
+            summary: "{title} — {location}"
+        description: Order controls the homepage selection and previous/next project navigation.
         fields:
           - name: title
-            label: Project Title
+            label: Project title
             type: string
+            required: true
           - name: slug
-            label: URL Slug (e.g. villa-qag-jabi-lake)
+            label: URL slug
             type: string
+            required: true
+            description: Lowercase letters, numbers, and hyphens only. Changing this changes the project URL.
+            pattern:
+              regex: '^[a-z0-9]+(?:-[a-z0-9]+)*$'
+              message: Use lowercase letters, numbers, and single hyphens only.
           - name: category
-            label: Category
+            label: Project type
             type: string
+            required: true
           - name: location
             label: Location
             type: string
-          - name: image
-            label: Cover Image
-            type: image
-          - name: alt_text
-            label: Cover Image Alt Text (SEO)
+            required: true
+          - name: year
+            label: Year
             type: string
+            description: Optional. Shown in the project details when provided.
+            pattern:
+              regex: '^(19|20)\d{2}$'
+              message: Enter a four-digit year, for example 2025.
+          - name: image
+            label: Cover image
+            type: image
+            required: true
+            options:
+              media: portfolio_media
+              categories: [image]
+          - name: alt_text
+            label: Cover image description
+            type: string
+            required: true
+            description: Describe the project image itself, not only the project title.
           - name: description
-            label: Short Description
+            label: Project summary
             type: text
+            required: true
+            description: A concise overview used on cards and in search previews.
           - name: write_up
-            label: Project Write-up (shown on project page)
-            type: text
+            label: Design narrative
+            type: rich-text
+            description: Optional long-form story shown on the project page. Markdown is supported.
+            options:
+              format: markdown
+              media: false
           - name: gallery
-            label: Gallery (Images & Videos)
+            label: Project gallery
             type: object
-            list: true
+            list:
+              collapsible:
+                collapsed: true
+                summary: "{alt_text}"
             fields:
-              - name: mediaType
-                label: Media Type
-                type: select
-                options:
-                  - label: Image
-                    value: image
-                  - label: Video
-                    value: video
               - name: image
-                label: "Image (used when Media Type is Image)"
+                label: Image
                 type: image
-              - name: video
-                label: "Video (used when Media Type is Video, e.g. walkthrough animations)"
-                type: file
+                required: true
                 options:
-                  accept: "video/mp4,video/webm,video/quicktime"
-                  input: public/videos/portfolio
-                  output: videos/portfolio
-              - name: videoPoster
-                label: "Video Poster / Thumbnail (used when Media Type is Video)"
-                type: image
+                  media: portfolio_media
+                  categories: [image]
               - name: alt_text
-                label: Alt Text (SEO)
+                label: Image description
                 type: string
+                required: true
 
-  - name: blog
-    label: Journal Posts
+  - name: journal
+    label: Journal
     type: file
     path: data/blog.json
     format: json
+    operations:
+      delete: false
     fields:
       - name: posts
         label: Posts
         type: object
-        list: true
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{title} — {date}"
+        description: Posts are displayed newest first, regardless of their order here.
         fields:
           - name: title
-            label: Post Title
+            label: Post title
             type: string
+            required: true
           - name: slug
-            label: URL Slug (e.g. designing-for-abujas-climate)
+            label: URL slug
             type: string
+            required: true
+            description: Lowercase letters, numbers, and hyphens only. Changing this changes the post URL.
+            pattern:
+              regex: '^[a-z0-9]+(?:-[a-z0-9]+)*$'
+              message: Use lowercase letters, numbers, and single hyphens only.
           - name: date
-            label: Display Date (e.g. Jun 2026)
-            type: string
+            label: Publication date
+            type: date
+            required: true
+            options:
+              format: yyyy-MM-dd
           - name: excerpt
-            label: Short Excerpt (shown in journal list)
+            label: Excerpt
             type: text
+            required: true
+            description: A short summary shown on the homepage, journal list, and search previews.
           - name: body
-            label: Post Body (separate paragraphs with a blank line)
-            type: text
+            label: Article
+            type: rich-text
+            required: true
+            options:
+              format: markdown
+              media: portfolio_media
+              switcher: true
 
-  - name: testimonials
-    label: Testimonials
-    type: file
-    path: data/testimonials.json
-    format: json
-    fields:
-      - name: testimonials
-        label: Testimonials
-        type: object
-        list: true
+  - name: pricing
+    label: Services & pricing
+    type: group
+    items:
+      - name: services
+        label: Design services
+        type: file
+        path: data/services.json
+        format: json
+        operations:
+          delete: false
         fields:
-          - name: quote
-            label: Quote
-            type: text
-          - name: name
-            label: Client Name
-            type: string
-          - name: title
-            label: Project / Role (e.g. Villa QAG, Abuja)
-            type: string
-          - name: year
-            label: Year (e.g. 2024)
-            type: string
+          - name: services
+            label: Services
+            type: object
+            list:
+              min: 1
+              collapsible:
+                collapsed: true
+                summary: "{title}"
+            fields:
+              - name: title
+                label: Service name
+                type: string
+                required: true
+              - name: description
+                label: Description
+                type: text
+                required: true
 
-# Add these three entries to the `content:` list in your .pages.yml,
-# alongside hero/profile/portfolio/blog/testimonials.
+      - name: rendering_packages
+        label: Rendering packages
+        type: file
+        path: data/rendering-packages.json
+        format: json
+        operations:
+          delete: false
+        fields:
+          - name: heroImage
+            label: Header image
+            type: image
+            description: Optional wide image shown below the pricing page introduction.
+            options:
+              media: portfolio_media
+              categories: [image]
+          - name: heroImageAlt
+            label: Header image description
+            type: string
+            description: Required for accessibility when a header image is selected.
+          - name: categories
+            label: Render categories
+            type: object
+            list:
+              min: 1
+              collapsible:
+                collapsed: true
+                summary: "{label}"
+            fields:
+              - name: id
+                label: Internal ID
+                type: string
+                required: true
+                description: Lowercase letters, numbers, and hyphens only. Used internally, not displayed.
+                pattern:
+                  regex: '^[a-z0-9]+(?:-[a-z0-9]+)*$'
+                  message: Use lowercase letters, numbers, and single hyphens only.
+              - name: label
+                label: Display name
+                type: string
+                required: true
+              - name: image
+                label: Category image
+                type: image
+                description: Optional wide image shown above this category's packages.
+                options:
+                  media: portfolio_media
+                  categories: [image]
+              - name: imageAlt
+                label: Category image description
+                type: string
+                description: Required for accessibility when a category image is selected.
+              - name: tiers
+                label: Packages
+                type: object
+                list:
+                  min: 1
+                  collapsible:
+                    collapsed: true
+                    summary: "{name} — ${price}"
+                fields:
+                  - name: name
+                    label: Package name
+                    type: string
+                    required: true
+                  - name: renderCount
+                    label: Number of renders
+                    type: number
+                    required: true
+                  - name: bestFor
+                    label: Best for
+                    type: text
+                    required: true
+                  - name: turnaround
+                    label: Turnaround
+                    type: string
+                    required: true
+                    description: For example, “2–3 days”.
+                  - name: price
+                    label: Price in USD
+                    type: number
+                    required: true
+                    description: The Naira estimate is calculated automatically on the website.
+                  - name: revisionsIncluded
+                    label: Included revisions
+                    type: number
+                    required: true
+          - name: addOns
+            label: Add-ons
+            type: object
+            list:
+              collapsible:
+                collapsed: true
+                summary: "{label} — ${amountUsd}"
+            fields:
+              - name: label
+                label: Add-on name
+                type: string
+                required: true
+              - name: amountUsd
+                label: Price in USD
+                type: number
+                required: true
+              - name: isDelta
+                label: Show as an additional charge
+                type: boolean
+                default: true
+                description: Adds a “+” before the displayed price.
 
   - name: contact
-    label: Contact Details
+    label: Contact details
     type: file
     path: data/contact.json
     format: json
+    operations:
+      delete: false
     fields:
       - name: email
-        label: Email
+        label: Email address
         type: string
+        required: true
+        pattern:
+          regex: '^[^\s@]+@[^\s@]+\.[^\s@]+$'
+          message: Enter a valid email address.
       - name: whatsappNumber
-        label: "WhatsApp Number (digits only, with country code, e.g. 2348065506222)"
+        label: WhatsApp number
         type: string
+        required: true
+        description: Include the country code and digits only, for example 2348065506222.
+        pattern:
+          regex: '^\d{7,15}$'
+          message: Use 7–15 digits, including the country code, with no spaces or + sign.
       - name: telegramUsername
-        label: "Telegram Username (no @)"
+        label: Telegram username
         type: string
-
-  - name: services
-    label: Services (Pricing Page)
-    type: file
-    path: data/services.json
-    format: json
-    fields:
-      - name: services
-        label: Services
-        type: object
-        list: true
-        fields:
-          - name: title
-            label: Title
-            type: string
-          - name: description
-            label: Description
-            type: text
-
-  - name: rendering-packages
-    label: Rendering Packages
-    type: file
-    path: data/rendering-packages.json
-    format: json
-    fields:
-      - name: heroImage
-        label: Header Image
-        type: image
-      - name: heroImageAlt
-        label: Header Image Alt Text (SEO)
-        type: string
-      - name: categories
-        label: Categories (e.g. Interior, Exterior)
-        type: object
-        list: true
-        fields:
-          - name: id
-            label: "ID (short, no spaces, e.g. interior)"
-            type: string
-          - name: label
-            label: "Display Label (e.g. Interior Renders)"
-            type: string
-          - name: image
-            label: Category Image
-            type: image
-          - name: imageAlt
-            label: Category Image Alt Text (SEO)
-            type: string
-          - name: tiers
-            label: Tiers (prices in USD — NGN is calculated automatically)
-            type: object
-            list: true
-            fields:
-              - name: name
-                label: Tier Name
-                type: string
-              - name: renderCount
-                label: Number of Renders
-                type: number
-              - name: bestFor
-                label: Best For
-                type: string
-              - name: turnaround
-                label: Turnaround (e.g. 2–3 days)
-                type: string
-              - name: price
-                label: Price in USD
-                type: number
-              - name: revisionsIncluded
-                label: Revisions Included
-                type: number
-      - name: addOns
-        label: Add-ons (prices in USD)
-        type: object
-        list: true
-        fields:
-          - name: label
-            label: Label
-            type: string
-          - name: amountUsd
-            label: Amount in USD
-            type: number
-          - name: isDelta
-            label: "Show a + prefix? (e.g. +$40 vs a flat $150)"
-            type: boolean
+        description: Optional. Enter the username without the @ symbol.
+        pattern:
+          regex: '^[A-Za-z0-9_]{5,32}$'
+          message: Use 5–32 letters, numbers, or underscores without the @ symbol.

@@ -1,6 +1,7 @@
 import Link from 'next/link'
 import NavBar from '../components/NavBar'
 import servicesData from '../../data/services.json'
+import { contact } from '../../lib/contact'
 
 export const metadata = {
   title: 'About — Abdulrahman | Architect & Interior Designer',
@@ -90,8 +91,8 @@ export default function AboutPage() {
             </div>
             <div>
               <span className="text-zinc-300">Contact</span>
-              <a href="mailto:hello@adav33ze.com.ng" className="ml-3 text-black hover:opacity-50 transition-opacity">
-                hello@adav33ze.com.ng
+              <a href={`mailto:${contact.email}`} className="ml-3 text-black hover:opacity-50 transition-opacity">
+                {contact.email}
               </a>
             </div>
           </div>
@@ -198,13 +199,15 @@ export default function AboutPage() {
           </h2>
           <div className="flex gap-8 flex-wrap">
             <a
-              href="mailto:hello@adav33ze.com.ng"
+              href={`mailto:${contact.email}`}
               className="text-xs uppercase tracking-widest border-b border-white pb-1 hover:opacity-50 transition-opacity"
             >
               Send an Email →
             </a>
             <a
-              href="http://wa.me/2348065506222"
+              href={`https://wa.me/${contact.whatsappNumber}`}
+              target="_blank"
+              rel="noopener noreferrer"
               className="text-xs uppercase tracking-widest border-b border-zinc-600 pb-1 text-zinc-400 hover:text-white hover:border-white transition-colors"
             >
               WhatsApp →

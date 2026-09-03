@@ -6,6 +6,8 @@ import blogData from '../data/blog.json'
 import heroData from '../data/hero.json'
 import profileData from '../data/profile.json'
 import testimonialsData from '../data/testimonials.json'
+import { contact } from '../lib/contact'
+import { publicMediaPath } from '../lib/media'
 
 export const metadata = {
   title: 'Abdulrahman — Architect & Interior Designer',
@@ -19,6 +21,7 @@ interface HeroData {
   mode: 'single' | 'slideshow' | 'video'
   image: string
   video?: string
+  videoPoster?: string
   alt: string
   slides: { image: string; alt: string }[]
   headline?: string
@@ -52,6 +55,7 @@ export default function Home() {
     alt: rawHero.alt ?? '',
     slides: rawHero.slides ?? [],
     video: rawHero.video,
+    videoPoster: rawHero.videoPoster,
     headline: rawHero.headline,
     subheadline: rawHero.subheadline,
     body: rawHero.body,
@@ -77,10 +81,10 @@ export default function Home() {
             loop
             playsInline
             preload="metadata"
-            poster={hero.image.startsWith('/') ? hero.image : `/${hero.image}`}
+            poster={publicMediaPath(hero.videoPoster || hero.image)}
             className="absolute inset-0 h-full w-full object-cover opacity-80"
           >
-            <source src={hero.video!.startsWith('/') ? hero.video! : `/${hero.video!}`} />
+            <source src={publicMediaPath(hero.video)} />
           </video>
         ) : isSlideshow ? (
           /* SLIDESHOW HERO */
@@ -88,7 +92,7 @@ export default function Home() {
             {hero.slides.map((slide, i) => (
               <img
                 key={i}
-                src={slide.image.startsWith('/') ? slide.image : `/${slide.image}`}
+                src={publicMediaPath(slide.image)}
                 alt={slide.alt}
                 data-slide={i}
                 className={`absolute inset-0 w-full h-full object-cover opacity-80 transition-opacity duration-1000 hero-slide ${i === 0 ? 'hero-slide--active' : 'opacity-0'}`}
@@ -129,7 +133,7 @@ export default function Home() {
         ) : (
           /* SINGLE IMAGE HERO */
           <img
-            src={hero.image.startsWith('/') ? hero.image : `/${hero.image}`}
+            src={publicMediaPath(hero.image)}
             alt={hero.alt}
             className="absolute inset-0 w-full h-full object-cover opacity-80"
           />
@@ -194,7 +198,7 @@ export default function Home() {
             >
               <div className="relative aspect-[3/2] w-full bg-zinc-100 overflow-hidden mb-6 transition-shadow duration-700 ease-out group-hover:shadow-2xl group-hover:-translate-y-1">
                 <img
-                  src={`/${project.image}`}
+                  src={publicMediaPath(project.image)}
                   alt={project.alt_text}
                   data-motion-image
                   data-motion-zoom="strong"
@@ -266,7 +270,7 @@ export default function Home() {
           <div className="lg:col-span-5 w-full flex justify-end">
             <div data-motion-slide className="relative aspect-square w-full max-w-md bg-zinc-200 overflow-hidden grayscale contrast-115 shadow-2xl border border-zinc-300">
               <img
-                src={profileData.image.startsWith('/') ? profileData.image : `/${profileData.image}`}
+                src={publicMediaPath(profileData.image)}
                 alt={profileData.alt}
                 className="w-full h-full object-cover object-center hover:scale-105 transition-transform duration-700"
               />
@@ -348,11 +352,11 @@ export default function Home() {
           <p>© 2026 Abdulrahman. All rights reserved.</p>
           <div className="flex flex-col gap-3 md:flex-row md:gap-6 md:items-center">
             <span className="text-zinc-600">Available for projects across Nigeria and beyond</span>
-            <a href="mailto:hello@adav33ze.com" className="hover:text-white transition-colors">
-              hello@adav33ze.com
+            <a href={`mailto:${contact.email}`} className="hover:text-white transition-colors">
+              {contact.email}
             </a>
             <a
-              href="https://wa.me/2348065506222"
+              href={`https://wa.me/${contact.whatsappNumber}`}
               target="_blank"
               rel="noopener noreferrer"
               className="hover:text-white transition-colors"

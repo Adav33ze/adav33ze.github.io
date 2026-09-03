@@ -3,8 +3,9 @@ import NavBar from '../components/NavBar'
 import ContactMenu from '../components/ContactMenu'
 import servicesData from '../../data/services.json'
 import renderingPackages from '../../data/rendering-packages.json'
-import contactData from '../../data/contact.json'
 import { getUsdToNgnRate, formatNgn } from '../../lib/exchange-rate'
+import { contactMethods } from '../../lib/contact'
+import { publicMediaPath } from '../../lib/media'
 
 export const metadata = {
   title: 'Services & Pricing — Abdulrahman | Architect & Interior Designer',
@@ -57,17 +58,6 @@ export default async function ServicesPricingPage() {
   const rate = await getUsdToNgnRate()
   const toNgn = (usd: number) => usd * rate
 
-  const { email, whatsappNumber, telegramUsername } = contactData as {
-    email: string
-    whatsappNumber: string
-    telegramUsername: string
-  }
-  const contactMethods = [
-    { label: 'WhatsApp', href: `https://wa.me/${whatsappNumber}` },
-    { label: 'Telegram', href: `https://t.me/${telegramUsername}` },
-    { label: 'Email', href: `mailto:${email}` },
-  ]
-
   return (
     <div className="min-h-screen bg-white text-black selection:bg-black selection:text-white">
       <NavBar forceLight />
@@ -102,7 +92,7 @@ export default async function ServicesPricingPage() {
         {heroImage && (
           <div className="max-w-7xl mx-auto">
             <img
-              src={heroImage}
+              src={publicMediaPath(heroImage)}
               alt={heroImageAlt || ''}
               className="w-full h-[50vh] md:h-[60vh] object-cover"
             />
@@ -168,7 +158,7 @@ export default async function ServicesPricingPage() {
 
               {category.image && (
                 <img
-                  src={category.image}
+                  src={publicMediaPath(category.image)}
                   alt={category.imageAlt || ''}
                   className="w-full h-[40vh] md:h-[45vh] object-cover mb-8"
                 />

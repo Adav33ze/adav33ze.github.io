@@ -1,6 +1,7 @@
 import Link from 'next/link'
 import NavBar from '../components/NavBar'
 import portfolioData from '../../data/portfolio.json'
+import { publicMediaPath } from '../../lib/media'
 
 export const metadata = {
   title: 'Work — Abdulrahman | Architect & Interior Designer',
@@ -41,7 +42,7 @@ export default function WorkPage() {
             >
               <div className="relative aspect-[3/2] w-full bg-zinc-100 overflow-hidden mb-6 transition-shadow duration-700 ease-out group-hover:shadow-2xl group-hover:-translate-y-1">
                 <img
-                  src={`/${project.image}`}
+                  src={publicMediaPath(project.image)}
                   alt={project.alt_text}
                   data-motion-image
                   data-motion-zoom="strong"

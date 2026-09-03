@@ -2,6 +2,8 @@ import Link from 'next/link'
 import NavBar from '../../components/NavBar'
 import Image from 'next/image'
 import portfolioData from '../../../data/portfolio.json'
+import ReactMarkdown from 'react-markdown'
+import { publicMediaPath } from '../../../lib/media'
 
 interface PageProps {
   params: Promise<{ id: string }>
@@ -62,7 +64,7 @@ export default async function ProjectPage({ params }: PageProps) {
       {/* HERO */}
       <section data-motion-hero className="relative h-[88vh] w-full bg-zinc-900 overflow-hidden flex items-end p-6 md:p-12">
         <Image
-          src={`/${project.image}`}
+          src={publicMediaPath(project.image)}
           alt={project.alt_text}
           fill
           className="object-cover opacity-90"
@@ -110,12 +112,8 @@ export default async function ProjectPage({ params }: PageProps) {
         <section className="py-16 px-6 md:px-12 bg-zinc-50 border-t border-zinc-200">
           <div className="max-w-3xl mx-auto">
             <h2 className="text-xs uppercase tracking-widest text-zinc-400 mb-10">Design Narrative</h2>
-            <div className="space-y-6">
-              {project.write_up.split('\n\n').filter(Boolean).map((para: string, i: number) => (
-                <p key={i} className="font-body text-sm md:text-base font-light leading-relaxed text-zinc-700">
-                  {para}
-                </p>
-              ))}
+            <div className="prose prose-zinc prose-sm md:prose-base max-w-none prose-headings:font-display prose-headings:font-light prose-p:font-light prose-p:leading-relaxed prose-p:text-zinc-700 prose-strong:text-black prose-a:text-black">
+              <ReactMarkdown>{project.write_up}</ReactMarkdown>
             </div>
           </div>
         </section>
@@ -136,7 +134,7 @@ export default async function ProjectPage({ params }: PageProps) {
                 style={{ aspectRatio: i % 3 === 1 ? '16/9' : '3/2' }}
               >
                 <Image
-                  src={`/${item.image}`}
+                  src={publicMediaPath(item.image)}
                   alt={item.alt_text}
                   data-motion-image
                   data-motion-zoom="strong"
