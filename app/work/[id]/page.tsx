@@ -57,12 +57,12 @@ export default async function ProjectPage({ params }: PageProps) {
   }
 
   return (
-    <div className="min-h-screen bg-white text-black selection:bg-black selection:text-white">
+    <div className="site-shell">
       {/* NAV */}
       <NavBar forceLight />
 
       {/* HERO */}
-      <section data-motion-hero className="relative h-[88vh] w-full bg-zinc-900 overflow-hidden flex items-end p-6 md:p-12">
+      <section data-motion-hero className="project-hero relative h-[88vh] w-auto bg-zinc-900 overflow-hidden flex items-end p-6 md:p-12">
         <Image
           src={publicMediaPath(project.image)}
           alt={project.alt_text}
@@ -82,7 +82,7 @@ export default async function ProjectPage({ params }: PageProps) {
       </section>
 
       {/* METADATA + OVERVIEW */}
-      <section className="py-24 px-6 md:px-12 max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12">
+      <section data-motion-section className="editorial-section py-28 md:py-36 px-6 md:px-12 max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12">
         <div className="lg:col-span-4 border-t border-zinc-200 pt-8 space-y-6 text-xs uppercase tracking-wider">
           <div>
             <p className="text-zinc-400 mb-1">Location</p>
@@ -109,7 +109,7 @@ export default async function ProjectPage({ params }: PageProps) {
 
       {/* WRITE-UP */}
       {hasWriteUp && (
-        <section className="py-16 px-6 md:px-12 bg-zinc-50 border-t border-zinc-200">
+        <section data-motion-section className="editorial-section editorial-section--bone py-24 md:py-32 px-6 md:px-12 border-t border-zinc-200">
           <div className="max-w-3xl mx-auto">
             <h2 className="text-xs uppercase tracking-widest text-zinc-400 mb-10">Design Narrative</h2>
             <div className="prose prose-zinc prose-sm md:prose-base max-w-none prose-headings:font-display prose-headings:font-light prose-p:font-light prose-p:leading-relaxed prose-p:text-zinc-700 prose-strong:text-black prose-a:text-black">
@@ -121,7 +121,7 @@ export default async function ProjectPage({ params }: PageProps) {
 
       {/* GALLERY */}
       {project.gallery && project.gallery.length > 0 && (
-        <section data-motion-section className="py-24 px-6 md:px-12 max-w-7xl mx-auto">
+        <section data-motion-section className="editorial-section project-gallery py-28 md:py-40 px-6 md:px-12 max-w-7xl mx-auto">
           <h2 className="text-xs uppercase tracking-widest text-zinc-400 mb-12 border-t border-zinc-200 pt-8">
             Project Images
           </h2>
@@ -149,7 +149,7 @@ export default async function ProjectPage({ params }: PageProps) {
       )}
 
       {/* PREV / NEXT */}
-      <nav className="border-t border-zinc-200 px-6 md:px-12 py-16 max-w-7xl mx-auto">
+      <nav className="editorial-rule border-t border-zinc-200 px-6 md:px-12 py-20 md:py-28 max-w-7xl mx-auto">
         <p className="text-xs uppercase tracking-widest text-zinc-400 mb-10">More Projects</p>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
           <div>
@@ -180,7 +180,7 @@ export default async function ProjectPage({ params }: PageProps) {
       </nav>
 
       {/* FOOTER — FIX: stacks vertically on mobile */}
-      <footer className="bg-black text-zinc-500 text-[10px] uppercase tracking-widest py-8 px-6 md:px-12">
+      <footer className="site-footer bg-black text-zinc-500 text-[10px] uppercase tracking-widest py-10 px-6 md:px-12">
         <div className="flex flex-col gap-3 md:flex-row md:justify-between md:items-center">
           <Link href="/work" className="hover:text-white transition-colors">← All Work</Link>
           <p>© 2026 Abdulrahman. All rights reserved.</p>

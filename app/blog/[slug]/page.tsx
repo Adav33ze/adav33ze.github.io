@@ -50,15 +50,15 @@ export default async function BlogPostPage({ params }: PageProps) {
   }
 
   return (
-    <div className="min-h-screen bg-white text-black selection:bg-black selection:text-white">
+    <div className="site-shell article-shell">
       {/* NAV */}
       <NavBar forceLight />
 
       {/* ARTICLE */}
-      <article className="pt-40 pb-24 px-6 md:px-12">
-        <header className="max-w-3xl mx-auto mb-16 pb-12 border-b border-zinc-200">
+      <article className="pt-40 md:pt-52 pb-28 md:pb-40 px-6 md:px-12">
+        <header className="max-w-5xl mx-auto mb-20 md:mb-28 pb-12 md:pb-16 border-b border-zinc-200">
           <div className="flex flex-col gap-2 mb-8 text-xs uppercase tracking-widest text-zinc-400 md:flex-row md:items-center md:gap-6">
-            <Link href="/blog" className="hover:text-black transition-colors">← Journal</Link>
+            <Link href="/blog" className="text-link hover:text-black transition-colors">← Journal</Link>
             <span className="hidden md:inline-block w-8 h-px bg-zinc-300" />
             <span>{formatDate(post.date)}</span>
           </div>
@@ -67,13 +67,13 @@ export default async function BlogPostPage({ params }: PageProps) {
           </h1>
         </header>
 
-        <div className="max-w-3xl mx-auto prose prose-zinc prose-sm md:prose-base prose-headings:font-display prose-headings:font-light prose-p:font-light prose-p:leading-relaxed prose-p:text-zinc-600 prose-strong:text-black prose-a:text-black">
+        <div className="article-prose max-w-3xl mx-auto prose prose-zinc prose-sm md:prose-base prose-headings:font-display prose-headings:font-light prose-headings:tracking-[-.025em] prose-p:font-light prose-p:leading-relaxed prose-p:text-zinc-600 prose-strong:text-black prose-a:text-black">
           <ReactMarkdown>{post.body}</ReactMarkdown>
         </div>
       </article>
 
       {/* PREV / NEXT */}
-      <nav className="border-t border-zinc-200 px-6 md:px-12 py-12 max-w-7xl mx-auto">
+      <nav className="editorial-rule border-t px-6 md:px-12 py-16 md:py-24 max-w-7xl mx-auto">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
           <div>
             {prevPost && (
@@ -95,7 +95,7 @@ export default async function BlogPostPage({ params }: PageProps) {
       </nav>
 
       {/* FOOTER */}
-      <footer className="bg-black text-zinc-500 text-[10px] uppercase tracking-widest py-8 px-6 md:px-12">
+      <footer className="site-footer bg-black text-zinc-500 text-[10px] uppercase tracking-widest py-10 px-6 md:px-12">
         <div className="flex flex-col gap-3 md:flex-row md:justify-between md:items-center">
           <p>© 2026 Abdulrahman. All rights reserved.</p>
           <Link href="/blog" className="hover:text-white transition-colors">Back to Journal</Link>

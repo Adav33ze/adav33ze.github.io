@@ -20,14 +20,14 @@ export default function BlogPage() {
   )
 
   return (
-    <div className="min-h-screen bg-white text-black selection:bg-black selection:text-white">
+    <div className="site-shell">
       {/* NAV */}
       <NavBar forceLight />
 
       {/* HEADER */}
-      <header className="pt-40 pb-16 px-6 md:px-12 border-b border-zinc-200">
+      <header data-motion-section className="page-header pt-40 md:pt-52 pb-20 md:pb-28 px-6 md:px-12 border-b border-zinc-200">
         <div className="max-w-7xl mx-auto">
-          <p className="text-xs uppercase tracking-widest text-zinc-400 mb-4">Journal</p>
+          <p className="section-kicker text-xs uppercase tracking-widest text-zinc-400 mb-6">Journal</p>
           <h1 className="font-display text-4xl md:text-7xl font-light tracking-tight max-w-2xl">
             Writing on Space & Construction
           </h1>
@@ -35,12 +35,14 @@ export default function BlogPage() {
       </header>
 
       {/* POSTS LIST */}
-      <main className="px-6 md:px-12 max-w-7xl mx-auto">
+      <main data-motion-section className="editorial-section editorial-section--bone px-6 md:px-12 py-12 md:py-24">
+        <div className="max-w-7xl mx-auto">
         {posts.map((post, index) => (
           <Link
             key={post.slug}
             href={`/blog/${post.slug}`}
-            className="group flex flex-col md:flex-row md:items-start md:gap-16 py-12 border-b border-zinc-100 hover:border-zinc-300 transition-colors"
+            data-motion-card
+            className="group editorial-rule flex flex-col md:flex-row md:items-start md:gap-16 py-12 md:py-16 border-b transition-colors"
           >
             <div className="flex md:flex-col gap-6 md:gap-2 mb-4 md:mb-0 md:w-40 shrink-0">
               <span className="text-xs text-zinc-300 font-light tabular-nums">
@@ -51,7 +53,7 @@ export default function BlogPage() {
               </span>
             </div>
             <div className="flex-1 max-w-2xl">
-              <h2 className="font-display text-2xl md:text-3xl font-light tracking-tight text-black mb-3 group-hover:opacity-60 transition-opacity duration-300">
+              <h2 className="font-display text-3xl md:text-5xl leading-[.96] font-light tracking-tight text-black mb-4 group-hover:translate-x-3 transition-transform duration-500 ease-out">
                 {post.title}
               </h2>
               <p className="font-body text-sm font-light text-zinc-500 leading-relaxed">
@@ -63,10 +65,11 @@ export default function BlogPage() {
             </div>
           </Link>
         ))}
+        </div>
       </main>
 
       {/* FOOTER */}
-      <footer className="bg-black text-zinc-500 text-[10px] uppercase tracking-widest py-8 px-6 md:px-12 mt-24">
+      <footer className="site-footer bg-black text-zinc-500 text-[10px] uppercase tracking-widest py-10 px-6 md:px-12">
         <div className="flex flex-col gap-3 md:flex-row md:justify-between md:items-center">
           <p>© 2026 Abdulrahman. All rights reserved.</p>
           <Link href="/" className="hover:text-white transition-colors">Back to Home</Link>

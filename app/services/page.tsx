@@ -59,14 +59,14 @@ export default async function ServicesPricingPage() {
   const toNgn = (usd: number) => usd * rate
 
   return (
-    <div className="min-h-screen bg-white text-black selection:bg-black selection:text-white">
+    <div className="site-shell">
       <NavBar forceLight />
 
       {/* HEADER */}
-      <header className="pt-40 pb-16 px-6 md:px-12 border-b border-zinc-200">
+      <header data-motion-section className="page-header pt-40 md:pt-52 pb-20 md:pb-28 px-6 md:px-12 border-b border-zinc-200">
         <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 items-end mb-12">
           <div className="lg:col-span-8">
-            <p className="text-xs uppercase tracking-widest text-zinc-400 mb-6">
+            <p className="section-kicker text-xs uppercase tracking-widest text-zinc-400 mb-6">
               Services &amp; Pricing
             </p>
             <h1 className="font-display text-5xl md:text-7xl font-light tracking-tight leading-tight">
@@ -101,10 +101,10 @@ export default async function ServicesPricingPage() {
       </header>
 
       {/* SERVICES — unpriced, numbered list */}
-      <section className="py-24 px-6 md:px-12 border-b border-zinc-200">
+      <section data-motion-section className="editorial-section editorial-section--bone py-28 md:py-36 px-6 md:px-12 border-b border-zinc-200">
         <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12">
           <div className="lg:col-span-4">
-            <p className="text-xs uppercase tracking-widest text-zinc-400">Design Services</p>
+            <p className="section-kicker text-xs uppercase tracking-widest text-zinc-400">Design Services</p>
             <p className="text-sm font-light text-zinc-500 mt-4 max-w-xs">
               Every project is scoped individually. Get in touch for a quote.
             </p>
@@ -113,14 +113,15 @@ export default async function ServicesPricingPage() {
             {services.map((service, i) => (
               <div
                 key={service.title}
-                className="py-8 first:pt-0 flex flex-col md:flex-row md:justify-between md:items-start gap-3"
+                data-motion-card
+                className="py-10 first:pt-0 flex flex-col md:flex-row md:justify-between md:items-start gap-4"
               >
                 <div className="flex gap-4 md:gap-6">
                   <span className="text-xs text-zinc-300 tabular-nums pt-1">
                     {String(i + 1).padStart(2, '0')}
                   </span>
                   <div>
-                    <h3 className="font-body text-base font-normal text-black">{service.title}</h3>
+                    <h3 className="font-display text-2xl md:text-3xl font-light text-black">{service.title}</h3>
                     <p className="text-sm font-light text-zinc-600 leading-relaxed mt-2 max-w-xl">
                       {service.description}
                     </p>
@@ -139,10 +140,10 @@ export default async function ServicesPricingPage() {
       </section>
 
       {/* RENDERING PACKAGES */}
-      <section className="py-24 px-6 md:px-12 border-b border-zinc-200">
+      <section data-motion-section className="editorial-section py-28 md:py-40 px-6 md:px-12 border-b border-zinc-200">
         <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 mb-16">
           <div className="lg:col-span-4">
-            <p className="text-xs uppercase tracking-widest text-zinc-400">Visualisation Packages</p>
+            <p className="section-kicker text-xs uppercase tracking-widest text-zinc-400">Visualisation Packages</p>
             <p className="text-sm font-light text-zinc-500 mt-4 max-w-xs">
               Fixed pricing, 3 rounds of revision included on every package.
               Quoted in Naira; the USD figure is a reference conversion, updated daily.
@@ -154,7 +155,7 @@ export default async function ServicesPricingPage() {
         <div className="max-w-7xl mx-auto space-y-16">
           {categories.map((category) => (
             <div key={category.id}>
-              <p className="text-xs uppercase tracking-widest text-zinc-400 mb-6">{category.label}</p>
+              <p className="section-title font-display text-4xl md:text-6xl font-light tracking-[-.03em] mb-10">{category.label}</p>
 
               {category.image && (
                 <img
@@ -164,11 +165,11 @@ export default async function ServicesPricingPage() {
                 />
               )}
 
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-px bg-zinc-200">
+              <div className="pricing-grid grid grid-cols-1 md:grid-cols-3 gap-px bg-zinc-200">
                 {category.tiers.map((tier) => {
                   const ngnPrice = toNgn(tier.price)
                   return (
-                    <div key={tier.name} className="bg-white p-8 flex flex-col">
+                    <div key={tier.name} data-motion-card className="pricing-card bg-white p-8 md:p-10 flex flex-col">
                       <p className="text-xs uppercase tracking-widest text-zinc-400 mb-6">
                         {tier.renderCount} Renders
                       </p>
@@ -209,17 +210,17 @@ export default async function ServicesPricingPage() {
       </section>
 
       {/* ADD-ONS */}
-      <section className="py-24 px-6 md:px-12 border-b border-zinc-200">
+      <section data-motion-section className="editorial-section editorial-section--bone py-28 md:py-36 px-6 md:px-12 border-b border-zinc-200">
         <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12">
           <div className="lg:col-span-4">
-            <p className="text-xs uppercase tracking-widest text-zinc-400">Add-ons</p>
+            <p className="section-kicker text-xs uppercase tracking-widest text-zinc-400">Add-ons</p>
           </div>
           <div className="lg:col-span-8 grid grid-cols-2 md:grid-cols-4 gap-8">
             {addOns.map((addOn) => {
               const ngnAmount = toNgn(addOn.amountUsd)
               const sign = addOn.isDelta ? '+' : ''
               return (
-                <div key={addOn.label} className="flex flex-col gap-2">
+                <div key={addOn.label} data-motion-card className="editorial-rule flex flex-col gap-3 border-t pt-5">
                   <span className="text-sm font-light text-zinc-600">{addOn.label}</span>
                   <span className="font-body text-sm text-black">
                     {sign}
@@ -236,10 +237,10 @@ export default async function ServicesPricingPage() {
       </section>
 
       {/* CTA */}
-      <section className="py-32 px-6 md:px-12 bg-black text-white">
+      <section data-motion-section className="editorial-section--ink py-32 md:py-44 px-6 md:px-12 bg-black text-white">
         <div className="max-w-7xl mx-auto">
-          <p className="text-xs uppercase tracking-widest text-zinc-500 mb-6">Collaboration</p>
-          <h2 className="font-display text-4xl md:text-6xl font-light tracking-tight max-w-2xl mb-12 leading-tight">
+          <p className="section-kicker text-xs uppercase tracking-widest text-zinc-500 mb-6">Collaboration</p>
+          <h2 className="section-title font-display text-5xl md:text-7xl font-light tracking-tight max-w-3xl mb-14 leading-[.95]">
             Have a project in mind? Let's talk it through.
           </h2>
           <div className="max-w-xs">
@@ -249,7 +250,7 @@ export default async function ServicesPricingPage() {
       </section>
 
       {/* FOOTER */}
-      <footer className="bg-black text-zinc-500 text-[10px] uppercase tracking-widest py-8 px-6 md:px-12 flex justify-between items-center border-t border-zinc-900">
+      <footer className="site-footer bg-black text-zinc-500 text-[10px] uppercase tracking-widest py-10 px-6 md:px-12 flex justify-between items-center border-t border-zinc-900">
         <p>© 2026 Abdulrahman. All rights reserved.</p>
         <Link href="/" className="hover:text-white transition-colors">Back to Home</Link>
       </footer>

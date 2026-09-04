@@ -26,7 +26,8 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en" className="scroll-smooth overflow-x-hidden" suppressHydrationWarning>
-      <body className={`${inter.variable} ${cormorant.variable} antialiased bg-white text-black overflow-x-hidden`}>
+      <body className={`${inter.variable} ${cormorant.variable} antialiased overflow-x-hidden`}>
+        <div className="scroll-progress" aria-hidden="true" />
         <ScrollMotion />
         {children}
       </body>

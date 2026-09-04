@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from 'react'
 import Link from 'next/link'
+import { usePathname } from 'next/navigation'
 
 interface NavBarProps {
   forceLight?: boolean
@@ -10,6 +11,7 @@ interface NavBarProps {
 
 export default function NavBar({ forceLight = false, heroGradient = false }: NavBarProps) {
   const [scrolled, setScrolled] = useState(false)
+  const pathname = usePathname()
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 60)
@@ -44,17 +46,18 @@ export default function NavBar({ forceLight = false, heroGradient = false }: Nav
             ${isLight ? 'text-black hover:opacity-50' : 'text-white hover:opacity-50'}
           `}
         >
-          ADAV33ZE
+          <span>ADAV33ZE</span>
+          <span className="brand-mark" aria-hidden="true" />
         </Link>
 
-        <div className={`
+        <div aria-label="Primary navigation" className={`
           flex gap-4 md:gap-8 text-xs uppercase tracking-wider md:tracking-widest transition-colors duration-300
           ${isLight ? 'text-black' : 'text-white'}
         `}>
-          <Link href="/work" className="hover:opacity-50 transition-opacity">Work</Link>
-          <Link href="/blog" className="hover:opacity-50 transition-opacity">Journal</Link>
-          <Link href="/about" className="hover:opacity-50 transition-opacity">About</Link>
-          <Link href="/services" className="hover:opacity-50 transition-opacity">Pricing</Link>
+          <Link href="/work" aria-current={pathname.startsWith('/work') ? 'page' : undefined}>Work</Link>
+          <Link href="/blog" aria-current={pathname.startsWith('/blog') ? 'page' : undefined}>Journal</Link>
+          <Link href="/about" aria-current={pathname === '/about' ? 'page' : undefined}>About</Link>
+          <Link href="/services" aria-current={pathname === '/services' ? 'page' : undefined}>Pricing</Link>
         </div>
       </div>
     </nav>

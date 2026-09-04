@@ -45,11 +45,11 @@ export default function ContactMenu({
   }, [])
 
   const triggerClasses = {
-    link: 'text-xs uppercase tracking-widest border-b border-zinc-300 pb-1 text-zinc-500 hover:text-black hover:border-black transition-colors',
+    link: 'text-link text-xs uppercase tracking-widest border-b border-zinc-300 pb-1 text-zinc-500 hover:text-black hover:border-black transition-colors',
     button:
-      'w-full text-center text-xs uppercase tracking-widest py-4 border border-black hover:bg-black hover:text-white transition-colors',
+      'w-full min-h-12 text-center text-xs uppercase tracking-widest py-4 border border-black hover:bg-black hover:text-white transition-colors',
     'button-dark':
-      'w-full text-center text-xs uppercase tracking-widest py-4 border border-white text-white hover:bg-white hover:text-black transition-colors',
+      'w-full min-h-12 text-center text-xs uppercase tracking-widest py-4 border border-white text-white hover:bg-white hover:text-black transition-colors',
   }[variant]
 
   return (

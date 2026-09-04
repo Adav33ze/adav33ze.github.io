@@ -64,15 +64,15 @@ const { services } = servicesData as { services: { title: string; description: s
 
 export default function AboutPage() {
   return (
-    <div className="min-h-screen bg-white text-black selection:bg-black selection:text-white">
+    <div className="site-shell">
       {/* NAV */}
       <NavBar forceLight />
 
       {/* HEADER */}
-      <header className="pt-40 pb-16 px-6 md:px-12 border-b border-zinc-200">
+      <header data-motion-section className="page-header pt-40 md:pt-52 pb-20 md:pb-28 px-6 md:px-12 border-b border-zinc-200">
         <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 items-end">
           <div className="lg:col-span-8">
-            <p className="text-xs uppercase tracking-widest text-zinc-400 mb-6">Profile</p>
+            <p className="section-kicker text-xs uppercase tracking-widest text-zinc-400 mb-6">Profile</p>
             <h1 className="font-display text-5xl md:text-7xl font-light tracking-tight leading-tight">
               Abdulrahman
             </h1>
@@ -100,12 +100,12 @@ export default function AboutPage() {
       </header>
 
       {/* BIO */}
-      <section className="py-24 px-6 md:px-12 border-b border-zinc-200">
+      <section data-motion-section className="editorial-section editorial-section--bone py-28 md:py-36 px-6 md:px-12 border-b border-zinc-200">
         <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12">
           <div className="lg:col-span-4">
-            <p className="text-xs uppercase tracking-widest text-zinc-400">Introduction</p>
+            <p className="section-kicker text-xs uppercase tracking-widest text-zinc-400">Introduction</p>
           </div>
-          <div className="lg:col-span-8 space-y-5 text-zinc-700 font-light leading-relaxed text-sm md:text-base max-w-3xl">
+          <div className="lg:col-span-8 space-y-7 text-zinc-700 font-light leading-relaxed text-base md:text-xl max-w-3xl">
             <p>
               I'm an Architect and Interior Designer with over a decade of experience leading 
               projects from early concept through to completed construction. My practice sits 
@@ -129,17 +129,17 @@ export default function AboutPage() {
       </section>
 
       {/* SERVICES */}
-      <section className="py-24 px-6 md:px-12 border-b border-zinc-200">
+      <section data-motion-section className="editorial-section py-28 md:py-36 px-6 md:px-12 border-b border-zinc-200">
         <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12">
           <div className="lg:col-span-4">
-            <p className="text-xs uppercase tracking-widest text-zinc-400">What I Do</p>
+            <p className="section-kicker text-xs uppercase tracking-widest text-zinc-400">What I Do</p>
           </div>
           <div className="lg:col-span-8">
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               {services.map((service, i) => (
-                <div key={service.title} className="flex items-center gap-4 py-4 border-b border-zinc-100">
+                <div key={service.title} data-motion-card className="editorial-rule flex items-center gap-5 py-6 border-b border-zinc-100">
                   <span className="text-xs text-zinc-300 tabular-nums">{String(i + 1).padStart(2, '0')}</span>
-                  <span className="text-sm font-light text-zinc-800">{service.title}</span>
+                  <span className="font-display text-2xl font-light text-zinc-800">{service.title}</span>
                 </div>
               ))}
             </div>
@@ -148,17 +148,17 @@ export default function AboutPage() {
       </section>
 
       {/* CAREER */}
-      <section className="py-24 px-6 md:px-12 border-b border-zinc-200">
+      <section data-motion-section className="editorial-section editorial-section--bone py-28 md:py-36 px-6 md:px-12 border-b border-zinc-200">
         <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12">
           <div className="lg:col-span-4">
-            <p className="text-xs uppercase tracking-widest text-zinc-400">Experience</p>
+            <p className="section-kicker text-xs uppercase tracking-widest text-zinc-400">Experience</p>
           </div>
           <div className="lg:col-span-8 divide-y divide-zinc-100">
             {career.map((item, i) => (
-              <div key={i} className="py-8 first:pt-0">
+              <div key={i} data-motion-card className="py-10 first:pt-0">
                 <div className="flex flex-col md:flex-row md:justify-between md:items-start gap-2 mb-3">
                   <div>
-                    <h3 className="font-body text-base font-normal text-black">{item.role}</h3>
+                    <h3 className="font-display text-2xl md:text-3xl font-light text-black">{item.role}</h3>
                     <p className="text-sm text-zinc-500 font-light">{item.company}</p>
                   </div>
                   <span className="text-xs uppercase tracking-widest text-zinc-400 shrink-0">{item.period}</span>
@@ -171,16 +171,16 @@ export default function AboutPage() {
       </section>
 
       {/* EDUCATION */}
-      <section className="py-24 px-6 md:px-12 border-b border-zinc-200">
+      <section data-motion-section className="editorial-section py-28 md:py-36 px-6 md:px-12 border-b border-zinc-200">
         <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12">
           <div className="lg:col-span-4">
-            <p className="text-xs uppercase tracking-widest text-zinc-400">Education</p>
+            <p className="section-kicker text-xs uppercase tracking-widest text-zinc-400">Education</p>
           </div>
           <div className="lg:col-span-8 divide-y divide-zinc-100">
             {education.map((item, i) => (
               <div key={i} className="py-8 first:pt-0 flex flex-col md:flex-row md:justify-between md:items-start gap-2">
                 <div>
-                  <h3 className="font-body text-base font-normal text-black">{item.degree}</h3>
+                  <h3 className="font-display text-2xl md:text-3xl font-light text-black">{item.degree}</h3>
                   <p className="text-sm text-zinc-500 font-light">{item.institution}</p>
                 </div>
                 <span className="text-xs uppercase tracking-widest text-zinc-400 shrink-0">{item.year}</span>
@@ -191,10 +191,10 @@ export default function AboutPage() {
       </section>
 
       {/* CTA */}
-      <section className="py-32 px-6 md:px-12 bg-black text-white">
+      <section data-motion-section className="editorial-section--ink py-32 md:py-44 px-6 md:px-12 bg-black text-white">
         <div className="max-w-7xl mx-auto">
-          <p className="text-xs uppercase tracking-widest text-zinc-500 mb-6">Collaboration</p>
-          <h2 className="font-display text-4xl md:text-6xl font-light tracking-tight max-w-2xl mb-12 leading-tight">
+          <p className="section-kicker text-xs uppercase tracking-widest text-zinc-500 mb-6">Collaboration</p>
+          <h2 className="section-title font-display text-5xl md:text-7xl font-light tracking-tight max-w-3xl mb-14 leading-[.95]">
             Have a project in mind? Let's talk it through.
           </h2>
           <div className="flex gap-8 flex-wrap">
@@ -217,7 +217,7 @@ export default function AboutPage() {
       </section>
 
       {/* FOOTER */}
-      <footer className="bg-black text-zinc-500 text-[10px] uppercase tracking-widest py-8 px-6 md:px-12 flex justify-between items-center border-t border-zinc-900">
+      <footer className="site-footer bg-black text-zinc-500 text-[10px] uppercase tracking-widest py-10 px-6 md:px-12 flex justify-between items-center border-t border-zinc-900">
         <p>© 2026 Abdulrahman. All rights reserved.</p>
         <Link href="/" className="hover:text-white transition-colors">Back to Home</Link>
       </footer>

@@ -18,13 +18,15 @@ export default function ScrollMotion() {
       heroes.forEach((hero) => {
         gsap.fromTo(
           hero.querySelectorAll('[data-hero-content]'),
-          { y: 36, autoAlpha: 0 },
-          { y: 0, autoAlpha: 1, duration: 0.58, stagger: 0.07, ease: 'power3.out', delay: 0.05 }
+          { y: 48, autoAlpha: 0, filter: 'blur(12px)', clipPath: 'inset(0 0 100% 0)' },
+          { y: 0, autoAlpha: 1, filter: 'blur(0px)', clipPath: 'inset(0 0 0% 0)', duration: 1.15, stagger: 0.1, ease: 'expo.out', delay: 0.18 }
         )
 
         gsap.fromTo(hero.querySelectorAll('img, video'), {
-          yPercent: -3,
+          scale: 1.08,
+          yPercent: -2,
         }, {
+          scale: 1,
           yPercent: 0,
           ease: 'none',
           scrollTrigger: {
@@ -45,12 +47,13 @@ export default function ScrollMotion() {
         if (heading) {
           gsap.fromTo(
             heading,
-            { y: 30, autoAlpha: 0 },
+            { y: 36, autoAlpha: 0, clipPath: 'inset(0 0 100% 0)' },
             {
               y: 0,
               autoAlpha: 1,
-              duration: 0.58,
-              ease: 'power3.out',
+              clipPath: 'inset(0 0 0% 0)',
+              duration: 0.9,
+              ease: 'expo.out',
               scrollTrigger: { trigger: section, start: 'top 76%' },
             }
           )
@@ -59,40 +62,28 @@ export default function ScrollMotion() {
         if (cards.length) {
           gsap.fromTo(
             cards,
-            { y: 48, autoAlpha: 0 },
+            { y: 56, autoAlpha: 0, clipPath: 'inset(0 0 14% 0)' },
             {
               y: 0,
               autoAlpha: 1,
-              duration: 0.55,
-              stagger: 0.07,
-              ease: 'power3.out',
+              clipPath: 'inset(0 0 0% 0)',
+              duration: 0.9,
+              stagger: 0.11,
+              ease: 'expo.out',
               scrollTrigger: { trigger: section, start: 'top 70%' },
             }
           )
-
-          cards.forEach((card, index) => {
-            gsap.to(card, {
-              yPercent: index % 2 === 0 ? -6 : 6,
-              ease: 'none',
-              scrollTrigger: {
-                trigger: card,
-                start: 'top bottom',
-                end: 'bottom top',
-                scrub: 0.25,
-              },
-            })
-          })
         }
 
         images.forEach((image) => {
-          const zoomAmount = image.dataset.motionZoom === 'strong' ? 1.26 : 1.12
+          const zoomAmount = image.dataset.motionZoom === 'strong' ? 1.14 : 1.08
 
           gsap.fromTo(
             image,
-            { yPercent: -7, scale: zoomAmount },
+            { yPercent: -4, scale: zoomAmount },
             {
-              yPercent: 0,
-              scale: 1,
+              yPercent: 4,
+              scale: 1.02,
               ease: 'none',
               scrollTrigger: {
                 trigger: image.parentElement ?? section,
@@ -107,10 +98,11 @@ export default function ScrollMotion() {
         slideFrames.forEach((frame) => {
           gsap.fromTo(
             frame,
-            { yPercent: 12 },
+            { yPercent: 8, clipPath: 'inset(12% 0 0 0)' },
             {
-              yPercent: -8,
-              ease: 'none',
+              yPercent: -4,
+              clipPath: 'inset(0% 0 0 0)',
+              ease: 'power2.out',
               scrollTrigger: {
                 trigger: frame,
                 start: 'top bottom',

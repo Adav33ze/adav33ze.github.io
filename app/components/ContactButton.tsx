@@ -61,7 +61,7 @@ export default function ContactButton({ variant = 'hero' }: { variant?: Variant 
         <button
           ref={buttonRef}
           onClick={handleOpen}
-          className="text-xs uppercase tracking-widest border border-white/40 text-white px-6 py-3 hover:border-white transition-colors flex items-center gap-2"
+          className="hero-secondary-action text-xs uppercase tracking-widest border border-white/40 text-white px-6 py-3 hover:border-white transition-colors flex items-center gap-2"
         >
           Get in Touch
           <span className={`transition-transform duration-200 ${open ? 'rotate-180' : ''}`}>▾</span>
@@ -96,7 +96,7 @@ export default function ContactButton({ variant = 'hero' }: { variant?: Variant 
       <button
         ref={buttonRef}
         onClick={handleOpen}
-        className="text-xs uppercase tracking-widest border-b border-zinc-300 pb-1 text-zinc-500 hover:text-black hover:border-black transition-colors flex items-center gap-1.5"
+        className="text-link text-xs uppercase tracking-widest border-b border-zinc-300 pb-1 text-[#bcb8ad] hover:text-white transition-colors flex items-center gap-1.5"
       >
         Get in Touch →
       </button>

@@ -66,13 +66,13 @@ export default function Home() {
   const isVideo = hero.mode === 'video' && Boolean(hero.video)
 
   return (
-    <div className="min-h-screen bg-white text-black selection:bg-black selection:text-white">
+    <div className="site-shell">
 
       {/* NAV */}
       <NavBar heroGradient />
 
       {/* HERO */}
-      <section data-motion-hero className="relative h-screen w-full bg-black flex items-end p-6 md:p-12 overflow-hidden">
+      <section data-motion-hero className="home-hero relative h-screen w-full bg-black flex items-end p-6 md:p-12 overflow-hidden">
 
         {isVideo ? (
           <video
@@ -82,7 +82,7 @@ export default function Home() {
             playsInline
             preload="metadata"
             poster={publicMediaPath(hero.videoPoster || hero.image)}
-            className="absolute inset-0 h-full w-full object-cover opacity-80"
+            className="home-hero__media absolute inset-0 h-full w-full object-cover opacity-80"
           >
             <source src={publicMediaPath(hero.video)} />
           </video>
@@ -95,7 +95,7 @@ export default function Home() {
                 src={publicMediaPath(slide.image)}
                 alt={slide.alt}
                 data-slide={i}
-                className={`absolute inset-0 w-full h-full object-cover opacity-80 transition-opacity duration-1000 hero-slide ${i === 0 ? 'hero-slide--active' : 'opacity-0'}`}
+                className={`home-hero__media absolute inset-0 w-full h-full object-cover opacity-80 transition-opacity duration-1000 hero-slide ${i === 0 ? 'hero-slide--active' : 'opacity-0'}`}
               />
             ))}
             {/* Slideshow dots */}
@@ -135,20 +135,22 @@ export default function Home() {
           <img
             src={publicMediaPath(hero.image)}
             alt={hero.alt}
-            className="absolute inset-0 w-full h-full object-cover opacity-80"
+            className="home-hero__media absolute inset-0 w-full h-full object-cover opacity-80"
           />
         )}
 
-        <div className="absolute inset-x-0 bottom-0 h-2/3 bg-gradient-to-t from-black/85 via-black/30 to-transparent" />
-        <div data-hero-content className="relative z-10 max-w-3xl">
+        <div className="home-hero__meta" aria-hidden="true">
+          Architecture · Interiors · Visualisation<br />Abuja / Worldwide
+        </div>
+        <div data-hero-content className="home-hero__content relative z-10 max-w-4xl">
           {/* Dictionary definition hero */}
-          <h1 className="font-display text-5xl md:text-8xl text-white font-light tracking-tight leading-none drop-shadow-md">
+          <h1 className="home-hero__wordmark font-display text-5xl md:text-8xl text-white font-light tracking-tight leading-none">
             adavize
           </h1>
           <p className="font-body text-base md:text-2xl text-zinc-300 tracking-wide font-light mt-3 mb-6">
             /ˌɑːdɑːˈviːzeɪ/ &nbsp; n.
           </p>
-          <p className="font-display text-2xl md:text-4xl text-zinc-200 font-light italic leading-snug">
+          <p className="home-hero__definition font-display text-2xl md:text-4xl text-zinc-200 font-light italic leading-snug">
             {hero.subheadline ?? 'bringer of fortune.'}
           </p>
           {hero.body && (
@@ -164,7 +166,7 @@ export default function Home() {
           <div className="mt-8 flex gap-4 flex-wrap">
             <Link
               href="/work"
-              className="text-xs uppercase tracking-widest bg-white text-black px-6 py-3 hover:bg-zinc-200 transition-colors"
+              className="hero-primary-action text-xs uppercase tracking-widest bg-white text-black px-6 py-3 hover:bg-zinc-200 transition-colors inline-flex items-center"
             >
               View Projects →
             </Link>
@@ -174,29 +176,29 @@ export default function Home() {
       </section>
 
       {/* SELECTED WORK */}
-      <section id="work" data-motion-section className="py-24 px-6 md:px-12 bg-white">
-        <div className="mb-16 flex justify-between items-end">
+      <section id="work" data-motion-section className="editorial-section editorial-section--bone py-28 md:py-40 px-6 md:px-12">
+        <div className="mb-20 md:mb-28 flex justify-between items-end editorial-rule border-b pb-8">
           <div>
-            <p className="text-xs uppercase tracking-widest text-zinc-400 mb-2">Selected Work</p>
-            <h2 className="font-display text-4xl font-light">Projects</h2>
+            <p className="section-kicker text-xs uppercase tracking-widest text-zinc-400 mb-3">Selected Work</p>
+            <h2 className="section-title font-display text-5xl md:text-7xl font-light">Projects</h2>
           </div>
           <Link
             href="/work"
-            className="text-xs uppercase tracking-widest text-zinc-400 hover:text-black transition-colors border-b border-zinc-200 pb-1"
+            className="text-link text-xs uppercase tracking-widest text-zinc-500 hover:text-black"
           >
             View All →
           </Link>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-20">
+        <div className="folio-grid">
           {projects.slice(0, 4).map((project: any, index: number) => (
             <Link
               href={`/work/${project.slug}`}
               key={index}
               data-motion-card
-              className="group flex flex-col"
+              className="folio-card group flex flex-col"
             >
-              <div className="relative aspect-[3/2] w-full bg-zinc-100 overflow-hidden mb-6 transition-shadow duration-700 ease-out group-hover:shadow-2xl group-hover:-translate-y-1">
+              <div className="folio-card__media relative w-full bg-zinc-100 overflow-hidden mb-6">
                 <img
                   src={publicMediaPath(project.image)}
                   alt={project.alt_text}
@@ -205,9 +207,9 @@ export default function Home() {
                   className="folio-img w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
                 />
               </div>
-              <div className="flex flex-col border-t border-zinc-200 pt-4 gap-3 md:flex-row md:justify-between md:items-start md:gap-0">
+              <div className="folio-card__meta flex flex-col border-t border-zinc-200 pt-4 gap-3 md:flex-row md:justify-between md:items-start md:gap-0">
                 <div>
-                  <h3 className="font-body text-lg font-normal tracking-tight text-black">
+                  <h3 className="folio-card__title font-body text-lg font-normal tracking-tight text-black">
                     {project.title}
                   </h3>
                   <p className="text-xs text-zinc-500 mt-1">{project.location}</p>
@@ -217,7 +219,7 @@ export default function Home() {
                     </p>
                   )}
                 </div>
-                <span className="self-start text-xs font-light text-zinc-400 uppercase tracking-wider bg-zinc-100 px-3 py-1 rounded-full md:ml-4 md:shrink-0">
+                <span className="folio-card__category self-start text-xs font-light text-zinc-400 uppercase tracking-wider bg-zinc-100 px-3 py-1 rounded-full md:ml-4 md:shrink-0">
                   {project.category}
                 </span>
               </div>
@@ -225,10 +227,10 @@ export default function Home() {
           ))}
         </div>
 
-        <div className="mt-20 border-t border-zinc-100 pt-10 text-center">
+        <div className="mt-24 md:mt-36 editorial-rule border-t pt-10 text-center">
           <Link
             href="/work"
-            className="text-xs uppercase tracking-widest text-zinc-400 hover:text-black transition-colors"
+            className="text-link text-xs uppercase tracking-widest text-zinc-500 hover:text-black transition-colors"
           >
             See all {projects.length} projects →
           </Link>
@@ -236,14 +238,14 @@ export default function Home() {
       </section>
 
       {/* ABOUT */}
-      <section id="about" data-motion-section className="py-32 px-6 md:px-12 bg-zinc-50 border-t border-zinc-200">
+      <section id="about" data-motion-section className="editorial-section--ink py-32 md:py-44 px-6 md:px-12 border-t">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
           <div className="lg:col-span-7 max-w-2xl">
-            <p className="text-xs uppercase tracking-widest text-zinc-400 mb-6">About</p>
-            <h2 className="font-display text-4xl md:text-5xl font-light mb-8 leading-tight">
+            <p className="section-kicker text-xs uppercase tracking-widest text-zinc-400 mb-6">About</p>
+            <h2 className="section-title font-display text-4xl md:text-6xl font-light mb-10 leading-[.98] text-[#fbf9f4]">
               A decade of shaping spaces from concept to construction.
             </h2>
-            <div className="space-y-5 text-zinc-600 font-light leading-relaxed text-sm md:text-base">
+            <div className="space-y-5 text-[#bcb8ad] font-light leading-relaxed text-sm md:text-base max-w-xl">
               <p>
                 I'm Abdulrahman — an Architect and Interior Designer with over ten years of
                 experience leading residential, hospitality, and institutional projects across
@@ -260,7 +262,7 @@ export default function Home() {
             <div className="mt-12 flex gap-6 flex-wrap">
               <Link
                 href="/about"
-                className="text-xs uppercase tracking-widest border-b border-black pb-1 hover:opacity-50 transition-opacity"
+                className="text-link text-xs uppercase tracking-widest text-[#fbf9f4]"
               >
                 Full Profile →
               </Link>
@@ -268,11 +270,11 @@ export default function Home() {
             </div>
           </div>
           <div className="lg:col-span-5 w-full flex justify-end">
-            <div data-motion-slide className="relative aspect-square w-full max-w-md bg-zinc-200 overflow-hidden grayscale contrast-115 shadow-2xl border border-zinc-300">
+            <div data-motion-slide className="relative aspect-[4/5] w-full max-w-md bg-zinc-800 overflow-hidden shadow-2xl">
               <img
                 src={publicMediaPath(profileData.image)}
                 alt={profileData.alt}
-                className="w-full h-full object-cover object-center hover:scale-105 transition-transform duration-700"
+                className="w-full h-full object-cover object-center saturate-[.72] contrast-[1.04] hover:saturate-100 hover:scale-[1.025] transition-all duration-700"
               />
             </div>
           </div>
@@ -281,15 +283,15 @@ export default function Home() {
 
       {/* TESTIMONIALS */}
       {testimonials && testimonials.length > 0 && (
-        <section data-motion-section className="py-24 px-6 md:px-12 bg-white border-t border-zinc-200">
-          <div className="mb-16">
-            <p className="text-xs uppercase tracking-widest text-zinc-400 mb-2">Clients</p>
-            <h2 className="font-display text-4xl font-light">What they say</h2>
+        <section data-motion-section className="editorial-section py-28 md:py-36 px-6 md:px-12 border-t">
+          <div className="mb-16 md:mb-24">
+            <p className="section-kicker text-xs uppercase tracking-widest text-zinc-400 mb-3">Clients</p>
+            <h2 className="section-title font-display text-5xl md:text-7xl font-light">What they say</h2>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-12">
             {testimonials.map((t: any, i: number) => (
-              <div key={i} data-motion-card className="flex flex-col justify-between border-t border-zinc-200 pt-8">
-                <blockquote className="font-display text-xl md:text-2xl font-light leading-relaxed text-zinc-800 mb-8">
+              <div key={i} data-motion-card className="editorial-rule flex flex-col justify-between border-t pt-8 md:pt-10">
+                <blockquote className="font-display text-2xl md:text-4xl font-light leading-[1.14] text-zinc-800 mb-10 max-w-2xl">
                   &ldquo;{t.quote}&rdquo;
                 </blockquote>
                 <div className="flex items-end justify-between">
@@ -307,15 +309,15 @@ export default function Home() {
 
       {/* JOURNAL PREVIEW */}
       {posts && posts.length > 0 && (
-        <section data-motion-section className="py-24 px-6 md:px-12 border-t border-zinc-200">
+        <section data-motion-section className="editorial-section editorial-section--bone py-28 md:py-36 px-6 md:px-12 border-t">
           <div className="mb-12 flex justify-between items-end">
             <div>
-              <p className="text-xs uppercase tracking-widest text-zinc-400 mb-2">Writing</p>
-              <h2 className="font-display text-4xl font-light">Journal</h2>
+              <p className="section-kicker text-xs uppercase tracking-widest text-zinc-400 mb-3">Writing</p>
+              <h2 className="section-title font-display text-5xl md:text-7xl font-light">Journal</h2>
             </div>
             <Link
               href="/blog"
-              className="text-xs uppercase tracking-widest text-zinc-400 hover:text-black transition-colors border-b border-zinc-200 pb-1"
+              className="text-link text-xs uppercase tracking-widest text-zinc-500 hover:text-black transition-colors"
             >
               All Posts →
             </Link>
@@ -326,13 +328,13 @@ export default function Home() {
                 key={post.slug}
                 href={`/blog/${post.slug}`}
                 data-motion-card
-                className="group flex flex-col md:flex-row md:items-start md:gap-16 py-8 transition-colors"
+                className="group flex flex-col md:flex-row md:items-start md:gap-16 py-10 md:py-12 transition-colors"
               >
                 <span className="text-xs uppercase tracking-widest text-zinc-400 md:w-32 shrink-0 mb-2 md:mb-0">
                   {formatDate(post.date)}
                 </span>
                 <div className="flex-1">
-                  <h3 className="font-display text-xl font-light mb-2 group-hover:opacity-60 transition-opacity">
+                  <h3 className="font-display text-2xl md:text-4xl leading-none font-light mb-3 group-hover:translate-x-2 transition-transform duration-500 ease-out">
                     {post.title}
                   </h3>
                   <p className="text-sm text-zinc-500 font-light">{post.excerpt}</p>
@@ -347,7 +349,7 @@ export default function Home() {
       )}
 
       {/* FOOTER — FIX: stacks vertically on mobile */}
-      <footer className="bg-black text-zinc-500 text-[10px] uppercase tracking-widest py-8 px-6 md:px-12">
+      <footer className="site-footer bg-black text-zinc-500 text-[10px] uppercase tracking-widest py-10 px-6 md:px-12">
         <div className="flex flex-col gap-4 md:flex-row md:justify-between md:items-center">
           <p>© 2026 Abdulrahman. All rights reserved.</p>
           <div className="flex flex-col gap-3 md:flex-row md:gap-6 md:items-center">
