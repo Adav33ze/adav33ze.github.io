@@ -74,70 +74,72 @@ export default function Home() {
       {/* HERO */}
       <section data-motion-hero className="home-hero relative h-screen w-full bg-black flex items-end p-6 md:p-12 overflow-hidden">
 
-        {isVideo ? (
-          <video
-            autoPlay
-            muted
-            loop
-            playsInline
-            preload="metadata"
-            poster={publicMediaPath(hero.videoPoster || hero.image)}
-            className="home-hero__media absolute inset-0 h-full w-full object-cover opacity-80"
-          >
-            <source src={publicMediaPath(hero.video)} />
-          </video>
-        ) : isSlideshow ? (
-          /* SLIDESHOW HERO */
-          <>
-            {hero.slides.map((slide, i) => (
-              <img
-                key={i}
-                src={publicMediaPath(slide.image)}
-                alt={slide.alt}
-                data-slide={i}
-                className={`home-hero__media absolute inset-0 w-full h-full object-cover opacity-80 transition-opacity duration-1000 hero-slide ${i === 0 ? 'hero-slide--active' : 'opacity-0'}`}
-              />
-            ))}
-            {/* Slideshow dots */}
-            <div className="absolute bottom-8 right-6 md:right-12 z-10 flex gap-2">
-              {hero.slides.map((_, i) => (
-                <button
+        <div className="home-hero__frame">
+          {isVideo ? (
+            <video
+              autoPlay
+              muted
+              loop
+              playsInline
+              preload="metadata"
+              poster={publicMediaPath(hero.videoPoster || hero.image)}
+              className="home-hero__media absolute inset-0 h-full w-full object-cover opacity-80"
+            >
+              <source src={publicMediaPath(hero.video)} />
+            </video>
+          ) : isSlideshow ? (
+            /* SLIDESHOW HERO */
+            <>
+              {hero.slides.map((slide, i) => (
+                <img
                   key={i}
-                  data-dot={i}
-                  aria-label={`Slide ${i + 1}`}
-                  className={`hero-dot w-1.5 h-1.5 rounded-full transition-all duration-300 ${i === 0 ? 'bg-white' : 'bg-white/30'}`}
+                  src={publicMediaPath(slide.image)}
+                  alt={slide.alt}
+                  data-slide={i}
+                  className={`home-hero__media absolute inset-0 w-full h-full object-cover opacity-80 transition-opacity duration-1000 hero-slide ${i === 0 ? 'hero-slide--active' : 'opacity-0'}`}
                 />
               ))}
-            </div>
-            <script dangerouslySetInnerHTML={{ __html: `
-              (function() {
-                var slides = document.querySelectorAll('.hero-slide');
-                var dots = document.querySelectorAll('.hero-dot');
-                var current = 0;
-                function goTo(n) {
-                  slides[current].style.opacity = '0';
-                  dots[current].style.background = 'rgba(255,255,255,0.3)';
-                  current = n;
-                  slides[current].style.opacity = '0.8';
-                  dots[current].style.background = 'white';
-                }
-                dots.forEach(function(dot, i) {
-                  dot.addEventListener('click', function() { goTo(i); });
-                });
-                setInterval(function() {
-                  goTo((current + 1) % slides.length);
-                }, 5000);
-              })();
-            `}} />
-          </>
-        ) : (
-          /* SINGLE IMAGE HERO */
-          <img
-            src={publicMediaPath(hero.image)}
-            alt={hero.alt}
-            className="home-hero__media absolute inset-0 w-full h-full object-cover opacity-80"
-          />
-        )}
+              {/* Slideshow dots */}
+              <div className="absolute bottom-8 right-6 md:right-12 z-10 flex gap-2">
+                {hero.slides.map((_, i) => (
+                  <button
+                    key={i}
+                    data-dot={i}
+                    aria-label={`Slide ${i + 1}`}
+                    className={`hero-dot w-1.5 h-1.5 rounded-full transition-all duration-300 ${i === 0 ? 'bg-white' : 'bg-white/30'}`}
+                  />
+                ))}
+              </div>
+              <script dangerouslySetInnerHTML={{ __html: `
+                (function() {
+                  var slides = document.querySelectorAll('.hero-slide');
+                  var dots = document.querySelectorAll('.hero-dot');
+                  var current = 0;
+                  function goTo(n) {
+                    slides[current].style.opacity = '0';
+                    dots[current].style.background = 'rgba(255,255,255,0.3)';
+                    current = n;
+                    slides[current].style.opacity = '0.8';
+                    dots[current].style.background = 'white';
+                  }
+                  dots.forEach(function(dot, i) {
+                    dot.addEventListener('click', function() { goTo(i); });
+                  });
+                  setInterval(function() {
+                    goTo((current + 1) % slides.length);
+                  }, 5000);
+                })();
+              `}} />
+            </>
+          ) : (
+            /* SINGLE IMAGE HERO */
+            <img
+              src={publicMediaPath(hero.image)}
+              alt={hero.alt}
+              className="home-hero__media absolute inset-0 w-full h-full object-cover opacity-80"
+            />
+          )}
+        </div>
 
         <div className="home-hero__meta" aria-hidden="true">
           Architecture · Interiors · Visualisation<br />Abuja / Worldwide
@@ -176,11 +178,11 @@ export default function Home() {
       </section>
 
       {/* SELECTED WORK */}
-      <section id="work" data-motion-section className="editorial-section editorial-section--bone py-28 md:py-40 px-6 md:px-12">
-        <div className="mb-20 md:mb-28 flex justify-between items-end editorial-rule border-b pb-8">
-          <div>
-            <p className="section-kicker text-xs uppercase tracking-widest text-zinc-400 mb-3">Selected Work</p>
-            <h2 className="section-title font-display text-5xl md:text-7xl font-light">Projects</h2>
+      <section id="work" data-motion-section className="project-showcase editorial-section editorial-section--bone px-6 md:px-12">
+        <div className="project-showcase__header editorial-rule border-b">
+          <div className="project-showcase__heading">
+            <h2 className="section-title font-display font-light">Selected work</h2>
+            <p>{String(Math.min(projects.length, 4)).padStart(2, '0')} featured / {String(projects.length).padStart(2, '0')} in archive</p>
           </div>
           <Link
             href="/work"
@@ -190,49 +192,52 @@ export default function Home() {
           </Link>
         </div>
 
-        <div className="folio-grid">
+        <div className="home-project-grid">
           {projects.slice(0, 4).map((project: any, index: number) => (
             <Link
               href={`/work/${project.slug}`}
-              key={index}
+              key={project.slug}
               data-motion-card
-              className="folio-card group flex flex-col"
+              className={`home-project-card group ${index === 0 ? 'home-project-card--lead' : ''}`}
+              aria-label={`View ${project.title}`}
             >
-              <div className="folio-card__media relative w-full bg-zinc-100 overflow-hidden mb-6">
+              <div className="home-project-card__media">
                 <img
                   src={publicMediaPath(project.image)}
                   alt={project.alt_text}
-                  data-motion-image
-                  data-motion-zoom="strong"
-                  className="folio-img w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+                  className="home-project-card__image"
                 />
               </div>
-              <div className="folio-card__meta flex flex-col border-t border-zinc-200 pt-4 gap-3 md:flex-row md:justify-between md:items-start md:gap-0">
-                <div>
-                  <h3 className="folio-card__title font-body text-lg font-normal tracking-tight text-black">
+              <div className="home-project-card__caption">
+                <div className="home-project-card__copy">
+                  <div className="home-project-card__context">
+                    <span>{project.category}</span>
+                    <span>{project.location}</span>
+                  </div>
+                  <h3 className="home-project-card__title">
                     {project.title}
                   </h3>
-                  <p className="text-xs text-zinc-500 mt-1">{project.location}</p>
-                  {project.description && (
-                    <p className="text-xs text-zinc-400 mt-2 font-light leading-relaxed max-w-xs">
-                      {project.description}
-                    </p>
+                  {index === 0 && project.description && (
+                    <p className="home-project-card__description">{project.description}</p>
                   )}
                 </div>
-                <span className="folio-card__category self-start text-xs font-light text-zinc-400 uppercase tracking-wider bg-zinc-100 px-3 py-1 rounded-full md:ml-4 md:shrink-0">
-                  {project.category}
+                <span className="home-project-card__action" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none">
+                    <path d="M5 19 19 5M8 5h11v11" />
+                  </svg>
                 </span>
               </div>
             </Link>
           ))}
         </div>
 
-        <div className="mt-24 md:mt-36 editorial-rule border-t pt-10 text-center">
+        <div className="project-showcase__footer editorial-rule border-t">
           <Link
             href="/work"
-            className="text-link text-xs uppercase tracking-widest text-zinc-500 hover:text-black transition-colors"
+            className="project-showcase__archive-link"
           >
-            See all {projects.length} projects →
+            <span>Explore the complete archive</span>
+            <span aria-hidden="true">{String(projects.length).padStart(2, '0')} projects</span>
           </Link>
         </div>
       </section>
