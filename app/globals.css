@@ -290,15 +290,14 @@ nav.fixed [aria-label="Primary navigation"] a[aria-current="page"]::after {
 .home-hero__media {
   opacity: .92 !important;
   filter: saturate(.82) contrast(1.04);
-  object-fit: contain !important;
+  object-fit: cover;
+  object-position: center;
 }
 
 .home-hero__frame {
-  --hero-frame-gutter: max(.6rem, calc((100vw - 82.5rem) / 2));
   position: absolute;
   inset: 0;
   overflow: hidden;
-  clip-path: inset(0 var(--hero-frame-gutter));
 }
 
 .home-hero__meta {
@@ -770,13 +769,6 @@ nav.fixed [aria-label="Primary navigation"] a[aria-current="page"]::after {
 .pricing-card:hover h3,
 .pricing-card:hover div span:last-child {
   color: var(--bone) !important;
-}
-
-@media (max-width: 1023px) {
-  .home-hero__media {
-    object-fit: cover !important;
-    object-position: center;
-  }
 }
 
 @media (max-width: 767px) {
