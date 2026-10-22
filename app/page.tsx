@@ -72,7 +72,7 @@ export default function Home() {
       <NavBar heroGradient />
 
       {/* HERO */}
-      <section data-motion-hero className="home-hero relative h-screen w-full bg-black flex items-end p-6 md:p-12 overflow-hidden">
+      <section data-motion-hero className="home-hero relative w-full bg-black flex items-end p-6 md:p-12 overflow-hidden">
 
         <div className="home-hero__frame">
           {isVideo ? (

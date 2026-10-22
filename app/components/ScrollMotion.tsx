@@ -20,6 +20,10 @@ export default function ScrollMotion() {
         const media = hero.querySelectorAll<HTMLImageElement | HTMLVideoElement>('img, video')
         const frameGutter = () => Math.max(9.6, (window.innerWidth - 1320) / 2)
         const containedMediaScale = (_index: number, element: HTMLImageElement | HTMLVideoElement) => {
+          // Mobile media fills the hero; shrinking it would expose black edges.
+          // Re-evaluate on refresh so rotating/resizing restores desktop framing.
+          if (window.matchMedia('(max-width: 1023px)').matches) return 1
+
           const width = element.clientWidth || window.innerWidth
           const height = element.clientHeight || window.innerHeight
           const intrinsicWidth = element instanceof HTMLVideoElement ? element.videoWidth : element.naturalWidth
