@@ -6,6 +6,12 @@ const root = process.cwd()
 const out = path.join(root, 'out')
 const sitemap = await readFile(path.join(out, 'sitemap.xml'), 'utf8')
 const urls = [...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map((match) => match[1])
+const portfolio = JSON.parse(await readFile(path.join(root, 'data/portfolio.json'), 'utf8'))
+const blog = JSON.parse(await readFile(path.join(root, 'data/blog.json'), 'utf8'))
+const expectedPaths = ['/', '/work/', '/about/', '/services/', '/blog/',
+  ...portfolio.projects.map((project) => `/work/${project.slug}/`),
+  ...blog.posts.map((post) => `/blog/${post.slug}/`),
+]
 const titles = new Set()
 let imageCount = 0
 
@@ -18,7 +24,7 @@ const fileForUrl = (url) => {
 }
 
 assert.equal(new Set(urls).size, urls.length, 'Duplicate sitemap entries')
-assert(urls.includes('https://www.adav33ze.com/services/'), 'Services missing from sitemap')
+assert.deepEqual(new Set(urls), new Set(expectedPaths.map((pathname) => `https://www.adav33ze.com${pathname}`)), 'Sitemap does not match all published pages')
 
 for (const url of urls) {
   assert(url.startsWith('https://www.adav33ze.com/'), `Wrong canonical host: ${url}`)
@@ -34,6 +40,8 @@ for (const url of urls) {
     assert(attr(meta(html, name) || '', 'content'), `Missing ${name}: ${url}`)
   }
   assert.equal(attr(meta(html, 'og:url'), 'content'), url, `Wrong social URL: ${url}`)
+  const socialImage = decode(attr(meta(html, 'og:image'), 'content'))
+  if (new URL(socialImage).origin === 'https://www.adav33ze.com') await access(fileForUrl(socialImage))
   assert(!/noindex/.test(attr(meta(html, 'robots') || '', 'content') || ''), `Page is noindex: ${url}`)
   assert(!/<link\b[^>]*rel="stylesheet"/.test(html), `Blocking stylesheet: ${url}`)
   for (const [, json] of html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)) {
@@ -44,6 +52,9 @@ for (const url of urls) {
   const jsonLd = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].flatMap((match) => JSON.parse(match[1]))
   if (new URL(url).pathname.startsWith('/blog/') && url !== 'https://www.adav33ze.com/blog/') {
     assert(jsonLd.some((item) => item['@type'] === 'BlogPosting'), `Missing article schema: ${url}`)
+  }
+  if (new URL(url).pathname.startsWith('/work/') && url !== 'https://www.adav33ze.com/work/') {
+    assert(jsonLd.some((item) => item['@type'] === 'CreativeWork'), `Missing project schema: ${url}`)
   }
   for (const [tag] of html.matchAll(/<img\b[^>]*>/g)) {
     imageCount++

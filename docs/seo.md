@@ -13,6 +13,10 @@ npm run check:seo
 
 `npm run dev` and `npm run build` generate responsive WebP images before Next.js runs. The exported website is in `out/`. `next start` does not serve a static export; use a static web server or the hosting provider's preview.
 
+## Dependency security
+
+The pre-release review on 26 October 2026 updated Next.js to 16.4.3, Sharp to 0.35.5 and PostCSS to 8.5.32, and refreshed compatible transitive dependencies. `@tailwindcss/typography` pins an older selector parser, so the scoped npm override selects the patched 6.x parser without changing the typography plugin. Keep that override until the plugin updates its dependency. The complete dependency audit reported zero vulnerabilities after these updates. Install with `npm ci` to reproduce the reviewed lockfile; recheck with `npm audit` before future releases.
+
 The image script reads the CMS JSON in `data/`, preserves original uploads and creates content-hashed variants in `public/optimized/`, a mapping in `lib/generated-media.json`, and a JPEG social preview. Commit these generated files alongside source changes when updating the CMS images. Missing local image files fail the build rather than publishing broken images. External image URLs fall back to the original URL; supply local images for automatic optimization.
 
 ## Hosting and caching
