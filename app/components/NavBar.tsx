@@ -40,6 +40,7 @@ export default function NavBar({ forceLight = false, heroGradient = false }: Nav
         `}
       >
         <Link
+          prefetch={false}
           href="/"
           className={`
             text-xs uppercase tracking-wider md:tracking-widest font-light transition-colors duration-300
@@ -54,10 +55,10 @@ export default function NavBar({ forceLight = false, heroGradient = false }: Nav
           flex gap-4 md:gap-8 text-xs uppercase tracking-wider md:tracking-widest transition-colors duration-300
           ${isLight ? 'text-black' : 'text-white'}
         `}>
-          <Link href="/work" aria-current={pathname.startsWith('/work') ? 'page' : undefined}>Work</Link>
-          <Link href="/blog" aria-current={pathname.startsWith('/blog') ? 'page' : undefined}>Journal</Link>
-          <Link href="/about" aria-current={pathname === '/about' ? 'page' : undefined}>About</Link>
-          <Link href="/services" aria-current={pathname === '/services' ? 'page' : undefined}>Pricing</Link>
+          <Link prefetch={false} href="/work/" aria-current={pathname.startsWith('/work') ? 'page' : undefined}>Work</Link>
+          <Link prefetch={false} href="/blog/" aria-current={pathname.startsWith('/blog') ? 'page' : undefined}>Journal</Link>
+          <Link prefetch={false} href="/about/" aria-current={pathname.replace(/\/$/, '') === '/about' ? 'page' : undefined}>About</Link>
+          <Link prefetch={false} href="/services/" aria-current={pathname.replace(/\/$/, '') === '/services' ? 'page' : undefined}>Pricing</Link>
         </div>
       </div>
     </nav>

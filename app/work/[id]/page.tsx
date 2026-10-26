@@ -1,6 +1,9 @@
 import Link from 'next/link'
 import NavBar from '../../components/NavBar'
-import Image from 'next/image'
+import { notFound } from 'next/navigation'
+import ResponsiveImage from '../../components/ResponsiveImage'
+import StructuredData from '../../components/StructuredData'
+import { pageMetadata, canonicalUrl, siteUrl, breadcrumbs } from '../../../lib/seo'
 import portfolioData from '../../../data/portfolio.json'
 import ReactMarkdown from 'react-markdown'
 import { publicMediaPath } from '../../../lib/media'
@@ -8,6 +11,8 @@ import { publicMediaPath } from '../../../lib/media'
 interface PageProps {
   params: Promise<{ id: string }>
 }
+
+export const dynamicParams = false
 
 function slugify(title: string) {
   return title.toLowerCase().replace(/[^a-z0-9]+/g, '-')
@@ -24,10 +29,12 @@ export async function generateMetadata({ params }: PageProps) {
   const project = portfolioData.projects.find(
     (p: any) => p.id === id || p.slug === id || slugify(p.title) === id
   )
-  return {
-    title: project ? `${project.title} — Abdulrahman` : 'Project — Abdulrahman',
-    description: project?.description,
-  }
+  if (!project) notFound()
+  return pageMetadata({
+    title: `${project.title} — ${project.category}`,
+    description: `${project.description} ${project.location}. An architecture and design project by Abdulrahman.`,
+    path: `/work/${id}`, image: project.image, imageAlt: project.alt_text,
+  })
 }
 
 export default async function ProjectPage({ params }: PageProps) {
@@ -46,29 +53,34 @@ export default async function ProjectPage({ params }: PageProps) {
   const hasWriteUp = project?.write_up && !project.write_up.startsWith('TODO')
 
   if (!project) {
-    return (
-      <div className="min-h-screen bg-white text-black flex flex-col items-center justify-center p-6">
-        <h1 className="font-display text-2xl font-light mb-4">Project Not Found</h1>
-        <Link href="/work" className="text-xs uppercase tracking-widest border-b border-black pb-1">
-          Return to Work
-        </Link>
-      </div>
-    )
+    notFound()
   }
 
   return (
     <div className="site-shell">
+      <StructuredData data={[
+        {
+          '@context': 'https://schema.org', '@type': 'CreativeWork',
+          '@id': `${canonicalUrl(`/work/${id}`)}#project`,
+          name: project.title, description: project.description,
+          url: canonicalUrl(`/work/${id}`),
+          image: new URL(publicMediaPath(project.image), siteUrl).href,
+          creator: { '@id': `${siteUrl}/#abdulrahman` },
+          contentLocation: { '@type': 'Place', name: project.location },
+        },
+        breadcrumbs([{ name: 'Home', path: '/' }, { name: 'Work', path: '/work' }, { name: project.title, path: `/work/${id}` }]),
+      ]} />
       {/* NAV */}
       <NavBar forceLight />
 
       {/* HERO */}
       <section data-motion-hero className="project-hero relative h-[88vh] w-auto bg-zinc-900 overflow-hidden flex items-end p-6 md:p-12">
-        <Image
+        <ResponsiveImage
           src={publicMediaPath(project.image)}
           alt={project.alt_text}
-          fill
-          className="object-cover opacity-90"
-          priority
+          className="absolute inset-0 h-full w-full object-cover opacity-90"
+          loading="eager"
+          fetchPriority="high"
           sizes="100vw"
         />
         <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/10 to-transparent" />
@@ -133,13 +145,12 @@ export default async function ProjectPage({ params }: PageProps) {
                 className="relative w-full overflow-hidden bg-zinc-100"
                 style={{ aspectRatio: i % 3 === 1 ? '16/9' : '3/2' }}
               >
-                <Image
+                <ResponsiveImage
                   src={publicMediaPath(item.image)}
                   alt={item.alt_text}
                   data-motion-image
                   data-motion-zoom="strong"
-                  fill
-                  className="object-cover"
+                  className="absolute inset-0 h-full w-full object-cover"
                   sizes="(max-width: 768px) 100vw, (max-width: 1280px) 90vw, 1280px"
                 />
               </div>

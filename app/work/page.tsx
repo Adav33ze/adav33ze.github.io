@@ -2,11 +2,14 @@ import Link from 'next/link'
 import NavBar from '../components/NavBar'
 import portfolioData from '../../data/portfolio.json'
 import { publicMediaPath } from '../../lib/media'
+import ResponsiveImage from '../components/ResponsiveImage'
+import { pageMetadata } from '../../lib/seo'
 
-export const metadata = {
-  title: 'Work — Abdulrahman | Architect & Interior Designer',
+export const metadata = pageMetadata({
+  path: '/work',
+  title: 'Architecture & Interior Design Projects | Abdulrahman',
   description: 'Selected architecture and interior design projects by Abdulrahman, based in Abuja and working across Nigeria and internationally.',
-}
+})
 
 export default function WorkPage() {
   const projects = portfolioData.projects
@@ -22,7 +25,7 @@ export default function WorkPage() {
           <p className="section-kicker text-xs uppercase tracking-widest text-zinc-400 mb-6">Work</p>
           {/* FIX: text-4xl base (was text-5xl) */}
           <h1 className="font-display text-4xl md:text-7xl font-light tracking-tight max-w-2xl">
-            Selected work, 2013 — present.
+            Selected work, 2013 — present.<span className="sr-only"> Architecture &amp; interior design</span>
           </h1>
           <p className="mt-6 text-sm font-light text-zinc-500 max-w-xl">
             Residential, hospitality, and institutional projects across Abuja and beyond — from early concept through to completed construction.
@@ -35,15 +38,17 @@ export default function WorkPage() {
         <div className="folio-grid max-w-7xl mx-auto">
           {projects.map((project: any, index: number) => (
             <Link
+              prefetch={false}
               href={`/work/${project.slug}`}
               key={index}
               data-motion-card
               className="folio-card group flex flex-col"
             >
               <div className="folio-card__media relative w-full bg-zinc-100 overflow-hidden mb-6">
-                <img
+                <ResponsiveImage
                   src={publicMediaPath(project.image)}
                   alt={project.alt_text}
+                  sizes={index % 4 === 0 || index % 4 === 3 ? '(max-width: 767px) calc(100vw - 48px), (max-width: 1376px) 58vw, 746px' : '(max-width: 767px) calc(100vw - 48px), (max-width: 1376px) 33vw, 427px'}
                   data-motion-image
                   data-motion-zoom="strong"
                   className="folio-img w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
@@ -51,9 +56,9 @@ export default function WorkPage() {
               </div>
               <div className="folio-card__meta flex flex-col border-t border-zinc-200 pt-4 gap-3 md:flex-row md:justify-between md:items-start md:gap-0">
                 <div>
-                  <h3 className="folio-card__title font-body text-lg font-normal tracking-tight text-black">
+                  <h2 className="folio-card__title font-body text-lg font-normal tracking-tight text-black">
                     {project.title}
-                  </h3>
+                  </h2>
                   <p className="text-xs text-zinc-500 mt-1">{project.location}</p>
                   {project.description && (
                     <p className="text-xs text-zinc-400 mt-2 font-light leading-relaxed max-w-xs">

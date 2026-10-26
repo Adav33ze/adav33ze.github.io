@@ -2,11 +2,13 @@ import Link from 'next/link'
 import NavBar from '../components/NavBar'
 import servicesData from '../../data/services.json'
 import { contact } from '../../lib/contact'
+import { pageMetadata } from '../../lib/seo'
 
-export const metadata = {
-  title: 'About — Abdulrahman | Architect & Interior Designer',
+export const metadata = pageMetadata({
+  path: '/about',
+  title: 'About Abdulrahman, Architect & Interior Designer in Abuja',
   description: 'Abdulrahman is an Architect and Interior Designer based in Abuja, with over a decade of experience in residential, hospitality, and institutional design across Nigeria and internationally.',
-}
+})
 
 const career = [
   {
@@ -74,7 +76,7 @@ export default function AboutPage() {
           <div className="lg:col-span-8">
             <p className="section-kicker text-xs uppercase tracking-widest text-zinc-400 mb-6">Profile</p>
             <h1 className="font-display text-5xl md:text-7xl font-light tracking-tight leading-tight">
-              Abdulrahman
+              Abdulrahman<span className="sr-only"> — Architect &amp; Interior Designer in Abuja</span>
             </h1>
             <p className="font-body text-xs uppercase tracking-widest text-zinc-400 mt-4">
               Architect & Interior Designer — Abuja, Nigeria

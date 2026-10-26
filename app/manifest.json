@@ -1,6 +1,7 @@
 {
-  "name": "MyWebSite",
-  "short_name": "MySite",
+  "name": "ADAV33ZE — Abdulrahman, Architect & Interior Designer",
+  "short_name": "ADAV33ZE",
+  "start_url": "/",
   "icons": [
     {
       "src": "/web-app-manifest-192x192.png",
@@ -15,7 +16,7 @@
       "purpose": "maskable"
     }
   ],
-  "theme_color": "#ffffff",
-  "background_color": "#ffffff",
+  "theme_color": "#171713",
+  "background_color": "#f2efe8",
   "display": "standalone"
 }

@@ -6,12 +6,15 @@ import renderingPackages from '../../data/rendering-packages.json'
 import { getUsdToNgnRate, formatNgn } from '../../lib/exchange-rate'
 import { contactMethods } from '../../lib/contact'
 import { publicMediaPath } from '../../lib/media'
+import ResponsiveImage from '../components/ResponsiveImage'
+import { pageMetadata } from '../../lib/seo'
 
-export const metadata = {
-  title: 'Services & Pricing — Abdulrahman | Architect & Interior Designer',
+export const metadata = pageMetadata({
+  path: '/services',
+  title: 'Architecture, Interior Design & 3D Rendering Services in Abuja',
   description:
     'Architectural design, interior design, and project delivery services in Abuja, Nigeria — plus fixed pricing for photorealistic 3D renders.',
-}
+})
 
 type Service = {
   title: string
@@ -70,7 +73,7 @@ export default async function ServicesPricingPage() {
               Services &amp; Pricing
             </p>
             <h1 className="font-display text-5xl md:text-7xl font-light tracking-tight leading-tight">
-              What I do, and what<br />the renders cost.
+              What I do, and what<br />the renders cost.<span className="sr-only"> Architecture, interior design &amp; 3D rendering services</span>
             </h1>
           </div>
           <div className="lg:col-span-4 space-y-3 text-xs uppercase tracking-wider text-zinc-400">
@@ -91,9 +94,12 @@ export default async function ServicesPricingPage() {
 
         {heroImage && (
           <div className="max-w-7xl mx-auto">
-            <img
+            <ResponsiveImage
               src={publicMediaPath(heroImage)}
               alt={heroImageAlt || ''}
+              sizes="(max-width: 1376px) calc(100vw - 48px), 1280px"
+              loading="eager"
+              fetchPriority="high"
               className="w-full h-[50vh] md:h-[60vh] object-cover"
             />
           </div>
@@ -158,9 +164,10 @@ export default async function ServicesPricingPage() {
               <p className="section-title font-display text-4xl md:text-6xl font-light tracking-[-.03em] mb-10">{category.label}</p>
 
               {category.image && (
-                <img
+                <ResponsiveImage
                   src={publicMediaPath(category.image)}
                   alt={category.imageAlt || ''}
+                  sizes="(max-width: 1376px) calc(100vw - 48px), 1280px"
                   className="w-full h-[40vh] md:h-[45vh] object-cover mb-8"
                 />
               )}

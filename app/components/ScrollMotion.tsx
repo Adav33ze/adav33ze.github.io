@@ -1,27 +1,22 @@
 'use client'
 
-import { useLayoutEffect } from 'react'
+import { useEffect } from 'react'
 import { usePathname } from 'next/navigation'
-import gsap from 'gsap'
-import { ScrollTrigger } from 'gsap/ScrollTrigger'
-
-gsap.registerPlugin(ScrollTrigger)
 
 export default function ScrollMotion() {
   const pathname = usePathname()
 
-  useLayoutEffect(() => {
+  useEffect(() => {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
 
-    const context = gsap.context(() => {
-      const heroes = gsap.utils.toArray<HTMLElement>('[data-motion-hero]')
-      heroes.forEach((hero) => {
-        gsap.fromTo(
-          hero.querySelectorAll('[data-hero-content]'),
-          { y: 48, autoAlpha: 0, filter: 'blur(12px)', clipPath: 'inset(0 0 100% 0)' },
-          { y: 0, autoAlpha: 1, filter: 'blur(0px)', clipPath: 'inset(0 0 0% 0)', duration: 1.15, stagger: 0.1, ease: 'expo.out', delay: 0.18 }
-        )
-      })
+    let cancelled = false
+    let revert: (() => void) | undefined
+    // Load decorative scroll effects separately after the first paint.
+    void Promise.all([import('gsap'), import('gsap/ScrollTrigger')]).then(([{ default: gsap }, { ScrollTrigger }]) => {
+      if (cancelled) return
+      gsap.registerPlugin(ScrollTrigger)
+      const context = gsap.context(() => {
+      // Hero text stays visible; hiding it during hydration delays LCP.
 
       gsap.utils.toArray<HTMLElement>('[data-motion-section]').forEach((section) => {
         const heading = section.querySelector<HTMLElement>('h1, h2')
@@ -98,9 +93,14 @@ export default function ScrollMotion() {
           )
         })
       })
-    })
+      })
+      revert = () => context.revert()
+    }).catch(() => { /* Content remains visible if decorative effects cannot load. */ })
 
-    return () => context.revert()
+    return () => {
+      cancelled = true
+      revert?.()
+    }
   }, [pathname])
 
   return null

@@ -8,11 +8,11 @@ import profileData from '../data/profile.json'
 import testimonialsData from '../data/testimonials.json'
 import { contact } from '../lib/contact'
 import { publicMediaPath } from '../lib/media'
+import ResponsiveImage from './components/ResponsiveImage'
+import HeroVideo from './components/HeroVideo'
+import { pageMetadata, defaultTitle, defaultDescription } from '../lib/seo'
 
-export const metadata = {
-  title: 'Abdulrahman — Architect & Interior Designer',
-  description: 'Abdulrahman is an Architect and Interior Designer based in Abuja, Nigeria, working across residential, hospitality, and institutional projects locally and internationally.',
-}
+export const metadata = pageMetadata({ title: defaultTitle, description: defaultDescription, path: '/' })
 
 // Shape of hero.json as managed through the CMS (data/hero.json).
 // Fields are optional here because the CMS does not guarantee every
@@ -76,25 +76,18 @@ export default function Home() {
 
         <div className="home-hero__frame">
           {isVideo ? (
-            <video
-              autoPlay
-              muted
-              loop
-              playsInline
-              preload="metadata"
-              poster={publicMediaPath(hero.videoPoster || hero.image)}
-              className="home-hero__media absolute inset-0 h-full w-full object-cover opacity-80"
-            >
-              <source src={publicMediaPath(hero.video)} />
-            </video>
+            <HeroVideo src={publicMediaPath(hero.video)} poster={hero.videoPoster || hero.image} alt={hero.alt} />
           ) : isSlideshow ? (
             /* SLIDESHOW HERO */
             <>
               {hero.slides.map((slide, i) => (
-                <img
+                <ResponsiveImage
                   key={i}
                   src={publicMediaPath(slide.image)}
                   alt={slide.alt}
+                  sizes="100vw"
+                  loading={i === 0 ? 'eager' : 'lazy'}
+                  fetchPriority={i === 0 ? 'high' : 'low'}
                   data-slide={i}
                   className={`home-hero__media absolute inset-0 w-full h-full object-cover opacity-80 transition-opacity duration-1000 hero-slide ${i === 0 ? 'hero-slide--active' : 'opacity-0'}`}
                 />
@@ -133,9 +126,12 @@ export default function Home() {
             </>
           ) : (
             /* SINGLE IMAGE HERO */
-            <img
+            <ResponsiveImage
               src={publicMediaPath(hero.image)}
               alt={hero.alt}
+              sizes="100vw"
+              loading="eager"
+              fetchPriority="high"
               className="home-hero__media absolute inset-0 w-full h-full object-cover opacity-80"
             />
           )}
@@ -147,7 +143,7 @@ export default function Home() {
         <div data-hero-content className="home-hero__content relative z-10 max-w-4xl">
           {/* Dictionary definition hero */}
           <h1 className="home-hero__wordmark font-display text-5xl md:text-8xl text-white font-light tracking-tight leading-none">
-            adavize
+            adavize<span className="sr-only"> — Architect &amp; Interior Designer in Abuja, Nigeria</span>
           </h1>
           <p className="font-body text-base md:text-2xl text-zinc-300 tracking-wide font-light mt-3 mb-6">
             /ˌɑːdɑːˈviːzeɪ/ &nbsp; n.
@@ -167,6 +163,7 @@ export default function Home() {
           )}
           <div className="mt-8 flex gap-4 flex-wrap">
             <Link
+              prefetch={false}
               href="/work"
               className="hero-primary-action text-xs uppercase tracking-widest bg-white text-black px-6 py-3 hover:bg-zinc-200 transition-colors inline-flex items-center"
             >
@@ -185,6 +182,7 @@ export default function Home() {
             <p>{String(Math.min(projects.length, 4)).padStart(2, '0')} featured / {String(projects.length).padStart(2, '0')} in archive</p>
           </div>
           <Link
+            prefetch={false}
             href="/work"
             className="text-link text-xs uppercase tracking-widest text-zinc-500 hover:text-black"
           >
@@ -195,6 +193,7 @@ export default function Home() {
         <div className="home-project-grid">
           {projects.slice(0, 4).map((project: any, index: number) => (
             <Link
+              prefetch={false}
               href={`/work/${project.slug}`}
               key={project.slug}
               data-motion-card
@@ -202,9 +201,10 @@ export default function Home() {
               aria-label={`View ${project.title}`}
             >
               <div className="home-project-card__media">
-                <img
+                <ResponsiveImage
                   src={publicMediaPath(project.image)}
                   alt={project.alt_text}
+                  sizes={index === 0 ? '(max-width: 1023px) calc(100vw - 48px), calc(100vw - 96px)' : '(max-width: 767px) calc(100vw - 48px), (max-width: 1023px) calc((100vw - 80px) / 2), calc((100vw - 160px) / 3)'}
                   className="home-project-card__image"
                 />
               </div>
@@ -233,6 +233,7 @@ export default function Home() {
 
         <div className="project-showcase__footer editorial-rule border-t">
           <Link
+            prefetch={false}
             href="/work"
             className="project-showcase__archive-link"
           >
@@ -266,6 +267,7 @@ export default function Home() {
             </div>
             <div className="mt-12 flex gap-6 flex-wrap">
               <Link
+                prefetch={false}
                 href="/about"
                 className="text-link text-xs uppercase tracking-widest text-[#fbf9f4]"
               >
@@ -276,9 +278,10 @@ export default function Home() {
           </div>
           <div className="lg:col-span-5 w-full flex justify-end">
             <div data-motion-slide className="relative aspect-[4/5] w-full max-w-md bg-zinc-800 overflow-hidden shadow-2xl">
-              <img
+              <ResponsiveImage
                 src={publicMediaPath(profileData.image)}
                 alt={profileData.alt}
+                sizes="(max-width: 495px) calc(100vw - 48px), 448px"
                 className="w-full h-full object-cover object-center saturate-[.72] contrast-[1.04] hover:saturate-100 hover:scale-[1.025] transition-all duration-700"
               />
             </div>
@@ -321,6 +324,7 @@ export default function Home() {
               <h2 className="section-title font-display text-5xl md:text-7xl font-light">Journal</h2>
             </div>
             <Link
+              prefetch={false}
               href="/blog"
               className="text-link text-xs uppercase tracking-widest text-zinc-500 hover:text-black transition-colors"
             >
@@ -330,6 +334,7 @@ export default function Home() {
           <div className="divide-y divide-zinc-100">
             {posts.slice(0, 2).map((post: any) => (
               <Link
+                prefetch={false}
                 key={post.slug}
                 href={`/blog/${post.slug}`}
                 data-motion-card

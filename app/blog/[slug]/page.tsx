@@ -2,10 +2,15 @@ import Link from 'next/link'
 import NavBar from '../../components/NavBar'
 import blogData from '../../../data/blog.json'
 import ReactMarkdown from 'react-markdown'
+import { notFound } from 'next/navigation'
+import StructuredData from '../../components/StructuredData'
+import { pageMetadata, canonicalUrl, siteUrl, breadcrumbs } from '../../../lib/seo'
 
 interface PageProps {
   params: Promise<{ slug: string }>
 }
+
+export const dynamicParams = false
 
 const sortedPosts = [...blogData.posts].sort(
   (a, b) => new Date(b.date).getTime() - new Date(a.date).getTime()
@@ -25,10 +30,11 @@ export async function generateStaticParams() {
 export async function generateMetadata({ params }: PageProps) {
   const { slug } = await params
   const post = sortedPosts.find((p) => p.slug === slug)
-  return {
-    title: post ? `${post.title} — Abdulrahman` : 'Post Not Found — Abdulrahman',
-    description: post?.excerpt,
-  }
+  if (!post) notFound()
+  return pageMetadata({
+    title: post.title, description: post.excerpt,
+    path: `/blog/${slug}`, publishedTime: new Date(post.date).toISOString(),
+  })
 }
 
 export default async function BlogPostPage({ params }: PageProps) {
@@ -39,18 +45,23 @@ export default async function BlogPostPage({ params }: PageProps) {
   const nextPost = postIndex < sortedPosts.length - 1 ? sortedPosts[postIndex + 1] : null
 
   if (!post) {
-    return (
-      <div className="min-h-screen bg-white flex flex-col items-center justify-center p-6">
-        <h1 className="font-display text-2xl font-light mb-4">Post Not Found</h1>
-        <Link href="/blog" className="text-xs uppercase tracking-widest border-b border-black pb-1">
-          Back to Journal
-        </Link>
-      </div>
-    )
+    notFound()
   }
 
   return (
     <div className="site-shell article-shell">
+      <StructuredData data={[
+        {
+          '@context': 'https://schema.org', '@type': 'BlogPosting',
+          '@id': `${canonicalUrl(`/blog/${slug}`)}#article`,
+          headline: post.title, description: post.excerpt,
+          datePublished: new Date(post.date).toISOString(),
+          author: { '@id': `${siteUrl}/#abdulrahman`, '@type': 'Person', name: 'Abdulrahman', url: canonicalUrl('/about') },
+          mainEntityOfPage: canonicalUrl(`/blog/${slug}`),
+          inLanguage: 'en',
+        },
+        breadcrumbs([{ name: 'Home', path: '/' }, { name: 'Journal', path: '/blog' }, { name: post.title, path: `/blog/${slug}` }]),
+      ]} />
       {/* NAV */}
       <NavBar forceLight />
 

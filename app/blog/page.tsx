@@ -1,11 +1,13 @@
 import Link from 'next/link'
 import NavBar from '../components/NavBar'
 import blogData from '../../data/blog.json'
+import { pageMetadata } from '../../lib/seo'
 
-export const metadata = {
-  title: 'Journal — Abdulrahman',
+export const metadata = pageMetadata({
+  path: '/blog',
+  title: 'Architecture & Interior Design Journal | Abdulrahman',
   description: 'Notes on architecture, interior design, and the built environment from Abdulrahman, based in Abuja, Nigeria.',
-}
+})
 
 function formatDate(dateStr: string) {
   return new Date(dateStr).toLocaleDateString('en-GB', {
@@ -39,6 +41,7 @@ export default function BlogPage() {
         <div className="max-w-7xl mx-auto">
         {posts.map((post, index) => (
           <Link
+            prefetch={false}
             key={post.slug}
             href={`/blog/${post.slug}`}
             data-motion-card
