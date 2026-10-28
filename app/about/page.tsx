@@ -1,6 +1,6 @@
 import Link from 'next/link'
 import NavBar from '../components/NavBar'
-import servicesData from '../../data/services.json'
+import { services, serviceHref } from '../../lib/services'
 import { contact } from '../../lib/contact'
 import { pageMetadata } from '../../lib/seo'
 
@@ -61,8 +61,6 @@ const education = [
     year: '2013',
   },
 ]
-
-const { services } = servicesData as { services: { title: string; description: string; href?: string }[] }
 
 export default function AboutPage() {
   return (
@@ -140,13 +138,9 @@ export default function AboutPage() {
               {services.map((service, i) => (
                 <div key={service.title} data-motion-card className="editorial-rule flex items-center gap-5 py-6 border-b border-zinc-100">
                   <span className="text-xs text-zinc-300 tabular-nums">{String(i + 1).padStart(2, '0')}</span>
-                  {service.href ? (
-                    <Link prefetch={false} href={service.href} className="font-display text-2xl font-light text-zinc-800 underline decoration-zinc-300 hover:decoration-black">
-                      {service.title} →
-                    </Link>
-                  ) : (
-                    <span className="font-display text-2xl font-light text-zinc-800">{service.title}</span>
-                  )}
+                  <Link prefetch={false} href={serviceHref(service)} className="font-display text-2xl font-light text-zinc-800 underline decoration-zinc-300 hover:decoration-black">
+                    {service.title} →
+                  </Link>
                 </div>
               ))}
             </div>

@@ -15,3 +15,15 @@ export const contactMethods = [
     : null,
   contact.email ? { label: 'Email', href: `mailto:${contact.email}` } : null,
 ].filter((method): method is { label: string; href: string } => method !== null)
+
+export function projectEnquiryMethods(serviceTitle: string) {
+  const message = `Hello Abdulrahman, I would like to discuss ${serviceTitle.toLowerCase()}.\n\nProject location:\nCurrent stage:\nHelp needed:`
+  return contactMethods.map((method) => ({
+    ...method,
+    href: method.label === 'Email'
+      ? `${method.href}?subject=${encodeURIComponent(serviceTitle)}&body=${encodeURIComponent(message)}`
+      : method.label === 'WhatsApp'
+        ? `${method.href}?text=${encodeURIComponent(message)}`
+        : method.href,
+  }))
+}

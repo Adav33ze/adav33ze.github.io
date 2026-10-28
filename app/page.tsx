@@ -1,5 +1,6 @@
 import Link from 'next/link'
 import NavBar from './components/NavBar'
+import ServiceList from './components/ServiceList'
 import ContactButton from './components/ContactButton'
 import portfolioData from '../data/portfolio.json'
 import blogData from '../data/blog.json'
@@ -174,6 +175,23 @@ export default function Home() {
         </div>
       </section>
 
+      {/* SERVICES */}
+      <section id="services" aria-labelledby="home-services-title" data-motion-section className="editorial-section py-20 md:py-28 px-6 md:px-12 border-b">
+        <div className="max-w-7xl mx-auto">
+          <div className="flex flex-col md:flex-row md:justify-between md:items-end gap-6 mb-10 md:mb-14">
+            <div>
+              <h2 id="home-services-title" className="section-title font-display text-4xl md:text-6xl font-light leading-none">Services</h2>
+              <p className="text-sm md:text-base text-zinc-600 font-light leading-relaxed max-w-xl mt-5">
+                Design, development advice, and project delivery.
+                Explore the scope of each service.
+              </p>
+            </div>
+            <Link prefetch={false} href="/services/" className="text-link text-xs uppercase tracking-widest shrink-0">All services →</Link>
+          </div>
+          <ServiceList />
+        </div>
+      </section>
+
       {/* SELECTED WORK */}
       <section id="work" data-motion-section className="project-showcase editorial-section editorial-section--bone px-6 md:px-12">
         <div className="project-showcase__header editorial-rule border-b">
@@ -240,28 +258,6 @@ export default function Home() {
             <span>Explore the complete archive</span>
             <span aria-hidden="true">{String(projects.length).padStart(2, '0')} projects</span>
           </Link>
-        </div>
-      </section>
-
-      {/* CONSULTANCY */}
-      <section data-motion-section className="editorial-section py-28 md:py-36 px-6 md:px-12 border-t">
-        <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12">
-          <div className="lg:col-span-4">
-            <p className="section-kicker text-xs uppercase tracking-widest">Consultancy</p>
-          </div>
-          <div className="lg:col-span-8 max-w-3xl">
-            <h2 className="section-title font-display text-4xl md:text-6xl font-light leading-none mb-8">
-              Real Estate &amp; Development Consultancy
-            </h2>
-            <p className="text-sm md:text-base text-zinc-600 font-light leading-relaxed max-w-xl">
-              Planning a development, reviewing a design, or working through problems on site?
-              I help property owners, developers, and businesses assess the brief, identify
-              gaps in the plans, and decide what to do next.
-            </p>
-            <Link prefetch={false} href="/services/real-estate-development-consultancy/" className="text-link text-xs uppercase tracking-widest mt-8">
-              Explore consultancy →
-            </Link>
-          </div>
         </div>
       </section>
 
