@@ -8,7 +8,7 @@ const sitemap = await readFile(path.join(out, 'sitemap.xml'), 'utf8')
 const urls = [...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map((match) => match[1])
 const portfolio = JSON.parse(await readFile(path.join(root, 'data/portfolio.json'), 'utf8'))
 const blog = JSON.parse(await readFile(path.join(root, 'data/blog.json'), 'utf8'))
-const expectedPaths = ['/', '/work/', '/about/', '/services/', '/blog/',
+const expectedPaths = ['/', '/work/', '/about/', '/services/', '/services/real-estate-development-consultancy/', '/blog/',
   ...portfolio.projects.map((project) => `/work/${project.slug}/`),
   ...blog.posts.map((post) => `/blog/${post.slug}/`),
 ]
@@ -78,4 +78,22 @@ assert(/<meta\b[^>]*name="robots"[^>]*content="[^"]*noindex/.test(missing), '404
 assert(!missing.includes('rel="canonical"'), '404 must not inherit the home canonical')
 const robots = await readFile(path.join(out, 'robots.txt'), 'utf8')
 assert(robots.includes('Sitemap: https://www.adav33ze.com/sitemap.xml'), 'Wrong robots sitemap')
+
+const consultancyPath = '/services/real-estate-development-consultancy/'
+const consultancy = await readFile(fileForUrl(consultancyPath), 'utf8')
+const consultancySchema = [...consultancy.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)]
+  .flatMap((match) => JSON.parse(match[1]))
+const service = consultancySchema.find((item) => item['@type'] === 'Service')
+assert.equal(service?.url, `https://www.adav33ze.com${consultancyPath}`, 'Wrong consultancy service URL')
+assert.equal(service?.provider?.['@id'], 'https://www.adav33ze.com/#abdulrahman', 'Missing consultancy provider')
+assert(consultancySchema.some((item) => item['@type'] === 'BreadcrumbList'), 'Missing consultancy breadcrumbs')
+for (const pathname of ['/', '/services/', '/about/']) {
+  const html = await readFile(fileForUrl(pathname), 'utf8')
+  assert(html.includes(`href="${consultancyPath}"`), `Consultancy is not discoverable from ${pathname}`)
+}
+for (const pathname of ['/', '/services/', '/about/', consultancyPath]) {
+  const html = await readFile(fileForUrl(pathname), 'utf8')
+  const visibleHtml = html.replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, '').replace(/<style\b[^>]*>[\s\S]*?<\/style>/gi, '')
+  assert(!/\u2014|&mdash;|&#0*8212;|&#x0*2014;/i.test(visibleHtml), `Em dash in page copy or metadata: ${pathname}`)
+}
 console.log(`SEO checks passed: ${urls.length} indexable pages, ${imageCount} responsive images, internal links, social metadata, JSON-LD, sitemap/robots, Analytics configuration and custom 404.`)

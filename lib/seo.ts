@@ -4,8 +4,8 @@ import { publicMediaPath } from './media'
 
 export const siteUrl = 'https://www.adav33ze.com'
 export const siteName = 'ADAV33ZE'
-export const defaultTitle = 'Architect & Interior Designer in Abuja | Abdulrahman'
-export const defaultDescription = 'Architecture, interior design and 3D architectural visualization by Abdulrahman in Abuja, Nigeria. Residential, hospitality and institutional projects worldwide.'
+export const defaultTitle = 'Architecture & Real Estate Consultancy in Abuja | Abdulrahman'
+export const defaultDescription = 'Architecture, interior design, 3D visualisation and real estate development consultancy by Abdulrahman in Abuja. Advice from project brief through construction.'
 
 export function canonicalUrl(path = '/') {
   const pathname = `/${path.replace(/^\/+|\/+$/g, '')}`

@@ -138,12 +138,12 @@ export default function Home() {
         </div>
 
         <div className="home-hero__meta" aria-hidden="true">
-          Architecture · Interiors · Visualisation<br />Abuja / Worldwide
+          Architecture · Interiors · Consultancy · Visualisation<br />Abuja / Worldwide
         </div>
         <div data-hero-content className="home-hero__content relative z-10 max-w-4xl">
           {/* Dictionary definition hero */}
           <h1 className="home-hero__wordmark font-display text-5xl md:text-8xl text-white font-light tracking-tight leading-none">
-            adavize<span className="sr-only"> — Architect &amp; Interior Designer in Abuja, Nigeria</span>
+            adavize<span className="sr-only">: Architecture, Interiors &amp; Real Estate Consultancy in Abuja, Nigeria</span>
           </h1>
           <p className="font-body text-base md:text-2xl text-zinc-300 tracking-wide font-light mt-3 mb-6">
             /ˌɑːdɑːˈviːzeɪ/ &nbsp; n.
@@ -243,6 +243,28 @@ export default function Home() {
         </div>
       </section>
 
+      {/* CONSULTANCY */}
+      <section data-motion-section className="editorial-section py-28 md:py-36 px-6 md:px-12 border-t">
+        <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12">
+          <div className="lg:col-span-4">
+            <p className="section-kicker text-xs uppercase tracking-widest">Consultancy</p>
+          </div>
+          <div className="lg:col-span-8 max-w-3xl">
+            <h2 className="section-title font-display text-4xl md:text-6xl font-light leading-none mb-8">
+              Real Estate &amp; Development Consultancy
+            </h2>
+            <p className="text-sm md:text-base text-zinc-600 font-light leading-relaxed max-w-xl">
+              Planning a development, reviewing a design, or working through problems on site?
+              I help property owners, developers, and businesses assess the brief, identify
+              gaps in the plans, and decide what to do next.
+            </p>
+            <Link prefetch={false} href="/services/real-estate-development-consultancy/" className="text-link text-xs uppercase tracking-widest mt-8">
+              Explore consultancy →
+            </Link>
+          </div>
+        </div>
+      </section>
+
       {/* ABOUT */}
       <section id="about" data-motion-section className="editorial-section--ink py-32 md:py-44 px-6 md:px-12 border-t">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
@@ -253,15 +275,14 @@ export default function Home() {
             </h2>
             <div className="space-y-5 text-[#bcb8ad] font-light leading-relaxed text-sm md:text-base max-w-xl">
               <p>
-                I'm Abdulrahman — an Architect and Interior Designer with over ten years of
+                I'm Abdulrahman, an Architect and Interior Designer with over ten years of
                 experience leading residential, hospitality, and institutional projects across
                 Nigeria and internationally.
               </p>
               <p>
-                My work moves between architecture and interiors, ensuring every space is
-                structurally considered and spatially resolved down to the finish. I'm currently
-                Project Operations Manager at Fazab International Limited, overseeing projects
-                from inception to handover.
+                As Project Operations Manager at Fazab International Limited, I oversee projects
+                from inception to handover. That experience in design, construction, and project
+                management also informs my real estate and development consultancy.
               </p>
               <p>Based in Abuja. Available for projects across Nigeria and beyond.</p>
             </div>

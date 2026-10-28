@@ -7,44 +7,44 @@ import { pageMetadata } from '../../lib/seo'
 export const metadata = pageMetadata({
   path: '/about',
   title: 'About Abdulrahman, Architect & Interior Designer in Abuja',
-  description: 'Abdulrahman is an Architect and Interior Designer based in Abuja, with over a decade of experience in residential, hospitality, and institutional design across Nigeria and internationally.',
+  description: 'Abuja-based architect and interior designer with over a decade in design, construction and project management, offering real estate development consultancy.',
 })
 
 const career = [
   {
     role: 'Project Operations Manager',
     company: 'Fazab International Limited',
-    period: 'October 2024 — Present',
-    description: 'Overseeing projects from inception to completion as part of the senior management team — coordinating design, statutory approvals, and on-site delivery across multiple concurrent developments. Directing collaboration with environmental consultants, regulators, and contractors to keep projects compliant and on schedule.',
+    period: 'October 2024 to Present',
+    description: 'Overseeing projects from inception to completion as part of the senior management team, coordinating design, statutory approvals, and on-site delivery across multiple concurrent developments. Directing collaboration with environmental consultants, regulators, and contractors to keep projects compliant and on schedule.',
   },
   {
     role: 'Senior Architect',
     company: 'NEELDS',
-    period: '2022 — 2024',
+    period: '2022 to 2024',
     description: 'Led architectural design and documentation across residential and institutional projects. Managed client briefs, design development, and coordination with structural and MEP consultants through to construction.',
   },
   {
     role: 'Architect & Interior Designer',
     company: 'Ariah Gray',
-    period: '2020 — 2022',
+    period: '2020 to 2022',
     description: 'Delivered end-to-end architectural and interior design services for high-end residential clients. Responsible for concept design, material specification, contractor coordination, and site supervision.',
   },
   {
     role: 'Architect & Project Manager',
     company: 'Components Consults',
-    period: '2017 — 2020',
+    period: '2017 to 2020',
     description: 'Managed residential and commercial projects from concept through to handover, handling design, approvals, scheduling, and on-site quality control.',
   },
   {
     role: 'Designer',
     company: 'Viz Creative',
-    period: '2015 — 2017',
+    period: '2015 to 2017',
     description: 'Produced architectural visualizations, graphic design, and branding work for clients across the built environment sector.',
   },
   {
     role: 'IT Support / Administrative Officer',
     company: 'ICICE Al Noor',
-    period: '2013 — 2015',
+    period: '2013 to 2015',
     description: 'Early career role supporting operations and IT infrastructure while establishing design practice foundations.',
   },
 ]
@@ -62,7 +62,7 @@ const education = [
   },
 ]
 
-const { services } = servicesData as { services: { title: string; description: string }[] }
+const { services } = servicesData as { services: { title: string; description: string; href?: string }[] }
 
 export default function AboutPage() {
   return (
@@ -76,10 +76,10 @@ export default function AboutPage() {
           <div className="lg:col-span-8">
             <p className="section-kicker text-xs uppercase tracking-widest text-zinc-400 mb-6">Profile</p>
             <h1 className="font-display text-5xl md:text-7xl font-light tracking-tight leading-tight">
-              Abdulrahman<span className="sr-only"> — Architect &amp; Interior Designer in Abuja</span>
+              Abdulrahman<span className="sr-only">, Architect &amp; Interior Designer in Abuja</span>
             </h1>
             <p className="font-body text-xs uppercase tracking-widest text-zinc-400 mt-4">
-              Architect & Interior Designer — Abuja, Nigeria
+              Architect &amp; Interior Designer · Abuja, Nigeria
             </p>
           </div>
           <div className="lg:col-span-4 space-y-3 text-xs uppercase tracking-wider text-zinc-400">
@@ -109,22 +109,21 @@ export default function AboutPage() {
           </div>
           <div className="lg:col-span-8 space-y-7 text-zinc-700 font-light leading-relaxed text-base md:text-xl max-w-3xl">
             <p>
-              I'm an Architect and Interior Designer with over a decade of experience leading 
-              projects from early concept through to completed construction. My practice sits 
-              at the intersection of architecture and interiors — every project I take on is 
-              considered spatially, structurally, and down to the finish.
+              I'm an Architect and Interior Designer with over a decade of experience in
+              residential, hospitality, and institutional projects. My work covers the brief,
+              architectural and interior design, construction coordination, and handover.
             </p>
             <p>
-              I'm currently Project Operations Manager at Fazab International Limited in Abuja, 
-              where I oversee multiple concurrent developments from inception to handover. Before 
-              that, I've worked across senior architectural, consultancy, and design roles — 
-              building a track record in residential, hospitality, and institutional work.
+              I'm currently Project Operations Manager at Fazab International Limited in Abuja,
+              where I oversee multiple concurrent developments. My earlier roles included
+              architectural design, consultancy, and project management, with responsibility
+              for approvals, consultant coordination, scheduling, and site quality control.
             </p>
             <p>
-              adav33ze — meaning "bringer of wealth" — is my personal brand. A name that reflects 
-              the value I aim to bring to every project and collaboration. I work with clients 
-              across Nigeria and internationally, and I'm always open to meaningful projects 
-              regardless of where they are.
+              I also offer real estate and development consultancy for property owners,
+              developers, and businesses. I draw on that experience to review development
+              proposals, question design and construction assumptions, and plan the work ahead.
+              Based in Abuja, I work with clients across Nigeria and internationally.
             </p>
           </div>
         </div>
@@ -141,7 +140,13 @@ export default function AboutPage() {
               {services.map((service, i) => (
                 <div key={service.title} data-motion-card className="editorial-rule flex items-center gap-5 py-6 border-b border-zinc-100">
                   <span className="text-xs text-zinc-300 tabular-nums">{String(i + 1).padStart(2, '0')}</span>
-                  <span className="font-display text-2xl font-light text-zinc-800">{service.title}</span>
+                  {service.href ? (
+                    <Link prefetch={false} href={service.href} className="font-display text-2xl font-light text-zinc-800 underline decoration-zinc-300 hover:decoration-black">
+                      {service.title} →
+                    </Link>
+                  ) : (
+                    <span className="font-display text-2xl font-light text-zinc-800">{service.title}</span>
+                  )}
                 </div>
               ))}
             </div>

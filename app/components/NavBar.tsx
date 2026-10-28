@@ -58,7 +58,7 @@ export default function NavBar({ forceLight = false, heroGradient = false }: Nav
           <Link prefetch={false} href="/work/" aria-current={pathname.startsWith('/work') ? 'page' : undefined}>Work</Link>
           <Link prefetch={false} href="/blog/" aria-current={pathname.startsWith('/blog') ? 'page' : undefined}>Journal</Link>
           <Link prefetch={false} href="/about/" aria-current={pathname.replace(/\/$/, '') === '/about' ? 'page' : undefined}>About</Link>
-          <Link prefetch={false} href="/services/" aria-current={pathname.replace(/\/$/, '') === '/services' ? 'page' : undefined}>Pricing</Link>
+          <Link prefetch={false} href="/services/" aria-current={pathname === '/services' || pathname.startsWith('/services/') ? 'page' : undefined}>Services</Link>
         </div>
       </div>
     </nav>
