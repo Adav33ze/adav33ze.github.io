@@ -186,7 +186,6 @@ export default function Home() {
                 Explore the scope of each service.
               </p>
             </div>
-            <Link prefetch={false} href="/services/" className="text-link text-xs uppercase tracking-widest shrink-0">All services →</Link>
           </div>
           <ServiceList />
         </div>
