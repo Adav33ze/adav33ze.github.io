@@ -305,7 +305,7 @@ content:
     type: group
     items:
       - name: services
-        label: Design services
+        label: Design & consultancy services
         type: file
         path: data/services.json
         format: json
@@ -329,6 +329,14 @@ content:
                 label: Description
                 type: text
                 required: true
+
+              - name: href
+                label: Service page link
+                type: string
+                description: Optional page path, for example /services/real-estate-development-consultancy/.
+                pattern:
+                  regex: '^/(?:[a-z0-9-]+/)*$'
+                  message: Use an internal page path beginning and ending with /.
 
       - name: rendering_packages
         label: Rendering packages

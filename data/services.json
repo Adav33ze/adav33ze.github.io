@@ -11,6 +11,11 @@
     {
       "title": "Project Delivery",
       "description": "Contractor coordination, site supervision, procurement, timeline and budget management through completion."
+    },
+    {
+      "title": "Real Estate & Development Consultancy",
+      "description": "Advice for property owners, developers, and businesses on development briefs, design decisions, construction planning, and projects already on site.",
+      "href": "/services/real-estate-development-consultancy/"
     }
   ]
 }

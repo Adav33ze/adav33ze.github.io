@@ -197,6 +197,18 @@ nav.fixed [aria-label="Primary navigation"] a[aria-current="page"]::after {
   color: var(--rust) !important;
 }
 
+.page-header.consultancy-header {
+  overflow: visible;
+}
+
+.page-header.consultancy-header h1,
+.page-header.services-header h1,
+.page-header.about-header h1 {
+  max-width: 18ch;
+  font-size: clamp(2.75rem, 7vw, 6rem) !important;
+  line-height: .98 !important;
+}
+
 .page-header .text-zinc-400,
 .editorial-section .text-zinc-400,
 .article-shell .text-zinc-400 {

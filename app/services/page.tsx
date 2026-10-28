@@ -11,14 +11,15 @@ import { pageMetadata } from '../../lib/seo'
 
 export const metadata = pageMetadata({
   path: '/services',
-  title: 'Architecture, Interior Design & 3D Rendering Services in Abuja',
+  title: 'Design, Real Estate Consultancy & 3D Rendering in Abuja',
   description:
-    'Architectural design, interior design, and project delivery services in Abuja, Nigeria — plus fixed pricing for photorealistic 3D renders.',
+    'Architecture, interiors, project delivery and real estate development consultancy in Abuja, Nigeria. Project-based fees and fixed 3D rendering packages.',
 })
 
 type Service = {
   title: string
   description: string
+  href?: string
 }
 
 type Tier = {
@@ -66,19 +67,19 @@ export default async function ServicesPricingPage() {
       <NavBar forceLight />
 
       {/* HEADER */}
-      <header data-motion-section className="page-header pt-40 md:pt-52 pb-20 md:pb-28 px-6 md:px-12 border-b border-zinc-200">
+      <header data-motion-section className="page-header services-header pt-40 md:pt-52 pb-20 md:pb-28 px-6 md:px-12 border-b border-zinc-200">
         <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 items-end mb-12">
           <div className="lg:col-span-8">
             <p className="section-kicker text-xs uppercase tracking-widest text-zinc-400 mb-6">
               Services &amp; Pricing
             </p>
             <h1 className="font-display text-5xl md:text-7xl font-light tracking-tight leading-tight">
-              What I do, and what<br />the renders cost.<span className="sr-only"> Architecture, interior design &amp; 3D rendering services</span>
+              Design, consultancy<br />and visualisation.
             </h1>
           </div>
           <div className="lg:col-span-4 space-y-3 text-xs uppercase tracking-wider text-zinc-400">
             <div>
-              <span className="text-zinc-300">Design services</span>
+              <span className="text-zinc-300">Design &amp; consultancy</span>
               <span className="ml-3 text-black">Scoped per project</span>
             </div>
             <div>
@@ -110,7 +111,7 @@ export default async function ServicesPricingPage() {
       <section data-motion-section className="editorial-section editorial-section--bone py-28 md:py-36 px-6 md:px-12 border-b border-zinc-200">
         <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12">
           <div className="lg:col-span-4">
-            <p className="section-kicker text-xs uppercase tracking-widest text-zinc-400">Design Services</p>
+            <h2 className="section-kicker text-xs uppercase tracking-widest text-zinc-400">Design &amp; Consultancy</h2>
             <p className="text-sm font-light text-zinc-500 mt-4 max-w-xs">
               Every project is scoped individually. Get in touch for a quote.
             </p>
@@ -131,6 +132,11 @@ export default async function ServicesPricingPage() {
                     <p className="text-sm font-light text-zinc-600 leading-relaxed mt-2 max-w-xl">
                       {service.description}
                     </p>
+                    {service.href && (
+                      <Link prefetch={false} href={service.href} className="text-link text-xs uppercase tracking-widest mt-5">
+                        Explore consultancy →
+                      </Link>
+                    )}
                   </div>
                 </div>
                 <ContactMenu

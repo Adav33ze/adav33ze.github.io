@@ -48,7 +48,7 @@ export default function RootLayout({
               url: canonicalUrl('/about'), jobTitle: 'Architect & Interior Designer',
               email: contact.email,
               homeLocation: { '@type': 'Place', name: 'Abuja, Nigeria' },
-              knowsAbout: ['Architecture', 'Interior design', 'Architectural visualization'],
+              knowsAbout: ['Architecture', 'Interior design', 'Architectural visualization', 'Real estate development', 'Construction project management'],
             },
             {
               '@type': 'WebSite', '@id': `${siteUrl}/#website`,
