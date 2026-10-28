@@ -67,7 +67,7 @@ export default async function ServicesPricingPage() {
       <NavBar forceLight />
 
       {/* HEADER */}
-      <header data-motion-section className="page-header pt-40 md:pt-52 pb-20 md:pb-28 px-6 md:px-12 border-b border-zinc-200">
+      <header data-motion-section className="page-header services-header pt-40 md:pt-52 pb-20 md:pb-28 px-6 md:px-12 border-b border-zinc-200">
         <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 items-end mb-12">
           <div className="lg:col-span-8">
             <p className="section-kicker text-xs uppercase tracking-widest text-zinc-400 mb-6">
