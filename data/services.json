@@ -2,20 +2,104 @@
   "services": [
     {
       "title": "Architectural Design",
-      "description": "Concept design, schematic design, design development, and planning drawings from first sketch to buildable set."
+      "slug": "architectural-design",
+      "description": "Building layouts, architectural concepts, and coordinated drawings developed from your brief.",
+      "metaDescription": "Architectural design in Abuja for residential, hospitality and institutional projects. Brief development, layouts, design coordination and planning drawings.",
+      "intro": "I design buildings around how they will be used, the site they occupy, and the work needed to build them. The service can begin with an early idea or an established brief.",
+      "scope": [
+        { "title": "The brief and site", "description": "Establish the accommodation, circulation, priorities, and site information that will guide the design. Identify the information and specialist input needed before work progresses." },
+        { "title": "Concept and layout", "description": "Develop plans, the building form, and the relationship between indoor and outdoor spaces. Review the options with you before taking the chosen direction further." },
+        { "title": "Design development and drawings", "description": "Resolve the agreed design, prepare the architectural drawings within the appointment, and coordinate with structural and building services consultants where required." }
+      ],
+      "approach": "My architectural work includes residential, hospitality, and institutional projects. Experience in interiors and on-site coordination helps me consider how the plan, materials, and construction decisions relate to one another.",
+      "steps": [
+        { "title": "Establish the brief", "description": "Discuss the site, intended use, required spaces, budget expectations, and the design stages you need." },
+        { "title": "Develop and review", "description": "Work through the concept and layout, with agreed review points before more detailed drawings begin." },
+        { "title": "Prepare the agreed drawing set", "description": "Develop the approved direction and coordinate the information needed for the next project stage." }
+      ],
+      "feeNote": "Fees depend on the building type, scope, and design stages required. We agree the appointment, drawing deliverables, and review stages before work starts.",
+      "projectSlugs": ["5-bedroom-private-home-kaduna", "villa-qag-jabi-lake"]
     },
     {
       "title": "Interior Design",
-      "description": "Space planning, material and finish selection, custom furniture specification, and full styling."
+      "slug": "interior-design",
+      "description": "Space planning, finishes, lighting coordination, and furniture choices for homes and commercial spaces.",
+      "metaDescription": "Interior design in Abuja for homes and commercial spaces. Space planning, materials, finishes, furniture specification and coordination for installation.",
+      "intro": "I plan interiors around daily use, movement, light, and the materials you live or work with. The service covers the design decisions that connect a room layout to its finishes and furniture.",
+      "scope": [
+        { "title": "Space planning", "description": "Review how the space is used, what needs to fit, and how people move through it. Develop a layout around the brief and the existing building." },
+        { "title": "Materials, finishes, and furniture", "description": "Select finishes, coordinate colours and materials, and specify furniture or custom pieces within the agreed scope. Consider maintenance and availability alongside appearance." },
+        { "title": "Design information and coordination", "description": "Prepare the agreed interior drawings and specifications. Coordinate lighting positions, joinery, and interfaces with the wider building design and installation team." }
+      ],
+      "approach": "My background spans architecture and interiors, including material specification, contractor coordination, and site supervision. I consider the space as part of the building, with attention to how the design will be made and installed.",
+      "steps": [
+        { "title": "Understand the space", "description": "Discuss how you use it, review drawings or measurements, and establish the budget and scope." },
+        { "title": "Agree the design direction", "description": "Review layouts, materials, and furniture proposals together before confirming the selections." },
+        { "title": "Detail for the next stage", "description": "Prepare the agreed specifications and drawings, with procurement or site coordination included where appointed." }
+      ],
+      "feeNote": "The appointment can cover a single space or a wider interior scheme. Design, procurement, and site involvement are agreed separately so the scope is clear.",
+      "projectSlugs": ["interior-design-abuja"]
     },
     {
       "title": "Project Delivery",
-      "description": "Contractor coordination, site supervision, procurement, timeline and budget management through completion."
+      "slug": "project-delivery",
+      "description": "Consultant and contractor coordination, site supervision, procurement planning, and progress review.",
+      "metaDescription": "Project delivery support in Abuja, including contractor coordination, site supervision, procurement planning, programme review and handover preparation.",
+      "intro": "I help organise the work between the design team, contractors, and client as a project moves towards completion. The appointment sets out where I am involved and what needs to be reported, reviewed, or resolved.",
+      "scope": [
+        { "title": "Planning and coordination", "description": "Review the programme, consultant information, approvals, and procurement priorities. Establish responsibilities and the decisions needed before each stage of work." },
+        { "title": "Site and progress review", "description": "Coordinate contractor queries, review progress against the agreed programme, and record outstanding design and quality issues. Site attendance and reporting are defined in the appointment." },
+        { "title": "Completion and handover", "description": "Coordinate outstanding works, prepare snagging information within the agreed scope, and help organise the records and decisions needed for handover." }
+      ],
+      "approach": "As Project Operations Manager at Fazab International Limited, I oversee developments from inception to handover. Earlier project management roles also involved approvals, scheduling, contractor coordination, and on-site quality control.",
+      "steps": [
+        { "title": "Review the project position", "description": "Look at the drawings, programme, appointments, current progress, and the areas where support is needed." },
+        { "title": "Agree responsibilities", "description": "Define the coordination role, reporting arrangements, site involvement, and fee before work begins." },
+        { "title": "Coordinate and report", "description": "Track the agreed priorities, raise decisions with the right people, and review outstanding items through the appointed stages." }
+      ],
+      "feeNote": "Support is scoped around the project stage, duration, and level of involvement required. Site visits, reporting frequency, and responsibilities are agreed at appointment.",
+      "projectSlugs": []
     },
     {
       "title": "Real Estate & Development Consultancy",
       "description": "Advice for property owners, developers, and businesses on development briefs, design decisions, construction planning, and projects already on site.",
-      "href": "/services/real-estate-development-consultancy/"
+      "slug": "real-estate-development-consultancy",
+      "metaDescription": "Real estate development consultancy in Abuja for property owners, developers and businesses. Development briefs, design review and construction planning.",
+      "intro": "I advise property owners, developers, and businesses on what to build, how to prepare for construction, and what needs attention on an existing project.",
+      "scope": [
+        { "title": "Development briefs and early decisions", "description": "Review the intended use, space requirements, site information, and project priorities before design progresses. Identify missing information and the consultants needed to assess the proposal further." },
+        { "title": "Design and scope review", "description": "Review layouts, specifications, and the relationship between the architectural and interior proposals. Raise questions about usability, construction requirements, and gaps in the scope before they become site problems." },
+        { "title": "Construction and delivery planning", "description": "Review how the project will move from drawings to site. Establish priorities for approvals, consultant inputs, procurement, contractor coordination, and the construction programme." },
+        { "title": "Projects already under way", "description": "Assess the available drawings, progress information, and outstanding decisions on an active or stalled project. Identify coordination gaps and agree practical steps with the owner and project team." }
+      ],
+      "approach": "My consultancy draws on over a decade in architecture, interiors, construction, and project management. My work at Fazab International Limited includes coordinating design, statutory approvals, consultants, and contractors across multiple developments.",
+      "steps": [
+        { "title": "Discuss the project", "description": "Share the location, current stage, available drawings, and the decision or problem you need help with." },
+        { "title": "Agree the scope and fee", "description": "We agree what needs reviewing, the information required, whether a site visit is needed, and the fee before work starts." },
+        { "title": "Review and recommend", "description": "I review the agreed material and set out findings, questions for the project team, and recommended next steps. Any follow-up support is agreed separately." }
+      ],
+      "feeNote": "Consultancy is scoped individually. The fee depends on the question, project stage, and level of review required.",
+      "projectSlugs": []
+    },
+    {
+      "title": "3D Visualisation",
+      "slug": "3d-visualisation",
+      "description": "Interior and exterior renders for design review, client presentations, and property marketing.",
+      "metaDescription": "3D architectural visualisation in Abuja. Interior and exterior renders for design review, presentations and property marketing, with published rendering packages.",
+      "intro": "I produce interior and exterior renders to help people understand a proposed space before it is built. Images can support design decisions, client presentations, or the marketing of a development.",
+      "scope": [
+        { "title": "Interior renders", "description": "Show room layouts, materials, furniture, and lighting in context. Agree the camera views and level of detail needed for the space." },
+        { "title": "Exterior renders", "description": "Present the building form, facade materials, and landscape setting. Views can cover a single elevation, a complete building, or a wider development." },
+        { "title": "Design review and presentation", "description": "Use the images to compare finishes, discuss the design, or explain the proposal to a client. The drawing information, output requirements, and revisions are agreed before production." }
+      ],
+      "approach": "Visualisation has been part of my practice since my early work at Viz Creative. My portfolio includes residential buildings, interiors, and real estate developments, drawing on architectural and interior design experience.",
+      "steps": [
+        { "title": "Share the design information", "description": "Send drawings or a model, material references, the views you need, and the intended use of the images." },
+        { "title": "Confirm the package and views", "description": "Agree the render count, camera positions, scope, and delivery requirements before production starts." },
+        { "title": "Review and finalise", "description": "Review the proposed images through the included revision rounds, then receive the agreed final outputs." }
+      ],
+      "feeNote": "Choose from the interior and exterior packages below. Additional views, revisions, and rush delivery are listed separately.",
+      "projectSlugs": ["property-development-abuja", "apartment-qag-jabi-lake"]
     }
   ]
 }

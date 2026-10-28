@@ -8,7 +8,9 @@ const sitemap = await readFile(path.join(out, 'sitemap.xml'), 'utf8')
 const urls = [...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map((match) => match[1])
 const portfolio = JSON.parse(await readFile(path.join(root, 'data/portfolio.json'), 'utf8'))
 const blog = JSON.parse(await readFile(path.join(root, 'data/blog.json'), 'utf8'))
-const expectedPaths = ['/', '/work/', '/about/', '/services/', '/services/real-estate-development-consultancy/', '/blog/',
+const { services } = JSON.parse(await readFile(path.join(root, 'data/services.json'), 'utf8'))
+const expectedPaths = ['/', '/work/', '/about/', '/services/', '/blog/',
+  ...services.map((service) => `/services/${service.slug}/`),
   ...portfolio.projects.map((project) => `/work/${project.slug}/`),
   ...blog.posts.map((post) => `/blog/${post.slug}/`),
 ]
@@ -79,19 +81,37 @@ assert(!missing.includes('rel="canonical"'), '404 must not inherit the home cano
 const robots = await readFile(path.join(out, 'robots.txt'), 'utf8')
 assert(robots.includes('Sitemap: https://www.adav33ze.com/sitemap.xml'), 'Wrong robots sitemap')
 
-const consultancyPath = '/services/real-estate-development-consultancy/'
-const consultancy = await readFile(fileForUrl(consultancyPath), 'utf8')
-const consultancySchema = [...consultancy.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)]
-  .flatMap((match) => JSON.parse(match[1]))
-const service = consultancySchema.find((item) => item['@type'] === 'Service')
-assert.equal(service?.url, `https://www.adav33ze.com${consultancyPath}`, 'Wrong consultancy service URL')
-assert.equal(service?.provider?.['@id'], 'https://www.adav33ze.com/#abdulrahman', 'Missing consultancy provider')
-assert(consultancySchema.some((item) => item['@type'] === 'BreadcrumbList'), 'Missing consultancy breadcrumbs')
-for (const pathname of ['/', '/services/', '/about/']) {
-  const html = await readFile(fileForUrl(pathname), 'utf8')
-  assert(html.includes(`href="${consultancyPath}"`), `Consultancy is not discoverable from ${pathname}`)
+assert.equal(new Set(services.map((service) => service.slug)).size, services.length, 'Duplicate service page names')
+for (const entry of services) {
+  const servicePath = `/services/${entry.slug}/`
+  const html = await readFile(fileForUrl(servicePath), 'utf8')
+  const schema = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)]
+    .flatMap((match) => JSON.parse(match[1]))
+  const service = schema.find((item) => item['@type'] === 'Service')
+  assert.equal(service?.url, `https://www.adav33ze.com${servicePath}`, `Wrong service URL: ${entry.title}`)
+  assert.equal(service?.name, entry.title, `Wrong service name: ${entry.title}`)
+  assert.equal(service?.provider?.['@id'], 'https://www.adav33ze.com/#abdulrahman', `Missing provider: ${entry.title}`)
+  assert(schema.some((item) => item['@type'] === 'BreadcrumbList'), `Missing breadcrumbs: ${entry.title}`)
+  for (const pathname of ['/', '/services/', '/about/']) {
+    const overview = await readFile(fileForUrl(pathname), 'utf8')
+    assert(overview.includes(`href="${servicePath}"`), `${entry.title} is not discoverable from ${pathname}`)
+  }
+  assert(html.includes('href="/services/"'), `Missing directory return link: ${entry.title}`)
+  for (const slug of entry.projectSlugs ?? []) assert(portfolio.projects.some((project) => project.slug === slug), `Unknown related project: ${slug}`)
 }
-for (const pathname of ['/', '/services/', '/about/', consultancyPath]) {
+
+const directory = await readFile(fileForUrl('/services/'), 'utf8')
+assert(!/class="[^"]*\bpricing-card\b/.test(directory), 'Rendering prices must be on the visualisation detail page')
+const visualisation = await readFile(fileForUrl('/services/3d-visualisation/'), 'utf8')
+assert(visualisation.includes('id="pricing"'), 'Missing rendering package anchor')
+const renderingPackages = JSON.parse(await readFile(path.join(root, 'data/rendering-packages.json'), 'utf8'))
+assert.equal([...visualisation.matchAll(/class="pricing-card\s/g)].length, renderingPackages.categories.reduce((total, category) => total + category.tiers.length, 0), 'Missing rendering packages')
+const renderingText = visualisation.replace(/<!--[\s\S]*?-->/g, '')
+for (const category of renderingPackages.categories) {
+  for (const tier of category.tiers) assert(renderingText.includes(`$${tier.price} USD`), `Missing rendering price: ${category.label} ${tier.name}`)
+}
+
+for (const pathname of ['/', '/services/', '/about/', ...services.map((service) => `/services/${service.slug}/`)]) {
   const html = await readFile(fileForUrl(pathname), 'utf8')
   const visibleHtml = html.replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, '').replace(/<style\b[^>]*>[\s\S]*?<\/style>/gi, '')
   assert(!/\u2014|&mdash;|&#0*8212;|&#x0*2014;/i.test(visibleHtml), `Em dash in page copy or metadata: ${pathname}`)

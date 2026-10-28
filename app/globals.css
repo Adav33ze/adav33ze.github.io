@@ -197,16 +197,90 @@ nav.fixed [aria-label="Primary navigation"] a[aria-current="page"]::after {
   color: var(--rust) !important;
 }
 
-.page-header.consultancy-header {
+.page-header.service-detail-header {
   overflow: visible;
 }
 
-.page-header.consultancy-header h1,
+.page-header.service-detail-header h1,
 .page-header.services-header h1,
 .page-header.about-header h1 {
   max-width: 18ch;
-  font-size: clamp(2.75rem, 7vw, 6rem) !important;
+  font-size: clamp(2.5rem, 7vw, 6rem) !important;
   line-height: .98 !important;
+}
+
+/* Clickable service directory, shared by home and the services index. */
+.service-list {
+  border-top: 1px solid var(--line);
+}
+
+.service-list li {
+  border-bottom: 1px solid var(--line);
+}
+
+.service-list__link {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr) 1.5rem;
+  align-items: center;
+  gap: clamp(1.5rem, 4vw, 4rem);
+  padding-block: clamp(1.75rem, 3vw, 2.75rem);
+}
+
+.service-list__title {
+  font-family: var(--font-cormorant), serif;
+  font-size: clamp(1.75rem, 2.8vw, 2.75rem);
+  font-weight: 300;
+  line-height: 1.1;
+  letter-spacing: -.025em;
+  transition: color .25s ease;
+}
+
+.service-list__description {
+  max-width: 42ch;
+  color: var(--muted);
+  font-size: .875rem;
+  font-weight: 300;
+  line-height: 1.7;
+}
+
+.service-list__arrow {
+  width: 1.5rem;
+  height: 1.5rem;
+  transition: transform .25s var(--ease-out), color .25s ease;
+}
+
+.service-list__link:hover .service-list__title,
+.service-list__link:focus-visible .service-list__title {
+  color: var(--rust);
+}
+
+.service-list__link:hover .service-list__arrow,
+.service-list__link:focus-visible .service-list__arrow {
+  color: var(--rust);
+  transform: translateX(4px);
+}
+
+@media (max-width: 767px) {
+  .service-list__link {
+    grid-template-columns: minmax(0, 1fr) 1.5rem;
+    gap: 1rem;
+    padding-block: 1.75rem;
+  }
+
+  .service-list__title {
+    grid-column: 1;
+  }
+
+  .service-list__description {
+    grid-column: 1;
+    grid-row: 2;
+    max-width: 45ch;
+  }
+
+  .service-list__arrow {
+    grid-column: 2;
+    grid-row: 1;
+  }
 }
 
 .page-header .text-zinc-400,
@@ -746,7 +820,7 @@ nav.fixed [aria-label="Primary navigation"] a[aria-current="page"]::after {
 
 .pricing-card {
   position: relative;
-  overflow: hidden;
+  overflow: visible;
   background: var(--bone) !important;
   transition: background .4s ease, color .4s ease, transform .45s var(--ease-out);
 }
@@ -779,8 +853,23 @@ nav.fixed [aria-label="Primary navigation"] a[aria-current="page"]::after {
 }
 
 .pricing-card:hover h3,
+.pricing-card:hover h4,
+.pricing-card:hover button,
 .pricing-card:hover div span:last-child {
   color: var(--bone) !important;
+}
+
+.pricing-card:hover button {
+  border-color: var(--bone);
+}
+
+.pricing-card:hover button:hover {
+  background: var(--bone);
+  color: var(--ink) !important;
+}
+
+.pricing-card:focus-within {
+  z-index: 2;
 }
 
 @media (max-width: 767px) {

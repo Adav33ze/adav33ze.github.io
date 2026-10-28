@@ -305,7 +305,7 @@ content:
     type: group
     items:
       - name: services
-        label: Design & consultancy services
+        label: Services and detail pages
         type: file
         path: data/services.json
         format: json
@@ -330,13 +330,72 @@ content:
                 type: text
                 required: true
 
-              - name: href
-                label: Service page link
+              - name: slug
+                label: Page URL name
                 type: string
-                description: Optional page path, for example /services/real-estate-development-consultancy/.
+                required: true
+                description: Used after /services/ in the page address. Changing this changes the URL.
                 pattern:
-                  regex: '^/(?:[a-z0-9-]+/)*$'
-                  message: Use an internal page path beginning and ending with /.
+                  regex: '^[a-z0-9]+(?:-[a-z0-9]+)*$'
+                  message: Use lowercase letters, numbers, and single hyphens only.
+              - name: metaDescription
+                label: Search description
+                type: text
+                required: true
+              - name: intro
+                label: Page introduction
+                type: text
+                required: true
+              - name: scope
+                label: What the service covers
+                type: object
+                list:
+                  min: 1
+                  collapsible:
+                    collapsed: true
+                    summary: "{title}"
+                fields:
+                  - name: title
+                    label: Heading
+                    type: string
+                    required: true
+                  - name: description
+                    label: Description
+                    type: text
+                    required: true
+              - name: approach
+                label: Experience and approach
+                type: text
+                required: true
+              - name: steps
+                label: Working process
+                type: object
+                list:
+                  min: 1
+                  collapsible:
+                    collapsed: true
+                    summary: "{title}"
+                fields:
+                  - name: title
+                    label: Step heading
+                    type: string
+                    required: true
+                  - name: description
+                    label: Step description
+                    type: text
+                    required: true
+              - name: feeNote
+                label: Scope and fees note
+                type: text
+                required: true
+              - name: projectSlugs
+                label: Related portfolio projects
+                type: string
+                list: true
+                description: Optional existing project URL names, without /work/ or slashes.
+                pattern:
+                  regex: '^[a-z0-9]+(?:-[a-z0-9]+)*$'
+                  message: Enter an existing project URL name using lowercase letters, numbers, and single hyphens.
 
       - name: rendering_packages
         label: Rendering packages
