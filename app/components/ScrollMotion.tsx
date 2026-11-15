@@ -17,6 +17,14 @@ export default function ScrollMotion() {
       gsap.registerPlugin(ScrollTrigger)
       const context = gsap.context(() => {
       // Hero text stays visible; hiding it during hydration delays LCP.
+      const heroFrame = document.querySelector<HTMLElement>('[data-motion-hero] .home-hero__frame')
+      if (heroFrame) {
+        gsap.to(heroFrame, {
+          yPercent: 10,
+          ease: 'none',
+          scrollTrigger: { trigger: '[data-motion-hero]', start: 'top top', end: 'bottom top', scrub: true },
+        })
+      }
 
       gsap.utils.toArray<HTMLElement>('[data-motion-section]').forEach((section) => {
         const heading = section.querySelector<HTMLElement>('h1, h2')
@@ -50,6 +58,8 @@ export default function ScrollMotion() {
               duration: 0.9,
               stagger: 0.11,
               ease: 'expo.out',
+              // Leaving the clip in place would crop focus outlines on linked cards.
+              clearProps: 'clipPath',
               scrollTrigger: { trigger: section, start: 'top 70%' },
             }
           )

@@ -149,6 +149,11 @@ nav.fixed [aria-label="Primary navigation"] a[aria-current="page"]::after {
   border-radius: 50%;
   background: var(--rust);
   vertical-align: 2px;
+  transition: transform .45s var(--ease-out);
+}
+
+nav.fixed a:hover .brand-mark {
+  transform: scale(1.6);
 }
 
 /* Shared editorial surfaces */
@@ -215,7 +220,28 @@ nav.fixed [aria-label="Primary navigation"] a[aria-current="page"]::after {
 }
 
 .service-list li {
+  position: relative;
   border-bottom: 1px solid var(--line);
+}
+
+.service-list li::after {
+  position: absolute;
+  right: 0;
+  bottom: -1px;
+  left: 0;
+  height: 1px;
+  background: var(--rust);
+  content: "";
+  pointer-events: none;
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform .55s var(--ease-out);
+}
+
+.service-list li:hover::after,
+.service-list li:focus-within::after {
+  transform: scaleX(1);
+  transform-origin: left;
 }
 
 .service-list__link {
@@ -232,7 +258,7 @@ nav.fixed [aria-label="Primary navigation"] a[aria-current="page"]::after {
   font-weight: 300;
   line-height: 1.1;
   letter-spacing: -.025em;
-  transition: color .25s ease;
+  transition: color .25s ease, transform .55s var(--ease-out);
 }
 
 .service-list__description {
@@ -252,6 +278,7 @@ nav.fixed [aria-label="Primary navigation"] a[aria-current="page"]::after {
 .service-list__link:hover .service-list__title,
 .service-list__link:focus-visible .service-list__title {
   color: var(--rust);
+  transform: translateX(.35rem);
 }
 
 .service-list__link:hover .service-list__arrow,
@@ -433,6 +460,51 @@ nav.fixed [aria-label="Primary navigation"] a[aria-current="page"]::after {
   line-height: .95 !important;
 }
 
+/* Hero entrance is CSS-only so it starts on first paint, not after hydration. */
+@keyframes hero-settle {
+  from { transform: scale(1.045); }
+}
+
+@keyframes hero-rise {
+  from { opacity: 0; transform: translateY(18px); }
+}
+
+@keyframes hero-fade {
+  from { opacity: 0; }
+}
+
+@keyframes hero-rule {
+  from { transform: scaleY(0); }
+}
+
+.home-hero__media {
+  animation: hero-settle 2.4s var(--ease-out) both;
+}
+
+.home-hero__content > * {
+  animation: hero-rise .9s var(--ease-out) both;
+}
+
+.home-hero__content > :nth-child(1) { animation-delay: .15s; }
+.home-hero__content > :nth-child(2) { animation-delay: .23s; }
+.home-hero__content > :nth-child(3) { animation-delay: .31s; }
+.home-hero__content > :nth-child(4) { animation-delay: .39s; }
+.home-hero__content > :nth-child(5) { animation-delay: .47s; }
+.home-hero__content > :nth-child(6) { animation-delay: .55s; }
+
+.home-hero::before {
+  animation: hero-fade 1.4s ease-out .35s both;
+}
+
+.home-hero__meta {
+  animation: hero-fade 1.2s ease-out .6s both;
+}
+
+.home-hero__meta::before {
+  transform-origin: top;
+  animation: hero-rule 1.1s var(--ease-out) .7s both;
+}
+
 .hero-primary-action,
 .hero-secondary-action {
   min-height: 48px;
@@ -508,7 +580,7 @@ nav.fixed [aria-label="Primary navigation"] a[aria-current="page"]::after {
 
 .home-project-card__media {
   position: relative;
-  overflow: visible;
+  overflow: hidden;
   background: #d8d3c9;
   line-height: 0;
 }
@@ -523,7 +595,7 @@ nav.fixed [aria-label="Primary navigation"] a[aria-current="page"]::after {
   height: auto;
   object-fit: contain;
   filter: saturate(.88) contrast(1.02);
-  transition: filter .65s var(--ease-out) !important;
+  transition: transform 1s var(--ease-out), filter .65s var(--ease-out) !important;
 }
 
 .home-project-card__caption {
@@ -606,6 +678,7 @@ nav.fixed [aria-label="Primary navigation"] a[aria-current="page"]::after {
 .home-project-card:hover .home-project-card__image,
 .home-project-card:focus-visible .home-project-card__image {
   filter: saturate(1.02) contrast(1.02);
+  transform: scale(1.025);
 }
 
 .home-project-card:hover .home-project-card__title,
@@ -1021,4 +1094,11 @@ nav.fixed [aria-label="Primary navigation"] a[aria-current="page"]::after {
     transition-duration: .01ms !important;
   }
 
+  .home-hero::before,
+  .home-hero__media,
+  .home-hero__content > *,
+  .home-hero__meta,
+  .home-hero__meta::before {
+    animation: none !important;
+  }
 }
