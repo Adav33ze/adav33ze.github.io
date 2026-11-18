@@ -4,6 +4,8 @@ import blogData from '../../../data/blog.json'
 import ReactMarkdown from 'react-markdown'
 import { notFound } from 'next/navigation'
 import StructuredData from '../../components/StructuredData'
+import SheetHeader from '../../components/SheetHeader'
+import { postSheet } from '../../../lib/sheets'
 import { pageMetadata, canonicalUrl, siteUrl, breadcrumbs } from '../../../lib/seo'
 
 interface PageProps {
@@ -65,17 +67,22 @@ export default async function BlogPostPage({ params }: PageProps) {
       {/* NAV */}
       <NavBar forceLight />
 
+      <main id="main" tabIndex={-1}>
+
       {/* ARTICLE */}
       <article className="pt-40 md:pt-52 pb-28 md:pb-40 px-6 md:px-12">
         <header className="max-w-5xl mx-auto mb-20 md:mb-28 pb-12 md:pb-16 border-b border-zinc-200">
-          <div className="flex flex-col gap-2 mb-8 text-xs uppercase tracking-widest text-zinc-400 md:flex-row md:items-center md:gap-6">
-            <Link href="/blog" className="text-link hover:text-black transition-colors">← Journal</Link>
-            <span className="hidden md:inline-block w-8 h-px bg-zinc-300" />
-            <span>{formatDate(post.date)}</span>
-          </div>
           <h1 className="font-display text-3xl md:text-6xl font-light tracking-tight leading-tight">
             {post.title}
           </h1>
+          <SheetHeader
+            sheet={postSheet(postIndex, sortedPosts.length)}
+            title="Journal"
+            titleAs="div"
+            className="page-sheet"
+            cells={[{ label: 'Published', value: formatDate(post.date) }]}
+            link={{ href: '/blog', label: 'All posts' }}
+          />
         </header>
 
         <div className="article-prose max-w-3xl mx-auto prose prose-zinc prose-sm md:prose-base prose-headings:font-display prose-headings:font-light prose-headings:tracking-[-.025em] prose-p:font-light prose-p:leading-relaxed prose-p:text-zinc-600 prose-strong:text-black prose-a:text-black">
@@ -84,7 +91,7 @@ export default async function BlogPostPage({ params }: PageProps) {
       </article>
 
       {/* PREV / NEXT */}
-      <nav className="editorial-rule border-t px-6 md:px-12 py-16 md:py-24 max-w-7xl mx-auto">
+      <nav aria-label="More posts" className="editorial-rule border-t px-6 md:px-12 py-16 md:py-24 max-w-7xl mx-auto">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
           <div>
             {prevPost && (
@@ -104,6 +111,8 @@ export default async function BlogPostPage({ params }: PageProps) {
           </div>
         </div>
       </nav>
+
+      </main>
 
       {/* FOOTER */}
       <footer className="site-footer bg-black text-zinc-500 text-[10px] uppercase tracking-widest py-10 px-6 md:px-12">

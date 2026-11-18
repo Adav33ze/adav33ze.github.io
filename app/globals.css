@@ -50,6 +50,30 @@ body {
   background: var(--rust);
 }
 
+/* Skip link: hidden until keyboard focus, then pinned above the nav. */
+.skip-link {
+  position: fixed;
+  z-index: 100;
+  top: .75rem;
+  left: .75rem;
+  padding: .75rem 1rem;
+  background: var(--ink);
+  color: var(--bone);
+  font-size: .75rem;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  transform: translateY(calc(-100% - 1rem));
+  transition: transform .35s var(--ease-out);
+}
+
+.skip-link:focus-visible {
+  transform: none;
+}
+
+main:focus {
+  outline: none;
+}
+
 :focus-visible {
   outline: 1px solid currentColor;
   outline-offset: 5px;
@@ -122,7 +146,7 @@ nav.fixed a {
   transition: opacity .35s var(--ease-out), color .35s var(--ease-out);
 }
 
-nav.fixed [aria-label="Primary navigation"] a::after {
+nav.fixed .nav-links a::after {
   position: absolute;
   right: 0;
   bottom: -8px;
@@ -135,8 +159,8 @@ nav.fixed [aria-label="Primary navigation"] a::after {
   transition: transform .45s var(--ease-out);
 }
 
-nav.fixed [aria-label="Primary navigation"] a:hover::after,
-nav.fixed [aria-label="Primary navigation"] a[aria-current="page"]::after {
+nav.fixed .nav-links a:hover::after,
+nav.fixed .nav-links a[aria-current="page"]::after {
   transform: scaleX(1);
   transform-origin: left;
 }
@@ -310,12 +334,6 @@ nav.fixed a:hover .brand-mark {
   }
 }
 
-.page-header .text-zinc-400,
-.editorial-section .text-zinc-400,
-.article-shell .text-zinc-400 {
-  color: #69655d !important;
-}
-
 .editorial-section--ink .section-kicker,
 .site-footer .section-kicker {
   color: #dc765d !important;
@@ -325,6 +343,42 @@ nav.fixed a:hover .brand-mark {
 .editorial-section--ink .text-zinc-500,
 .site-footer.text-zinc-500 {
   color: #aaa59a !important;
+}
+
+/* Secondary text on paper and bone. Tailwind's cool zinc greys fail WCAG AA
+   on the warm surfaces (zinc-300 1.3:1, zinc-400 2.3:1, zinc-500 4.2:1), so
+   light surfaces use warm muted tones that pass, while dark surfaces keep
+   the original greys. Remapping the variables keeps hover states working. */
+body {
+  --color-zinc-300: #706c63; /* 4.6:1 on paper */
+  --color-zinc-400: #6a665d; /* 5.0:1 on paper */
+  --color-zinc-500: #5e5a52; /* 6.0:1 on paper */
+}
+
+.home-hero,
+.project-hero,
+.editorial-section--ink,
+.site-footer,
+.bg-black,
+.bg-zinc-900 {
+  --color-zinc-300: oklch(87.1% 0.006 286.286);
+  --color-zinc-400: oklch(70.5% 0.015 286.067);
+  --color-zinc-500: oklch(55.2% 0.016 285.938);
+}
+
+/* Footer: the contact links are the last step for a client, so they get a
+   readable size, a comfortable tap height and passing contrast on ink. */
+.site-footer {
+  font-size: .75rem;
+}
+
+.site-footer a {
+  display: inline-block;
+  padding-block: .375rem;
+}
+
+.site-footer .text-zinc-600 {
+  color: #9a958a; /* 6.0:1 on ink */
 }
 
 .editorial-section {
@@ -413,30 +467,6 @@ nav.fixed a:hover .brand-mark {
   overflow: hidden;
 }
 
-.home-hero__meta {
-  position: absolute;
-  z-index: 4;
-  top: 8rem;
-  right: clamp(2rem, 4vw, 4.5rem);
-  display: flex;
-  align-items: flex-end;
-  gap: 1rem;
-  color: rgb(255 255 255 / 70%);
-  font-size: .625rem;
-  letter-spacing: .2em;
-  line-height: 1.6;
-  text-align: right;
-  text-transform: uppercase;
-  writing-mode: vertical-rl;
-}
-
-.home-hero__meta::before {
-  width: 1px;
-  height: 76px;
-  background: rgb(255 255 255 / 42%);
-  content: "";
-}
-
 .home-hero__content {
   z-index: 5 !important;
   min-width: 0;
@@ -496,15 +526,6 @@ nav.fixed a:hover .brand-mark {
   animation: hero-fade 1.4s ease-out .35s both;
 }
 
-.home-hero__meta {
-  animation: hero-fade 1.2s ease-out .6s both;
-}
-
-.home-hero__meta::before {
-  transform-origin: top;
-  animation: hero-rule 1.1s var(--ease-out) .7s both;
-}
-
 .hero-primary-action,
 .hero-secondary-action {
   min-height: 48px;
@@ -531,33 +552,6 @@ nav.fixed a:hover .brand-mark {
 .project-showcase {
   padding-top: clamp(6.5rem, 10vw, 10rem);
   padding-bottom: clamp(6.5rem, 10vw, 10rem);
-}
-
-.project-showcase__header {
-  display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 2rem;
-  padding-bottom: clamp(1.75rem, 3vw, 2.5rem);
-}
-
-.project-showcase__heading {
-  display: flex;
-  align-items: baseline;
-  gap: clamp(1.25rem, 3vw, 3rem);
-}
-
-.project-showcase__heading h2 {
-  font-size: clamp(4rem, 8vw, 6rem);
-  line-height: .82;
-}
-
-.project-showcase__heading p {
-  color: var(--muted);
-  font-size: .625rem;
-  font-variant-numeric: tabular-nums;
-  letter-spacing: .16em;
-  text-transform: uppercase;
 }
 
 .home-project-grid {
@@ -951,9 +945,31 @@ nav.fixed a:hover .brand-mark {
     padding-inline: 1rem;
   }
 
-  nav.fixed [aria-label="Primary navigation"] {
-    gap: .8rem;
-    font-size: .625rem;
+  /* Phone nav: 12px labels and 44px-tall tap areas. The negative margin
+     cancels the extra height so the bar stays 60px tall. */
+  nav.fixed .nav-links {
+    --nav-pad-x: .3rem;
+    gap: 0;
+    font-size: .75rem;
+    letter-spacing: .06em;
+  }
+
+  nav.fixed .nav-links a,
+  nav.fixed a[href="/"] {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    margin-block: -.875rem;
+  }
+
+  nav.fixed .nav-links a {
+    padding-inline: var(--nav-pad-x);
+  }
+
+  nav.fixed .nav-links a::after {
+    right: var(--nav-pad-x);
+    bottom: .375rem;
+    left: var(--nav-pad-x);
   }
 
   .home-hero {
@@ -968,30 +984,8 @@ nav.fixed a:hover .brand-mark {
     background: linear-gradient(0deg, rgb(5 6 5 / 88%) 0%, rgb(5 6 5 / 18%) 78%);
   }
 
-  .home-hero__meta {
-    display: none;
-  }
-
   .home-hero__wordmark {
     font-size: clamp(4.3rem, 24vw, 6rem) !important;
-  }
-
-  .project-showcase__header,
-  .project-showcase__heading {
-    align-items: flex-start;
-    flex-direction: column;
-  }
-
-  .project-showcase__header {
-    gap: 1.5rem;
-  }
-
-  .project-showcase__heading {
-    gap: 1rem;
-  }
-
-  .project-showcase__heading h2 {
-    font-size: clamp(3.8rem, 19vw, 5rem);
   }
 
   .home-project-grid {
@@ -1097,8 +1091,384 @@ nav.fixed a:hover .brand-mark {
   .home-hero::before,
   .home-hero__media,
   .home-hero__content > *,
-  .home-hero__meta,
-  .home-hero__meta::before {
+  .hero-title-block {
     animation: none !important;
+  }
+}
+
+/* Narrow phones: tighten the nav so the four links still fit beside the logo. */
+@media (max-width: 374px) {
+  nav.fixed .nav-links {
+    --nav-pad-x: .25rem;
+    letter-spacing: .04em;
+  }
+}
+
+@media (max-width: 359px) {
+  nav.fixed > div:last-child {
+    padding-inline: .75rem;
+  }
+
+  nav.fixed a[href="/"] {
+    letter-spacing: .04em;
+  }
+
+  nav.fixed .nav-links {
+    --nav-pad-x: .1875rem;
+    font-size: .6875rem;
+  }
+}
+
+/* ==========================================================================
+   Drawing set: section headers as sheet title blocks
+   ========================================================================== */
+
+/* Each cell draws its own right and bottom rule and the block draws the
+   top and left, so the grid stays closed however the cells wrap. */
+.sheet-header {
+  --sheet-rule: var(--ink);
+  --sheet-label: #625e56;
+  --sheet-number: var(--rust);
+  display: grid;
+  /* Fact cells give up width before the title does. */
+  grid-auto-columns: minmax(7.5rem, 13rem);
+  grid-auto-flow: column;
+  grid-template-columns: 8.5rem minmax(max-content, 1fr);
+  margin-bottom: clamp(1.5rem, 3vw, 2.5rem);
+  border-top: 1px solid var(--sheet-rule);
+  border-left: 1px solid var(--sheet-rule);
+}
+
+.sheet-header--ink {
+  --sheet-rule: rgb(251 249 244 / 32%);
+  --sheet-label: #aaa59a;
+  --sheet-number: #dc765d;
+  color: var(--bone);
+}
+
+.sheet-header__cell {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: .75rem;
+  min-width: 0;
+  padding: 1rem 1.25rem;
+  border-right: 1px solid var(--sheet-rule);
+  border-bottom: 1px solid var(--sheet-rule);
+}
+
+.sheet-header__label {
+  color: var(--sheet-label, #625e56);
+  font-size: .6875rem;
+  letter-spacing: .14em;
+  line-height: 1.2;
+  text-transform: uppercase;
+}
+
+.sheet-header__number {
+  color: var(--sheet-number, var(--rust));
+  font-size: 1.375rem;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+
+.sheet-header__title {
+  justify-content: center;
+  padding: .85rem 1.75rem;
+  font-size: clamp(3rem, 6vw, 4.75rem);
+  line-height: .95;
+}
+
+.sheet-header__value {
+  font-size: .875rem;
+  line-height: 1.4;
+  font-variant-numeric: tabular-nums;
+}
+
+.sheet-header__link {
+  flex-direction: row;
+  align-items: flex-end;
+  font-size: .75rem;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  transition: background .35s var(--ease-out), color .35s var(--ease-out);
+}
+
+.sheet-header__link:hover,
+.sheet-header__link:focus-visible {
+  background: var(--ink);
+  color: var(--bone);
+}
+
+.sheet-header--ink .sheet-header__link:hover,
+.sheet-header--ink .sheet-header__link:focus-visible {
+  background: var(--bone);
+  color: var(--ink);
+}
+
+/* Long values (an email address) break inside their cell, never out of it. */
+.sheet-header__value {
+  overflow-wrap: anywhere;
+}
+
+/* On interior pages the <h1> is the drawing; the title block sits under it
+   and only names the sheet, so its title is set smaller. */
+.page-sheet {
+  position: relative;
+  z-index: 1;
+  margin: clamp(2.5rem, 5vw, 4rem) 0 0;
+}
+
+.sheet-header--label .sheet-header__title {
+  font-size: clamp(1.6rem, 2.6vw, 2.25rem);
+  line-height: 1;
+  letter-spacing: -.02em;
+}
+
+/* Vertical title block, like the strip down the edge of a drawing */
+.sheet-header--stack {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 0;
+}
+
+.sheet-header--stack .sheet-header__cell {
+  flex-direction: row;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1.5rem;
+}
+
+.sheet-header--stack .sheet-header__value {
+  text-align: right;
+}
+
+/* Compact reference above a sentence-length heading */
+.sheet-tag {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 1rem;
+  margin-bottom: 2rem;
+  padding: .7rem 1rem;
+  border: 1px solid var(--ink);
+}
+
+.sheet-tag--ink {
+  --sheet-label: #aaa59a;
+  --sheet-number: #dc765d;
+  border-color: rgb(251 249 244 / 32%);
+}
+
+/* Numbered subsection headings (About: A-301.1 Introduction…) */
+.sheet-tag--heading {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: .55rem;
+  margin-bottom: 0;
+}
+
+.sheet-tag--heading .sheet-header__number {
+  font-size: 1.125rem;
+}
+
+.sheet-tag__title {
+  color: var(--ink);
+  font-size: .75rem;
+  font-weight: 400;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+}
+
+/* Work index cards: a ruled tag with the drawing number and typology */
+.folio-card__tag {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: .4rem;
+  padding: .6rem .8rem;
+  border: 1px solid rgb(23 23 19 / 55%);
+}
+
+.folio-card__tag .folio-card__category {
+  font-size: .75rem;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+
+@media (max-width: 767px) {
+  .folio-card__tag {
+    align-items: flex-start;
+  }
+}
+
+/* Service rows numbered as sub-items of their sheet */
+.service-list--sheet .service-list__link {
+  grid-template-columns: 6.5rem minmax(0, 1.05fr) minmax(0, 1fr) 1.5rem;
+}
+
+.service-list__ref {
+  color: #625e56;
+  font-size: .8125rem;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Project cards: the arrow box carries the drawing number */
+.home-project-card__action {
+  display: flex;
+  gap: .9rem;
+  width: auto;
+  padding: 0 .9rem;
+  border-color: rgb(23 23 19 / 55%);
+}
+
+.home-project-card__drg {
+  display: flex;
+  flex-direction: column;
+  gap: .2rem;
+  font-size: .8125rem;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+
+.home-project-card:hover .home-project-card__drg .sheet-header__label,
+.home-project-card:focus-visible .home-project-card__drg .sheet-header__label {
+  color: inherit;
+}
+
+/* Hero: cover-sheet title block, bottom right, wide screens only */
+.hero-title-block {
+  display: none;
+}
+
+@media (min-width: 1200px) {
+  .hero-title-block {
+    position: absolute;
+    z-index: 5;
+    right: clamp(.75rem, 1.6vw, 1.5rem);
+    bottom: clamp(.75rem, 1.6vw, 1.5rem);
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    width: 27.5rem;
+    margin: 0;
+    border-top: 1px solid rgb(255 255 255 / 32%);
+    border-left: 1px solid rgb(255 255 255 / 32%);
+    background: rgb(13 13 11 / 55%);
+    color: var(--bone);
+    animation: hero-fade 1.2s ease-out .6s both;
+  }
+
+  .hero-title-block > div {
+    padding: .75rem 1.1rem;
+    border-right: 1px solid rgb(255 255 255 / 22%);
+    border-bottom: 1px solid rgb(255 255 255 / 22%);
+  }
+
+  .hero-title-block dt {
+    color: #b5b0a5;
+    font-size: .6875rem;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+  }
+
+  .hero-title-block dd {
+    margin: .3rem 0 0;
+    font-size: .8125rem;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .hero-title-block__name {
+    grid-column: 1 / -1;
+  }
+
+  .hero-title-block__name dd {
+    margin: 0;
+    font-family: var(--font-cormorant), serif;
+    font-size: 1.6rem;
+    font-weight: 300;
+  }
+
+  .hero-title-block > div:last-child {
+    grid-column: span 1;
+  }
+}
+
+/* Tablet and phone: a wrapping row. The sheet number and title share the
+   first line, the facts share the next, and the link runs full width. */
+@media (max-width: 1023px) {
+  .sheet-header {
+    display: flex;
+    flex-wrap: wrap;
+  }
+
+  /* The sheet cell grows to fit a long number (A-501.6); the title's basis
+     leaves room for it, so the facts always start on the next line. */
+  .sheet-header__ref {
+    flex: 0 0 auto;
+    min-width: 7rem;
+  }
+
+  .sheet-header__title {
+    flex: 1 1 calc(100% - 8.5rem);
+  }
+
+  .sheet-header__fact {
+    flex: 1 1 9rem;
+  }
+
+  .sheet-header__link {
+    flex: 1 1 100%;
+    justify-content: space-between;
+    min-height: 2.75rem;
+  }
+}
+
+@media (max-width: 767px) {
+  .sheet-header__ref {
+    min-width: 5.75rem;
+  }
+
+  .sheet-header__title {
+    flex-basis: calc(100% - 7.5rem);
+  }
+
+  .sheet-header__number {
+    font-size: 1.125rem;
+  }
+
+  .sheet-header__cell {
+    padding: .85rem 1rem;
+  }
+
+  .sheet-header__title {
+    padding: .75rem 1rem;
+    font-size: clamp(2.4rem, 11vw, 3.25rem);
+  }
+
+  .service-list--sheet .service-list__link {
+    grid-template-columns: minmax(0, 1fr) 1.5rem;
+  }
+
+  .service-list--sheet .service-list__ref {
+    grid-column: 1 / -1;
+    grid-row: 1;
+  }
+
+  .service-list--sheet .service-list__title {
+    grid-row: 2;
+  }
+
+  .service-list--sheet .service-list__description {
+    grid-row: 3;
+  }
+
+  .service-list--sheet .service-list__arrow {
+    grid-row: 2;
+  }
+
+  .home-project-card__action {
+    width: auto;
+    height: 2.85rem;
   }
 }

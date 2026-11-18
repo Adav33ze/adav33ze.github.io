@@ -1,5 +1,7 @@
 import Link from 'next/link'
 import NavBar from '../components/NavBar'
+import SheetHeader from '../components/SheetHeader'
+import { SHEETS, pad2, postSheet } from '../../lib/sheets'
 import blogData from '../../data/blog.json'
 import { pageMetadata } from '../../lib/seo'
 
@@ -29,15 +31,24 @@ export default function BlogPage() {
       {/* HEADER */}
       <header data-motion-section className="page-header pt-40 md:pt-52 pb-20 md:pb-28 px-6 md:px-12 border-b border-zinc-200">
         <div className="max-w-7xl mx-auto">
-          <p className="section-kicker text-xs uppercase tracking-widest text-zinc-400 mb-6">Journal</p>
           <h1 className="font-display text-4xl md:text-7xl font-light tracking-tight max-w-2xl">
             Writing on Space & Construction
           </h1>
+          <SheetHeader
+            sheet={SHEETS.journal}
+            title="Journal"
+            titleAs="div"
+            className="page-sheet"
+            cells={[
+              { label: 'Posts', value: pad2(posts.length) },
+              ...(posts[0] ? [{ label: 'Latest', value: formatDate(posts[0].date) }] : []),
+            ]}
+          />
         </div>
       </header>
 
       {/* POSTS LIST */}
-      <main data-motion-section className="editorial-section editorial-section--bone px-6 md:px-12 py-12 md:py-24">
+      <main id="main" tabIndex={-1} data-motion-section className="editorial-section editorial-section--bone px-6 md:px-12 py-12 md:py-24">
         <div className="max-w-7xl mx-auto">
         {posts.map((post, index) => (
           <Link
@@ -49,7 +60,7 @@ export default function BlogPage() {
           >
             <div className="flex md:flex-col gap-6 md:gap-2 mb-4 md:mb-0 md:w-40 shrink-0">
               <span className="text-xs text-zinc-300 font-light tabular-nums">
-                {String(index + 1).padStart(2, '0')}
+                {postSheet(index, posts.length)}
               </span>
               <span className="text-xs uppercase tracking-widest text-zinc-400">
                 {formatDate(post.date)}

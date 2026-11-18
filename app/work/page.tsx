@@ -3,6 +3,8 @@ import NavBar from '../components/NavBar'
 import portfolioData from '../../data/portfolio.json'
 import { publicMediaPath } from '../../lib/media'
 import ResponsiveImage from '../components/ResponsiveImage'
+import SheetHeader from '../components/SheetHeader'
+import { SHEETS, pad2, projectDrg } from '../../lib/sheets'
 import { pageMetadata } from '../../lib/seo'
 
 export const metadata = pageMetadata({
@@ -22,19 +24,28 @@ export default function WorkPage() {
       {/* HEADER */}
       <header data-motion-section className="page-header pt-40 md:pt-52 pb-20 md:pb-28 px-6 md:px-12 border-b border-zinc-200">
         <div className="max-w-7xl mx-auto">
-          <p className="section-kicker text-xs uppercase tracking-widest text-zinc-400 mb-6">Work</p>
           {/* FIX: text-4xl base (was text-5xl) */}
           <h1 className="font-display text-4xl md:text-7xl font-light tracking-tight max-w-2xl">
-            Selected work, 2013 — present.<span className="sr-only"> Architecture &amp; interior design</span>
+            Selected work, 2013 to present.<span className="sr-only"> Architecture &amp; interior design</span>
           </h1>
           <p className="mt-6 text-sm font-light text-zinc-500 max-w-xl">
-            Residential, hospitality, and institutional projects across Abuja and beyond — from early concept through to completed construction.
+            Residential, hospitality, and institutional projects across Abuja and beyond, from early concept through to completed construction.
           </p>
+          <SheetHeader
+            sheet={SHEETS.work}
+            title="Work"
+            titleAs="div"
+            className="page-sheet"
+            cells={[
+              { label: 'Projects', value: pad2(projects.length) },
+              { label: 'Since', value: '2013' },
+            ]}
+          />
         </div>
       </header>
 
       {/* GRID */}
-      <main data-motion-section className="editorial-section editorial-section--bone py-28 md:py-40 px-6 md:px-12">
+      <main id="main" tabIndex={-1} data-motion-section className="editorial-section editorial-section--bone py-28 md:py-40 px-6 md:px-12">
         <div className="folio-grid max-w-7xl mx-auto">
           {projects.map((project: any, index: number) => (
             <Link
@@ -66,8 +77,9 @@ export default function WorkPage() {
                     </p>
                   )}
                 </div>
-                <span className="folio-card__category self-start text-xs font-light text-zinc-400 uppercase tracking-wider bg-zinc-100 px-3 py-1 rounded-full md:ml-4 md:shrink-0">
-                  {project.category}
+                <span className="folio-card__tag self-start md:ml-4 md:shrink-0">
+                  <span className="sheet-header__label">Drg {projectDrg(index)}</span>
+                  <span className="folio-card__category">{project.category}</span>
                 </span>
               </div>
             </Link>

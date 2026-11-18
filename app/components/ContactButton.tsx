@@ -1,35 +1,48 @@
 'use client'
 
-import { useState, useRef, useEffect } from 'react'
+import { useState, useRef, useEffect, useId } from 'react'
 import { contactMethods } from '../../lib/contact'
 
 type Variant = 'hero' | 'about'
 
 export default function ContactButton({ variant = 'hero' }: { variant?: Variant }) {
   const [open, setOpen] = useState(false)
-  const [dropdownPos, setDropdownPos] = useState({ top: 0, left: 0 })
   const ref = useRef<HTMLDivElement>(null)
   const buttonRef = useRef<HTMLButtonElement>(null)
+  const menuId = useId()
 
   useEffect(() => {
-    function handleClickOutside(e: MouseEvent) {
+    if (!open) return
+
+    function handlePointerDown(e: PointerEvent) {
       if (ref.current && !ref.current.contains(e.target as Node)) {
         setOpen(false)
       }
     }
-    document.addEventListener('mousedown', handleClickOutside)
-    return () => document.removeEventListener('mousedown', handleClickOutside)
-  }, [])
 
-  function handleOpen() {
-    if (buttonRef.current) {
-      const rect = buttonRef.current.getBoundingClientRect()
-      // Estimate dropdown height: 3 options × ~44px each
-      const dropdownHeight = 3 * 44
-      setDropdownPos({ top: rect.top - dropdownHeight - 8, left: rect.left })
+    function handleKeyDown(e: KeyboardEvent) {
+      if (e.key === 'Escape') {
+        setOpen(false)
+        buttonRef.current?.focus()
+      }
     }
-    setOpen(prev => !prev)
-  }
+
+    function handleFocusOut(e: FocusEvent) {
+      if (ref.current && !ref.current.contains(e.relatedTarget as Node | null)) {
+        setOpen(false)
+      }
+    }
+
+    const root = ref.current
+    document.addEventListener('pointerdown', handlePointerDown)
+    document.addEventListener('keydown', handleKeyDown)
+    root?.addEventListener('focusout', handleFocusOut)
+    return () => {
+      document.removeEventListener('pointerdown', handlePointerDown)
+      document.removeEventListener('keydown', handleKeyDown)
+      root?.removeEventListener('focusout', handleFocusOut)
+    }
+  }, [open])
 
   const icons = {
     WhatsApp: (
@@ -55,68 +68,89 @@ export default function ContactButton({ variant = 'hero' }: { variant?: Variant 
     icon: icons[method.label as keyof typeof icons],
   }))
 
+  const links = (itemClass: string) =>
+    options.map((opt) => (
+      <li key={opt.label} className="border-b border-zinc-100 last:border-0">
+        <a
+          href={opt.href}
+          target={opt.href.startsWith('mailto') ? undefined : '_blank'}
+          rel="noopener noreferrer"
+          onClick={() => setOpen(false)}
+          className={itemClass}
+        >
+          <span className="text-zinc-500" aria-hidden="true">{opt.icon}</span>
+          {opt.label}
+        </a>
+      </li>
+    ))
+
+  const chevron = (
+    <svg
+      width="10"
+      height="10"
+      viewBox="0 0 10 10"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.5"
+      aria-hidden="true"
+      className={`transition-transform duration-200 ${open ? 'rotate-180' : ''}`}
+    >
+      <path d="M2 3.5 5 6.5 8 3.5" />
+    </svg>
+  )
+
   if (variant === 'hero') {
+    // The menu opens in normal flow directly below its own button. The hero
+    // clips overflow and the two actions wrap onto two rows on phones, so a
+    // floating menu either gets cut off or covers "View Projects".
     return (
-      <div ref={ref}>
+      <div ref={ref} className="flex flex-col items-start">
         <button
           ref={buttonRef}
-          onClick={handleOpen}
+          type="button"
+          onClick={() => setOpen((prev) => !prev)}
+          aria-expanded={open}
+          aria-controls={menuId}
           className="hero-secondary-action text-xs uppercase tracking-widest border border-white/40 text-white px-6 py-3 hover:border-white transition-colors flex items-center gap-2"
         >
           Get in Touch
-          <span className={`transition-transform duration-200 ${open ? 'rotate-180' : ''}`}>▾</span>
+          {chevron}
         </button>
-        {open && (
-          <div
-            style={{ position: 'fixed', top: dropdownPos.top, left: dropdownPos.left }}
-            className="bg-white text-black min-w-[160px] shadow-2xl z-[9999]"
-          >
-            {options.map((opt) => (
-              <a
-                key={opt.label}
-                href={opt.href}
-                target={opt.href.startsWith('mailto') ? undefined : '_blank'}
-                rel="noopener noreferrer"
-                onClick={() => setOpen(false)}
-                className="flex items-center gap-3 px-4 py-3 text-xs uppercase tracking-widest hover:bg-zinc-100 transition-colors border-b border-zinc-100 last:border-0"
-              >
-                <span className="text-zinc-400">{opt.icon}</span>
-                {opt.label}
-              </a>
-            ))}
-          </div>
-        )}
+        <ul
+          id={menuId}
+          hidden={!open}
+          className="mt-2 bg-white text-black min-w-full shadow-2xl"
+        >
+          {links(
+            'flex items-center gap-3 px-4 py-3 min-h-[44px] text-xs uppercase tracking-widest hover:bg-zinc-100 focus-visible:bg-zinc-100 transition-colors'
+          )}
+        </ul>
       </div>
     )
   }
 
-  // About variant — text link style
+  // About variant: text link style
   return (
     <div className="relative" ref={ref}>
       <button
         ref={buttonRef}
-        onClick={handleOpen}
+        type="button"
+        onClick={() => setOpen((prev) => !prev)}
+        aria-expanded={open}
+        aria-controls={menuId}
         className="text-link text-xs uppercase tracking-widest border-b border-zinc-300 pb-1 text-[#bcb8ad] hover:text-white transition-colors flex items-center gap-1.5"
       >
         Get in Touch →
       </button>
-      {open && (
-        <div className="absolute top-full left-0 mt-2 bg-white text-black min-w-[160px] shadow-2xl border border-zinc-100 z-50">
-          {options.map((opt) => (
-            <a
-              key={opt.label}
-              href={opt.href}
-              target={opt.href.startsWith('mailto') ? undefined : '_blank'}
-              rel="noopener noreferrer"
-              onClick={() => setOpen(false)}
-              className="flex items-center gap-3 px-4 py-3 text-xs uppercase tracking-widest hover:bg-zinc-50 transition-colors border-b border-zinc-100 last:border-0"
-            >
-              <span className="text-zinc-400">{opt.icon}</span>
-              {opt.label}
-            </a>
-          ))}
-        </div>
-      )}
+      <ul
+        id={menuId}
+        hidden={!open}
+        className="absolute top-full left-0 mt-2 bg-white text-black min-w-[160px] shadow-2xl border border-zinc-100 z-50"
+      >
+        {links(
+          'flex items-center gap-3 px-4 py-3 min-h-[44px] text-xs uppercase tracking-widest hover:bg-zinc-50 focus-visible:bg-zinc-50 transition-colors'
+        )}
+      </ul>
     </div>
   )
 }

@@ -3,6 +3,8 @@ import NavBar from '../../components/NavBar'
 import { notFound } from 'next/navigation'
 import ResponsiveImage from '../../components/ResponsiveImage'
 import StructuredData from '../../components/StructuredData'
+import SheetHeader from '../../components/SheetHeader'
+import { projectDrg } from '../../../lib/sheets'
 import { pageMetadata, canonicalUrl, siteUrl, breadcrumbs } from '../../../lib/seo'
 import portfolioData from '../../../data/portfolio.json'
 import ReactMarkdown from 'react-markdown'
@@ -31,7 +33,7 @@ export async function generateMetadata({ params }: PageProps) {
   )
   if (!project) notFound()
   return pageMetadata({
-    title: `${project.title} — ${project.category}`,
+    title: `${project.title} · ${project.category}`,
     description: `${project.description} ${project.location}. An architecture and design project by Abdulrahman.`,
     path: `/work/${id}`, image: project.image, imageAlt: project.alt_text,
   })
@@ -73,6 +75,8 @@ export default async function ProjectPage({ params }: PageProps) {
       {/* NAV */}
       <NavBar forceLight />
 
+      <main id="main" tabIndex={-1}>
+
       {/* HERO */}
       <section data-motion-hero className="project-hero relative h-[88vh] w-auto bg-zinc-900 overflow-hidden flex items-end p-6 md:p-12">
         <ResponsiveImage
@@ -95,21 +99,17 @@ export default async function ProjectPage({ params }: PageProps) {
 
       {/* METADATA + OVERVIEW */}
       <section data-motion-section className="editorial-section py-28 md:py-36 px-6 md:px-12 max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12">
-        <div className="lg:col-span-4 border-t border-zinc-200 pt-8 space-y-6 text-xs uppercase tracking-wider">
-          <div>
-            <p className="text-zinc-400 mb-1">Location</p>
-            <p className="text-black">{project.location}</p>
-          </div>
-          <div>
-            <p className="text-zinc-400 mb-1">Typology</p>
-            <p className="text-black">{project.category}</p>
-          </div>
-          {project.year && (
-            <div>
-              <p className="text-zinc-400 mb-1">Year</p>
-              <p className="text-black">{project.year}</p>
-            </div>
-          )}
+        <div className="lg:col-span-4">
+          <SheetHeader
+            stack
+            sheetLabel="Drg"
+            sheet={projectDrg(projectIndex)}
+            cells={[
+              { label: 'Location', value: project.location },
+              { label: 'Typology', value: project.category },
+              ...(project.year ? [{ label: 'Year', value: project.year }] : []),
+            ]}
+          />
         </div>
         <div className="lg:col-span-8 border-t border-zinc-200 pt-8">
           <h2 className="text-xs uppercase tracking-widest text-zinc-400 mb-6">Project Overview</h2>
@@ -160,7 +160,7 @@ export default async function ProjectPage({ params }: PageProps) {
       )}
 
       {/* PREV / NEXT */}
-      <nav className="editorial-rule border-t border-zinc-200 px-6 md:px-12 py-20 md:py-28 max-w-7xl mx-auto">
+      <nav aria-label="More projects" className="editorial-rule border-t border-zinc-200 px-6 md:px-12 py-20 md:py-28 max-w-7xl mx-auto">
         <p className="text-xs uppercase tracking-widest text-zinc-400 mb-10">More Projects</p>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
           <div>
@@ -189,6 +189,8 @@ export default async function ProjectPage({ params }: PageProps) {
           </div>
         </div>
       </nav>
+
+      </main>
 
       {/* FOOTER — FIX: stacks vertically on mobile */}
       <footer className="site-footer bg-black text-zinc-500 text-[10px] uppercase tracking-widest py-10 px-6 md:px-12">

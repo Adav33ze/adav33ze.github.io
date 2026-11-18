@@ -16,6 +16,8 @@ const inter = Inter({
 const cormorant = Cormorant_Garamond({
   subsets: ['latin'],
   weight: ['300', '400', '500'],
+  // Real italic for the hero definition, instead of a browser-slanted roman.
+  style: ['normal', 'italic'],
   variable: '--font-cormorant',
   display: 'swap',
 })
@@ -35,8 +37,9 @@ export default function RootLayout({
   children: React.ReactNode
 }) {
   return (
-    <html lang="en" className="scroll-smooth overflow-x-hidden" suppressHydrationWarning>
-      <body className={`${inter.variable} ${cormorant.variable} antialiased overflow-x-hidden`}>
+    <html lang="en" className={`${inter.variable} ${cormorant.variable} scroll-smooth overflow-x-hidden`} suppressHydrationWarning>
+      <body className="antialiased overflow-x-hidden">
+        <a href="#main" className="skip-link">Skip to content</a>
         <div className="scroll-progress" aria-hidden="true" />
         <ScrollMotion />
         <StructuredData data={{
