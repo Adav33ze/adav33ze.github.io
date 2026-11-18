@@ -1,5 +1,7 @@
 import Link from 'next/link'
 import NavBar from '../components/NavBar'
+import SheetHeader, { SheetTag } from '../components/SheetHeader'
+import { SHEETS } from '../../lib/sheets'
 import { services, serviceHref } from '../../lib/services'
 import { contact } from '../../lib/contact'
 import { pageMetadata } from '../../lib/seo'
@@ -68,11 +70,12 @@ export default function AboutPage() {
       {/* NAV */}
       <NavBar forceLight />
 
+      <main id="main" tabIndex={-1}>
+
       {/* HEADER */}
       <header data-motion-section className="page-header about-header pt-40 md:pt-52 pb-20 md:pb-28 px-6 md:px-12 border-b border-zinc-200">
         <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 items-end">
           <div className="lg:col-span-8">
-            <p className="section-kicker text-xs uppercase tracking-widest text-zinc-400 mb-6">Profile</p>
             <h1 className="font-display text-5xl md:text-7xl font-light tracking-tight leading-tight">
               Abdulrahman<span className="sr-only">, Architect &amp; Interior Designer in Abuja</span>
             </h1>
@@ -80,30 +83,25 @@ export default function AboutPage() {
               Architect &amp; Interior Designer · Abuja, Nigeria
             </p>
           </div>
-          <div className="lg:col-span-4 space-y-3 text-xs uppercase tracking-wider text-zinc-400">
-            <div>
-              <span className="text-zinc-300">Based in</span>
-              <span className="ml-3 text-black">Abuja, Nigeria</span>
-            </div>
-            <div>
-              <span className="text-zinc-300">Available for</span>
-              <span className="ml-3 text-black">Local & International Projects</span>
-            </div>
-            <div>
-              <span className="text-zinc-300">Contact</span>
-              <a href={`mailto:${contact.email}`} className="ml-3 text-black hover:opacity-50 transition-opacity">
-                {contact.email}
-              </a>
-            </div>
-          </div>
         </div>
+        <SheetHeader
+          sheet={SHEETS.about}
+          title="Profile"
+          titleAs="div"
+          className="page-sheet"
+          cells={[
+            { label: 'Based in', value: 'Abuja, Nigeria' },
+            { label: 'Available for', value: 'Local & International Projects' },
+            { label: 'Contact', value: <a href={`mailto:${contact.email}`} className="hover:opacity-50 transition-opacity">{contact.email}</a> },
+          ]}
+        />
       </header>
 
       {/* BIO */}
       <section data-motion-section className="editorial-section editorial-section--bone py-28 md:py-36 px-6 md:px-12 border-b border-zinc-200">
         <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12">
           <div className="lg:col-span-4">
-            <p className="section-kicker text-xs uppercase tracking-widest text-zinc-400">Introduction</p>
+            <h2 className="sheet-tag sheet-tag--heading"><span className="sheet-header__number">{`${SHEETS.about}.1`}</span><span className="sheet-tag__title">Introduction</span></h2>
           </div>
           <div className="lg:col-span-8 space-y-7 text-zinc-700 font-light leading-relaxed text-base md:text-xl max-w-3xl">
             <p>
@@ -131,7 +129,7 @@ export default function AboutPage() {
       <section data-motion-section className="editorial-section py-28 md:py-36 px-6 md:px-12 border-b border-zinc-200">
         <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12">
           <div className="lg:col-span-4">
-            <p className="section-kicker text-xs uppercase tracking-widest text-zinc-400">What I Do</p>
+            <h2 className="sheet-tag sheet-tag--heading"><span className="sheet-header__number">{`${SHEETS.about}.2`}</span><span className="sheet-tag__title">What I Do</span></h2>
           </div>
           <div className="lg:col-span-8">
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -152,7 +150,7 @@ export default function AboutPage() {
       <section data-motion-section className="editorial-section editorial-section--bone py-28 md:py-36 px-6 md:px-12 border-b border-zinc-200">
         <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12">
           <div className="lg:col-span-4">
-            <p className="section-kicker text-xs uppercase tracking-widest text-zinc-400">Experience</p>
+            <h2 className="sheet-tag sheet-tag--heading"><span className="sheet-header__number">{`${SHEETS.about}.3`}</span><span className="sheet-tag__title">Experience</span></h2>
           </div>
           <div className="lg:col-span-8 divide-y divide-zinc-100">
             {career.map((item, i) => (
@@ -175,7 +173,7 @@ export default function AboutPage() {
       <section data-motion-section className="editorial-section py-28 md:py-36 px-6 md:px-12 border-b border-zinc-200">
         <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12">
           <div className="lg:col-span-4">
-            <p className="section-kicker text-xs uppercase tracking-widest text-zinc-400">Education</p>
+            <h2 className="sheet-tag sheet-tag--heading"><span className="sheet-header__number">{`${SHEETS.about}.4`}</span><span className="sheet-tag__title">Education</span></h2>
           </div>
           <div className="lg:col-span-8 divide-y divide-zinc-100">
             {education.map((item, i) => (
@@ -194,7 +192,7 @@ export default function AboutPage() {
       {/* CTA */}
       <section data-motion-section className="editorial-section--ink py-32 md:py-44 px-6 md:px-12 bg-black text-white">
         <div className="max-w-7xl mx-auto">
-          <p className="section-kicker text-xs uppercase tracking-widest text-zinc-500 mb-6">Collaboration</p>
+          <SheetTag sheet={`${SHEETS.about}.5`} tone="ink" />
           <h2 className="section-title font-display text-5xl md:text-7xl font-light tracking-tight max-w-3xl mb-14 leading-[.95]">
             Have a project in mind? Let's talk it through.
           </h2>
@@ -216,6 +214,8 @@ export default function AboutPage() {
           </div>
         </div>
       </section>
+
+      </main>
 
       {/* FOOTER */}
       <footer className="site-footer bg-black text-zinc-500 text-[10px] uppercase tracking-widest py-10 px-6 md:px-12 flex justify-between items-center border-t border-zinc-900">

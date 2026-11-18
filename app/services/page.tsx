@@ -2,6 +2,8 @@ import Link from 'next/link'
 import NavBar from '../components/NavBar'
 import ContactMenu from '../components/ContactMenu'
 import ServiceList from '../components/ServiceList'
+import SheetHeader from '../components/SheetHeader'
+import { SHEETS, pad2 } from '../../lib/sheets'
 import StructuredData from '../components/StructuredData'
 import { contactMethods } from '../../lib/contact'
 import { breadcrumbs, canonicalUrl, pageMetadata } from '../../lib/seo'
@@ -29,7 +31,7 @@ export default function ServicesPage() {
         },
       ]} />
 
-      <main>
+      <main id="main" tabIndex={-1}>
         <header data-motion-section className="page-header services-header pt-36 md:pt-48 pb-16 md:pb-24 px-6 md:px-12 border-b border-zinc-200">
           <div className="max-w-7xl mx-auto">
             <h1 className="font-display font-light">Services</h1>
@@ -37,13 +39,23 @@ export default function ServicesPage() {
               Architectural and interior design, development advice, and support through
               construction. Choose a service to see what it covers and how I work.
             </p>
+            <SheetHeader
+              sheet={SHEETS.services}
+              title="Services"
+              titleAs="div"
+              className="page-sheet"
+              cells={[
+                { label: 'Scope', value: 'Design, development advice, and project delivery' },
+                { label: 'Items', value: pad2(services.length) },
+              ]}
+            />
           </div>
         </header>
 
         <section aria-labelledby="service-directory-title" data-motion-section className="editorial-section editorial-section--bone py-16 md:py-24 px-6 md:px-12">
           <div className="max-w-7xl mx-auto">
             <h2 id="service-directory-title" className="font-display text-3xl md:text-4xl font-light mb-8">Find the support you need</h2>
-            <ServiceList />
+            <ServiceList sheet={SHEETS.services} />
           </div>
         </section>
 

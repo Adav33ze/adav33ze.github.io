@@ -4,16 +4,19 @@ import ContactMenu from './ContactMenu'
 import ResponsiveImage from './ResponsiveImage'
 import RenderingPackages from './RenderingPackages'
 import StructuredData from './StructuredData'
+import SheetHeader from './SheetHeader'
+import { pad2, serviceSheet } from '../../lib/sheets'
 import portfolioData from '../../data/portfolio.json'
 import { projectEnquiryMethods } from '../../lib/contact'
 import { publicMediaPath } from '../../lib/media'
 import { breadcrumbs, canonicalUrl, siteUrl } from '../../lib/seo'
-import { serviceHref, type Service } from '../../lib/services'
+import { services, serviceHref, type Service } from '../../lib/services'
 
 export default function ServiceDetail({ service }: { service: Service }) {
   const path = serviceHref(service)
   const methods = projectEnquiryMethods(service.title)
   const hasPricing = service.slug === '3d-visualisation'
+  const serviceIndex = services.findIndex((s) => s.slug === service.slug)
   const projects = portfolioData.projects.filter((project) => (service.projectSlugs ?? []).includes(project.slug))
 
   return (
@@ -34,10 +37,9 @@ export default function ServiceDetail({ service }: { service: Service }) {
         },
       ]} />
 
-      <main>
+      <main id="main" tabIndex={-1}>
         <header data-motion-section className="page-header service-detail-header pt-36 md:pt-48 pb-16 md:pb-24 px-6 md:px-12 border-b border-zinc-200">
           <div className="max-w-7xl mx-auto">
-            <Link prefetch={false} href="/services/" className="text-link text-xs uppercase tracking-widest mb-10">All services →</Link>
             <h1 className="font-display font-light">{service.title}</h1>
             <p className="text-base md:text-xl font-light text-zinc-700 leading-relaxed max-w-2xl mt-8">{service.intro}</p>
             <div className="mt-8 flex flex-col sm:flex-row sm:items-center gap-6">
@@ -46,6 +48,14 @@ export default function ServiceDetail({ service }: { service: Service }) {
               </div>
               {hasPricing && <a href="#pricing" className="text-link text-xs uppercase tracking-widest">View rendering packages ↓</a>}
             </div>
+            <SheetHeader
+              sheet={serviceSheet(serviceIndex)}
+              title="Services"
+              titleAs="div"
+              className="page-sheet"
+              cells={[{ label: 'Scope areas', value: pad2(service.scope.length) }]}
+              link={{ href: '/services/', label: 'All services' }}
+            />
           </div>
         </header>
 

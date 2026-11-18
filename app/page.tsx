@@ -2,6 +2,9 @@ import Link from 'next/link'
 import NavBar from './components/NavBar'
 import ServiceList from './components/ServiceList'
 import ContactButton from './components/ContactButton'
+import SheetHeader, { SheetTag } from './components/SheetHeader'
+import { SHEETS, pad2, projectDrg } from '../lib/sheets'
+import { services } from '../lib/services'
 import portfolioData from '../data/portfolio.json'
 import blogData from '../data/blog.json'
 import heroData from '../data/hero.json'
@@ -72,6 +75,8 @@ export default function Home() {
       {/* NAV */}
       <NavBar heroGradient />
 
+      <main id="main" tabIndex={-1}>
+
       {/* HERO */}
       <section data-motion-hero className="home-hero relative w-full bg-black flex items-end p-6 md:p-12 overflow-hidden">
 
@@ -138,9 +143,29 @@ export default function Home() {
           )}
         </div>
 
-        <div className="home-hero__meta" aria-hidden="true">
-          Architecture · Interiors · Consultancy · Visualisation<br />Abuja / Worldwide
-        </div>
+        {/* Cover-sheet title block (wide screens only) */}
+        <dl className="hero-title-block">
+          <div className="hero-title-block__name">
+            <dt className="sr-only">Practice of</dt>
+            <dd>Abdulrahman, Architect</dd>
+          </div>
+          <div>
+            <dt>Practice</dt>
+            <dd>Architecture · Interiors · Consultancy</dd>
+          </div>
+          <div>
+            <dt>Location</dt>
+            <dd>Abuja, Nigeria</dd>
+          </div>
+          <div>
+            <dt>Since</dt>
+            <dd>2013</dd>
+          </div>
+          <div>
+            <dt>Sheet</dt>
+            <dd>{SHEETS.cover} Cover</dd>
+          </div>
+        </dl>
         <div data-hero-content className="home-hero__content relative z-10 max-w-4xl">
           {/* Dictionary definition hero */}
           <h1 className="home-hero__wordmark font-display text-5xl md:text-8xl text-white font-light tracking-tight leading-none">
@@ -162,7 +187,7 @@ export default function Home() {
               {hero.location}
             </p>
           )}
-          <div className="mt-8 flex gap-4 flex-wrap">
+          <div className="mt-8 flex gap-4 flex-wrap items-start">
             <Link
               prefetch={false}
               href="/work"
@@ -178,6 +203,19 @@ export default function Home() {
       {/* SERVICES */}
       <section id="services" aria-labelledby="home-services-title" data-motion-section className="editorial-section py-20 md:py-28 px-6 md:px-12 border-b">
         <div className="max-w-7xl mx-auto">
+<<<<<<< HEAD
+          <SheetHeader
+            sheet={SHEETS.services}
+            title="Services"
+            titleId="home-services-title"
+            cells={[
+              { label: 'Scope', value: 'Design, development advice, and project delivery' },
+              { label: 'Items', value: pad2(services.length) },
+            ]}
+            link={{ href: '/services/', label: 'All services' }}
+          />
+          <ServiceList sheet={SHEETS.services} />
+=======
           <div className="flex flex-col md:flex-row md:justify-between md:items-end gap-6 mb-10 md:mb-14">
             <div>
               <h2 id="home-services-title" className="section-title font-display text-4xl md:text-6xl font-light leading-none">Services</h2>
@@ -188,24 +226,18 @@ export default function Home() {
             </div>
           </div>
           <ServiceList />
+>>>>>>> bd00ddf5cd410d3058871ed1882c045ad16d385e
         </div>
       </section>
 
       {/* SELECTED WORK */}
       <section id="work" data-motion-section className="project-showcase editorial-section editorial-section--bone px-6 md:px-12">
-        <div className="project-showcase__header editorial-rule border-b">
-          <div className="project-showcase__heading">
-            <h2 className="section-title font-display font-light">Selected work</h2>
-            <p>{String(Math.min(projects.length, 4)).padStart(2, '0')} featured / {String(projects.length).padStart(2, '0')} in archive</p>
-          </div>
-          <Link
-            prefetch={false}
-            href="/work"
-            className="text-link text-xs uppercase tracking-widest text-zinc-500 hover:text-black"
-          >
-            View All →
-          </Link>
-        </div>
+        <SheetHeader
+          sheet={SHEETS.work}
+          title="Selected work"
+          cells={[{ label: 'Featured', value: `${pad2(Math.min(projects.length, 4))} of ${pad2(projects.length)}` }]}
+          link={{ href: '/work', label: 'View all' }}
+        />
 
         <div className="home-project-grid">
           {projects.slice(0, 4).map((project: any, index: number) => (
@@ -239,6 +271,10 @@ export default function Home() {
                   )}
                 </div>
                 <span className="home-project-card__action" aria-hidden="true">
+                  <span className="home-project-card__drg">
+                    <span className="sheet-header__label">Drg</span>
+                    <span>{projectDrg(index)}</span>
+                  </span>
                   <svg viewBox="0 0 24 24" fill="none">
                     <path d="M5 19 19 5M8 5h11v11" />
                   </svg>
@@ -264,7 +300,7 @@ export default function Home() {
       <section id="about" data-motion-section className="editorial-section--ink py-32 md:py-44 px-6 md:px-12 border-t">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
           <div className="lg:col-span-7 max-w-2xl">
-            <p className="section-kicker text-xs uppercase tracking-widest text-zinc-400 mb-6">About</p>
+            <SheetTag sheet={SHEETS.about} tone="ink" />
             <h2 className="section-title font-display text-4xl md:text-6xl font-light mb-10 leading-[.98] text-[#fbf9f4]">
               A decade of shaping spaces from concept to construction.
             </h2>
@@ -309,8 +345,11 @@ export default function Home() {
       {testimonials && testimonials.length > 0 && (
         <section data-motion-section className="editorial-section py-28 md:py-36 px-6 md:px-12 border-t">
           <div className="mb-16 md:mb-24">
-            <p className="section-kicker text-xs uppercase tracking-widest text-zinc-400 mb-3">Clients</p>
-            <h2 className="section-title font-display text-5xl md:text-7xl font-light">What they say</h2>
+            <SheetHeader
+              sheet={SHEETS.clients}
+              title="What they say"
+              cells={[{ label: 'Clients', value: pad2(testimonials.length) }]}
+            />
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-12">
             {testimonials.map((t: any, i: number) => (
@@ -334,18 +373,13 @@ export default function Home() {
       {/* JOURNAL PREVIEW */}
       {posts && posts.length > 0 && (
         <section data-motion-section className="editorial-section editorial-section--bone py-28 md:py-36 px-6 md:px-12 border-t">
-          <div className="mb-12 flex justify-between items-end">
-            <div>
-              <p className="section-kicker text-xs uppercase tracking-widest text-zinc-400 mb-3">Writing</p>
-              <h2 className="section-title font-display text-5xl md:text-7xl font-light">Journal</h2>
-            </div>
-            <Link
-              prefetch={false}
-              href="/blog"
-              className="text-link text-xs uppercase tracking-widest text-zinc-500 hover:text-black transition-colors"
-            >
-              All Posts →
-            </Link>
+          <div className="mb-12">
+            <SheetHeader
+              sheet={SHEETS.journal}
+              title="Journal"
+              cells={[{ label: 'Posts', value: pad2(posts.length) }]}
+              link={{ href: '/blog', label: 'All posts' }}
+            />
           </div>
           <div className="divide-y divide-zinc-100">
             {posts.slice(0, 2).map((post: any) => (
@@ -373,6 +407,8 @@ export default function Home() {
           </div>
         </section>
       )}
+
+      </main>
 
       {/* FOOTER — FIX: stacks vertically on mobile */}
       <footer className="site-footer bg-black text-zinc-500 text-[10px] uppercase tracking-widest py-10 px-6 md:px-12">

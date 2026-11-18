@@ -23,7 +23,7 @@ export default function NavBar({ forceLight = false, heroGradient = false }: Nav
   const isLight = forceLight || scrolled
 
   return (
-    <nav className="fixed top-0 left-0 w-full z-50">
+    <nav aria-label="Primary" className="fixed top-0 left-0 w-full z-50">
       {heroGradient && !scrolled && (
         <div className="absolute inset-0 bg-gradient-to-b from-black/50 via-black/20 to-transparent pointer-events-none" />
       )}
@@ -51,8 +51,8 @@ export default function NavBar({ forceLight = false, heroGradient = false }: Nav
           <span className="brand-mark" aria-hidden="true" />
         </Link>
 
-        <div aria-label="Primary navigation" className={`
-          flex gap-4 md:gap-8 text-xs uppercase tracking-wider md:tracking-widest transition-colors duration-300
+        <div className={`
+          nav-links flex gap-4 md:gap-8 text-xs uppercase tracking-wider md:tracking-widest transition-colors duration-300
           ${isLight ? 'text-black' : 'text-white'}
         `}>
           <Link prefetch={false} href="/work/" aria-current={pathname.startsWith('/work') ? 'page' : undefined}>Work</Link>
