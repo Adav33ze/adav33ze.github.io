@@ -203,6 +203,7 @@ export default function Home() {
       {/* SERVICES */}
       <section id="services" aria-labelledby="home-services-title" data-motion-section className="editorial-section py-20 md:py-28 px-6 md:px-12 border-b">
         <div className="max-w-7xl mx-auto">
+<<<<<<< HEAD
           <SheetHeader
             sheet={SHEETS.services}
             title="Services"
@@ -214,6 +215,18 @@ export default function Home() {
             link={{ href: '/services/', label: 'All services' }}
           />
           <ServiceList sheet={SHEETS.services} />
+=======
+          <div className="flex flex-col md:flex-row md:justify-between md:items-end gap-6 mb-10 md:mb-14">
+            <div>
+              <h2 id="home-services-title" className="section-title font-display text-4xl md:text-6xl font-light leading-none">Services</h2>
+              <p className="text-sm md:text-base text-zinc-600 font-light leading-relaxed max-w-xl mt-5">
+                Design, development advice, and project delivery.
+                Explore the scope of each service.
+              </p>
+            </div>
+          </div>
+          <ServiceList />
+>>>>>>> bd00ddf5cd410d3058871ed1882c045ad16d385e
         </div>
       </section>
 
