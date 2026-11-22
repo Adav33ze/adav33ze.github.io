@@ -153,7 +153,7 @@ content:
                 label: Project or role
                 type: string
                 required: true
-                description: For example, “Villa QAG, Abuja”.
+                description: For example, “Seven-Bedroom Villa, Abuja”.
               - name: year
                 label: Year
                 type: string
@@ -196,6 +196,7 @@ content:
             label: Project type
             type: string
             required: true
+            description: "Sets the project's sheet number automatically. Interior or furniture gives ID, construction or delivery gives CN, design, facade, curb appeal or landscaping gives ED, consultancy or development gives DV, and visualisation only gives VZ. Numbers count up from 101 in list order."
           - name: location
             label: Location
             type: string

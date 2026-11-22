@@ -3,9 +3,8 @@
 import { useState, useRef, useEffect, useId } from 'react'
 import { contactMethods } from '../../lib/contact'
 
-type Variant = 'hero' | 'about'
-
-export default function ContactButton({ variant = 'hero' }: { variant?: Variant }) {
+// The About section's "Get in touch" link with its contact menu.
+export default function ContactButton() {
   const [open, setOpen] = useState(false)
   const ref = useRef<HTMLDivElement>(null)
   const buttonRef = useRef<HTMLButtonElement>(null)
@@ -99,36 +98,6 @@ export default function ContactButton({ variant = 'hero' }: { variant?: Variant 
     </svg>
   )
 
-  if (variant === 'hero') {
-    // The menu opens in normal flow directly below its own button. The hero
-    // clips overflow and the two actions wrap onto two rows on phones, so a
-    // floating menu either gets cut off or covers "View Projects".
-    return (
-      <div ref={ref} className="flex flex-col items-start">
-        <button
-          ref={buttonRef}
-          type="button"
-          onClick={() => setOpen((prev) => !prev)}
-          aria-expanded={open}
-          aria-controls={menuId}
-          className="hero-secondary-action text-xs uppercase tracking-widest border border-white/40 text-white px-6 py-3 hover:border-white transition-colors flex items-center gap-2"
-        >
-          Get in Touch
-          {chevron}
-        </button>
-        <ul
-          id={menuId}
-          hidden={!open}
-          className="mt-2 bg-white text-black min-w-full shadow-2xl"
-        >
-          {links(
-            'flex items-center gap-3 px-4 py-3 min-h-[44px] text-xs uppercase tracking-widest hover:bg-zinc-100 focus-visible:bg-zinc-100 transition-colors'
-          )}
-        </ul>
-      </div>
-    )
-  }
-
   // About variant: text link style
   return (
     <div className="relative" ref={ref}>
@@ -145,7 +114,7 @@ export default function ContactButton({ variant = 'hero' }: { variant?: Variant 
       <ul
         id={menuId}
         hidden={!open}
-        className="absolute top-full left-0 mt-2 bg-white text-black min-w-[160px] shadow-2xl border border-zinc-100 z-50"
+        className="absolute top-full left-0 mt-2 bg-white text-black min-w-[160px] border border-black z-50"
       >
         {links(
           'flex items-center gap-3 px-4 py-3 min-h-[44px] text-xs uppercase tracking-widest hover:bg-zinc-50 focus-visible:bg-zinc-50 transition-colors'

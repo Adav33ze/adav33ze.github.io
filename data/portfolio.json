@@ -1,13 +1,13 @@
 {
   "projects": [
     {
-      "title": "Property Development",
+      "title": "Townhouse Development",
       "slug": "property-development-abuja",
-      "category": "Architectural Visualization",
+      "category": "Architectural Visualisation",
       "location": "Abuja, Nigeria",
       "image": "images/portfolio/Reliabuild 1x.jpg",
       "alt_text": "Architectural visualization of a real estate development project in Abuja, Nigeria",
-      "description": "Architectural Visualization for one of Abuja's Foremost Real Estate developers",
+      "description": "Visualisation of a townhouse development for an established Abuja real estate developer.",
       "write_up": "TODO: Add a longer write-up describing the brief, design approach, and outcome for this project.",
       "gallery": [
         {
@@ -17,13 +17,13 @@
       ]
     },
     {
-      "title": "Interior Design and Render",
+      "title": "Dining Room Interior",
       "slug": "interior-design-abuja",
       "category": "Interior and Furniture Design",
       "location": "Abuja, Nigeria",
       "image": "images/portfolio/Interior 1x.jpg",
       "alt_text": "Budget-conscious interior design and furniture render, Abuja interior designer",
-      "description": "Budget Centric Interior Design and Render",
+      "description": "Interior and furniture design for a dining room, to a fixed budget.",
       "write_up": "TODO: Add a longer write-up describing the brief, design approach, and outcome for this project.",
       "gallery": [
         {
@@ -33,13 +33,13 @@
       ]
     },
     {
-      "title": "4 Bedroom Luxury Chalet, Abuja",
+      "title": "Four-Bedroom Chalet",
       "slug": "4-bedroom-luxury-chalet-abuja",
-      "category": "Architectural Design and Visualization",
+      "category": "Architectural Design and Visualisation",
       "location": "Abuja, Nigeria",
       "image": "images/portfolio/gallery/CHalet type two Night.jpg",
       "alt_text": "4 bedroom luxury chalet facade design and 3D architectural render, Abuja, night view",
-      "description": "A 4 Bedroom Chalet, Facade Design, and 3D render.",
+      "description": "Facade design and 3D visualisation for a four-bedroom chalet in Abuja.",
       "write_up": "TODO: Add a longer write-up describing the brief, design approach, and outcome for this project.",
       "gallery": [
         {
@@ -49,29 +49,29 @@
       ]
     },
     {
-      "title": "Villa QAG",
-      "slug": "villa-qag-jabi-lake",
-      "category": "Architectural Design and Visualization",
+      "title": "Seven-Bedroom Villa",
+      "slug": "seven-bedroom-villa-jabi-lake",
+      "category": "Facade Design and Visualisation",
       "location": "Jabi Lake, Abuja",
       "image": "images/portfolio/Pram Pram.jpg",
-      "alt_text": "Villa QAG residential complex architectural design, Jabi Lake, Abuja",
-      "description": "A residential complex development by the Jabi Lake.",
+      "alt_text": "Seven-bedroom villa facade design and marketing render, Jabi Lake, Abuja",
+      "description": "Facade design and marketing renders for a seven-bedroom villa beside Jabi Lake, for one of the foremost real estate companies.",
       "write_up": "TODO: Add a longer write-up describing the brief, design approach, and outcome for this project.",
       "gallery": [
         {
-          "image": "images/portfolio/gallery/QAG Villa 2x.jpg",
-          "alt_text": "Villa QAG residential complex architectural design, Jabi Lake, Abuja"
+          "image": "images/portfolio/gallery/Seven Bedroom Villa 2x.jpg",
+          "alt_text": "Seven-bedroom villa facade design and marketing render, Jabi Lake, Abuja"
         }
       ]
     },
     {
-      "title": "Apartment QAG",
-      "slug": "apartment-qag-jabi-lake",
-      "category": "Architectural Visualization",
+      "title": "Lakeside Apartments",
+      "slug": "lakeside-apartments-jabi-lake",
+      "category": "Architectural Visualisation",
       "location": "Jabi Lake, Abuja",
       "image": "images/portfolio/Apartment JAbi Lake.png",
       "alt_text": "Apartment building 3D visualization along Jabi Lake, Abuja, Nigeria",
-      "description": "Apartment Building Visualisation along Jabi Lake",
+      "description": "Visualisation of an apartment building on the Jabi Lake waterfront.",
       "write_up": "TODO: Add a longer write-up describing the brief, design approach, and outcome for this project.",
       "gallery": [
         {
@@ -81,13 +81,13 @@
       ]
     },
     {
-      "title": "5 Bedroom Private Home",
+      "title": "Five-Bedroom Family Home",
       "slug": "5-bedroom-private-home-kaduna",
       "category": "Architectural Design",
       "location": "Kaduna State, Nigeria",
       "image": "images/portfolio/5 Bed 1x.png",
       "alt_text": "5 bedroom private family home architectural design, Kaduna State, Nigeria",
-      "description": "A 5 Bedroom Family home, currently under construction in Kaduna state.",
+      "description": "Design of a five-bedroom family home, now under construction in Kaduna State.",
       "write_up": "TODO: Add a longer write-up describing the brief, design approach, and outcome for this project.",
       "gallery": [
         {
@@ -103,7 +103,7 @@
       "location": "Nigeria",
       "image": "images/portfolio/Mayn Mockup 1x.jpg",
       "alt_text": "Nagwamatse Villa residential design and construction supervision, Nigeria",
-      "description": "Residential Design, Visualization and Construction Supervision.",
+      "description": "Residential design, visualisation and construction supervision for a private villa.",
       "write_up": "TODO: Add a longer write-up describing the brief, design approach, and outcome for this project.",
       "gallery": [
         {
@@ -115,11 +115,11 @@
     {
       "title": "Villa Q",
       "slug": "villa-q-curb-appeal",
-      "category": "Curb Appeal and Architectural Visualization",
+      "category": "Curb Appeal Design and Visualisation",
       "location": "Nigeria",
       "image": "images/portfolio/Kitchen 2.png",
       "alt_text": "Villa Q kitchen interior and curb appeal architectural visualization",
-      "description": "Curb Appeal Design and Architectural Visualization",
+      "description": "Curb appeal design and visualisation for a private villa.",
       "write_up": "TODO: Add a longer write-up describing the brief, design approach, and outcome for this project.",
       "gallery": [
         {
@@ -131,11 +131,11 @@
     {
       "title": "Chalet Q",
       "slug": "chalet-q-landscaping",
-      "category": "Architectural Visualisation and Landscaping",
+      "category": "Exterior Finishes, Landscaping and Visualisation",
       "location": "Nigeria",
       "image": "images/portfolio/Chalet Type 1 small - Copy.png",
       "alt_text": "Chalet Q architectural visualization with landscaping and paint finish selection",
-      "description": "Selection of paint finishes, landscape elements and Architectural Visualization",
+      "description": "Exterior paint finishes, landscape elements and visualisation for a private chalet.",
       "write_up": "TODO: Add a longer write-up describing the brief, design approach, and outcome for this project.",
       "gallery": [
         {
@@ -145,13 +145,13 @@
       ]
     },
     {
-      "title": "Luxury Villa, Maitama, Abuja",
+      "title": "Maitama Villa",
       "slug": "luxury-villa-maitama",
-      "category": "Architectural Design and Visualization",
+      "category": "Curb Appeal Design and Visualisation",
       "location": "Maitama, Abuja",
       "image": "images/portfolio/Place 3 Villa 2x.jpg",
       "alt_text": "Maitama Villa curb appeal and architectural visualization, Maitama, Abuja",
-      "description": "Curb Appeal Design and Architectural Visualization",
+      "description": "Curb appeal design and visualisation for a villa in Maitama, Abuja.",
       "write_up": "TODO: Add a longer write-up describing the brief, design approach, and outcome for this project.",
       "gallery": [
         {
@@ -161,13 +161,13 @@
       ]
     },
     {
-      "title": "Lakeside Commercial Hub, Jabi Lake, Abuja",
+      "title": "Lakeside Commercial Hub",
       "slug": "lakeside-commercial-hub-jabi",
-      "category": "Facade Development and Architectural Visualisation",
+      "category": "Facade Design and Visualisation",
       "location": "Jabi Lake, Abuja",
       "image": "images/portfolio/Image 4_1.jpg",
       "alt_text": "Lakeside commercial development facade design and 3D visualization, Jabi Lake, Abuja",
-      "description": "Facade Development, Landscaping and 3D Visualization for a Proposed Lakeside Commercial Development in Abuja",
+      "description": "Facade design, landscaping and 3D visualisation for a proposed lakeside commercial development.",
       "write_up": "TODO: Add a longer write-up describing the brief, design approach, and outcome for this project.",
       "gallery": [
         {
@@ -177,13 +177,13 @@
       ]
     },
     {
-      "title": "Living Room Design",
+      "title": "Living Room Interior",
       "slug": "living-room-design-uk",
       "category": "Interior Design and Visualisation",
       "location": "United Kingdom",
       "image": "images/portfolio/Gemini_Generated_Image_jyw2gvjyw2gvjyw2-1.jpg",
       "alt_text": "Living room interior design and visualization for a UK based client",
-      "description": "Interior Design for a UK based firm.",
+      "description": "Interior design and visualisation of a living room for a UK-based firm.",
       "write_up": "TODO: Add a longer write-up describing the brief, design approach, and outcome for this project.",
       "gallery": [
         {

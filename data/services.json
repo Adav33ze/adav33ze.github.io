@@ -18,7 +18,7 @@
         { "title": "Prepare the agreed drawing set", "description": "Develop the approved direction and coordinate the information needed for the next project stage." }
       ],
       "feeNote": "Fees depend on the building type, scope, and design stages required. We agree the appointment, drawing deliverables, and review stages before work starts.",
-      "projectSlugs": ["5-bedroom-private-home-kaduna", "villa-qag-jabi-lake"]
+      "projectSlugs": ["5-bedroom-private-home-kaduna", "seven-bedroom-villa-jabi-lake"]
     },
     {
       "title": "Interior Design",
@@ -99,7 +99,7 @@
         { "title": "Review and finalise", "description": "Review the proposed images through the included revision rounds, then receive the agreed final outputs." }
       ],
       "feeNote": "Choose from the interior and exterior packages below. Additional views, revisions, and rush delivery are listed separately.",
-      "projectSlugs": ["property-development-abuja", "apartment-qag-jabi-lake"]
+      "projectSlugs": ["property-development-abuja", "lakeside-apartments-jabi-lake"]
     }
   ]
 }

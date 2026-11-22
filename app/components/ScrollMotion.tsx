@@ -16,16 +16,6 @@ export default function ScrollMotion() {
       if (cancelled) return
       gsap.registerPlugin(ScrollTrigger)
       const context = gsap.context(() => {
-      // Hero text stays visible; hiding it during hydration delays LCP.
-      const heroFrame = document.querySelector<HTMLElement>('[data-motion-hero] .home-hero__frame')
-      if (heroFrame) {
-        gsap.to(heroFrame, {
-          yPercent: 10,
-          ease: 'none',
-          scrollTrigger: { trigger: '[data-motion-hero]', start: 'top top', end: 'bottom top', scrub: true },
-        })
-      }
-
       gsap.utils.toArray<HTMLElement>('[data-motion-section]').forEach((section) => {
         const heading = section.querySelector<HTMLElement>('h1, h2')
         const cards = section.querySelectorAll<HTMLElement>('[data-motion-card]')
