@@ -1,7 +1,7 @@
 import Link from 'next/link'
 import NavBar from '../components/NavBar'
 import SheetHeader from '../components/SheetHeader'
-import { SHEETS, pad2, postSheet } from '../../lib/sheets'
+import { SHEETS, pad2, postNote } from '../../lib/sheets'
 import blogData from '../../data/blog.json'
 import { pageMetadata } from '../../lib/seo'
 
@@ -26,7 +26,7 @@ export default function BlogPage() {
   return (
     <div className="site-shell">
       {/* NAV */}
-      <NavBar forceLight />
+      <NavBar />
 
       {/* HEADER */}
       <header data-motion-section className="page-header pt-40 md:pt-52 pb-20 md:pb-28 px-6 md:px-12 border-b border-zinc-200">
@@ -60,7 +60,7 @@ export default function BlogPage() {
           >
             <div className="flex md:flex-col gap-6 md:gap-2 mb-4 md:mb-0 md:w-40 shrink-0">
               <span className="text-xs text-zinc-300 font-light tabular-nums">
-                {postSheet(index, posts.length)}
+                {postNote(index, posts.length)}
               </span>
               <span className="text-xs uppercase tracking-widest text-zinc-400">
                 {formatDate(post.date)}

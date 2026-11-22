@@ -34,7 +34,10 @@ export default function ContactMenu({
       if (ref.current && !ref.current.contains(e.target as Node)) setOpen(false)
     }
     function handleKey(e: KeyboardEvent) {
-      if (e.key === 'Escape') setOpen(false)
+      if (e.key === 'Escape' && ref.current?.contains(document.activeElement)) {
+        setOpen(false)
+        ref.current.querySelector('button')?.focus()
+      }
     }
     document.addEventListener('mousedown', handleClick)
     document.addEventListener('keydown', handleKey)
@@ -53,7 +56,7 @@ export default function ContactMenu({
   }[variant]
 
   return (
-    <div ref={ref} className={`relative inline-block ${variant !== 'link' ? 'w-full' : ''} ${className}`}>
+    <div ref={ref} onBlur={(e) => { if (!e.currentTarget.contains(e.relatedTarget)) setOpen(false) }} className={`relative inline-block ${variant !== 'link' ? 'w-full' : ''} ${className}`}>
       <button
         type="button"
         onClick={() => setOpen((v) => !v)}

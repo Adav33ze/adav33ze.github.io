@@ -14,7 +14,7 @@ export const metadata: Metadata = {
 export default function NotFound() {
   return (
     <div className="site-shell min-h-screen">
-      <NavBar forceLight />
+      <NavBar />
       <main id="main" tabIndex={-1} className="page-header px-6 md:px-12 pt-40 md:pt-52 pb-28 max-w-7xl mx-auto">
         <SheetTag sheet={SHEETS.notFound} label="Sheet missing" />
         <h1 className="font-display text-4xl md:text-7xl font-light tracking-tight max-w-3xl">This page is out of the picture.</h1>

@@ -10,18 +10,17 @@ import portfolioData from '../../data/portfolio.json'
 import { projectEnquiryMethods } from '../../lib/contact'
 import { publicMediaPath } from '../../lib/media'
 import { breadcrumbs, canonicalUrl, siteUrl } from '../../lib/seo'
-import { services, serviceHref, type Service } from '../../lib/services'
+import { serviceHref, type Service } from '../../lib/services'
 
 export default function ServiceDetail({ service }: { service: Service }) {
   const path = serviceHref(service)
   const methods = projectEnquiryMethods(service.title)
   const hasPricing = service.slug === '3d-visualisation'
-  const serviceIndex = services.findIndex((s) => s.slug === service.slug)
   const projects = portfolioData.projects.filter((project) => (service.projectSlugs ?? []).includes(project.slug))
 
   return (
     <div className="site-shell">
-      <NavBar forceLight />
+      <NavBar />
       <StructuredData data={[
         breadcrumbs([{ name: 'Home', path: '/' }, { name: 'Services', path: '/services' }, { name: service.title, path }]),
         {
@@ -49,7 +48,7 @@ export default function ServiceDetail({ service }: { service: Service }) {
               {hasPricing && <a href="#pricing" className="text-link text-xs uppercase tracking-widest">View rendering packages ↓</a>}
             </div>
             <SheetHeader
-              sheet={serviceSheet(serviceIndex)}
+              sheet={serviceSheet(service.slug, service.title)}
               title="Services"
               titleAs="div"
               className="page-sheet"

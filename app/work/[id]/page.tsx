@@ -4,7 +4,7 @@ import { notFound } from 'next/navigation'
 import ResponsiveImage from '../../components/ResponsiveImage'
 import StructuredData from '../../components/StructuredData'
 import SheetHeader from '../../components/SheetHeader'
-import { projectDrg } from '../../../lib/sheets'
+import { projectSheet } from '../../../lib/sheets'
 import { pageMetadata, canonicalUrl, siteUrl, breadcrumbs } from '../../../lib/seo'
 import portfolioData from '../../../data/portfolio.json'
 import ReactMarkdown from 'react-markdown'
@@ -73,7 +73,7 @@ export default async function ProjectPage({ params }: PageProps) {
         breadcrumbs([{ name: 'Home', path: '/' }, { name: 'Work', path: '/work' }, { name: project.title, path: `/work/${id}` }]),
       ]} />
       {/* NAV */}
-      <NavBar forceLight />
+      <NavBar />
 
       <main id="main" tabIndex={-1}>
 
@@ -102,8 +102,7 @@ export default async function ProjectPage({ params }: PageProps) {
         <div className="lg:col-span-4">
           <SheetHeader
             stack
-            sheetLabel="Drg"
-            sheet={projectDrg(projectIndex)}
+            sheet={projectSheet(project.slug)}
             cells={[
               { label: 'Location', value: project.location },
               { label: 'Typology', value: project.category },

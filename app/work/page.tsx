@@ -4,7 +4,7 @@ import portfolioData from '../../data/portfolio.json'
 import { publicMediaPath } from '../../lib/media'
 import ResponsiveImage from '../components/ResponsiveImage'
 import SheetHeader from '../components/SheetHeader'
-import { SHEETS, pad2, projectDrg } from '../../lib/sheets'
+import { SHEETS, pad2, projectSheet } from '../../lib/sheets'
 import { pageMetadata } from '../../lib/seo'
 
 export const metadata = pageMetadata({
@@ -19,7 +19,7 @@ export default function WorkPage() {
   return (
     <div className="site-shell">
       {/* NAV */}
-      <NavBar forceLight />
+      <NavBar />
 
       {/* HEADER */}
       <header data-motion-section className="page-header pt-40 md:pt-52 pb-20 md:pb-28 px-6 md:px-12 border-b border-zinc-200">
@@ -78,7 +78,7 @@ export default function WorkPage() {
                   )}
                 </div>
                 <span className="folio-card__tag self-start md:ml-4 md:shrink-0">
-                  <span className="sheet-header__label">Drg {projectDrg(index)}</span>
+                  <span className="sheet-header__label">Sheet {projectSheet(project.slug)}</span>
                   <span className="folio-card__category">{project.category}</span>
                 </span>
               </div>

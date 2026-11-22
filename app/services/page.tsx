@@ -18,7 +18,7 @@ export const metadata = pageMetadata({
 export default function ServicesPage() {
   return (
     <div className="site-shell">
-      <NavBar forceLight />
+      <NavBar />
       <StructuredData data={[
         breadcrumbs([{ name: 'Home', path: '/' }, { name: 'Services', path: '/services' }]),
         {
@@ -55,7 +55,7 @@ export default function ServicesPage() {
         <section aria-labelledby="service-directory-title" data-motion-section className="editorial-section editorial-section--bone py-16 md:py-24 px-6 md:px-12">
           <div className="max-w-7xl mx-auto">
             <h2 id="service-directory-title" className="font-display text-3xl md:text-4xl font-light mb-8">Find the support you need</h2>
-            <ServiceList sheet={SHEETS.services} />
+            <ServiceList numbered />
           </div>
         </section>
 

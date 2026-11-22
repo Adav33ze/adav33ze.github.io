@@ -3,7 +3,7 @@ import NavBar from './components/NavBar'
 import ServiceList from './components/ServiceList'
 import ContactButton from './components/ContactButton'
 import SheetHeader, { SheetTag } from './components/SheetHeader'
-import { SHEETS, pad2, projectDrg } from '../lib/sheets'
+import { SHEETS, pad2, projectSheet } from '../lib/sheets'
 import { services } from '../lib/services'
 import portfolioData from '../data/portfolio.json'
 import blogData from '../data/blog.json'
@@ -11,8 +11,9 @@ import heroData from '../data/hero.json'
 import profileData from '../data/profile.json'
 import testimonialsData from '../data/testimonials.json'
 import { contact } from '../lib/contact'
-import { publicMediaPath } from '../lib/media'
+import { imageAttributes, publicMediaPath } from '../lib/media'
 import ResponsiveImage from './components/ResponsiveImage'
+import FeaturedProjects from './components/FeaturedProjects'
 import HeroVideo from './components/HeroVideo'
 import { pageMetadata, defaultTitle, defaultDescription } from '../lib/seo'
 
@@ -73,14 +74,27 @@ export default function Home() {
     <div className="site-shell">
 
       {/* NAV */}
-      <NavBar heroGradient />
+      <NavBar />
 
       <main id="main" tabIndex={-1}>
 
-      {/* HERO */}
-      <section data-motion-hero className="home-hero relative w-full bg-black flex items-end p-6 md:p-12 overflow-hidden">
-
-        <div className="home-hero__frame">
+      <section className="studio-cover" aria-labelledby="practice-name">
+        <div className="studio-intro">
+          <div>
+            <h1 id="practice-name">
+              {hero.headline || 'adavize'}
+              <span className="sr-only">: Architecture, Interiors &amp; Real Estate Consultancy in Abuja, Nigeria</span>
+            </h1>
+            <p className="studio-definition"><span>/ˌɑːdɑːˈviːzeɪ/</span> {hero.subheadline || 'bringer of fortune.'}</p>
+          </div>
+          <div className="studio-summary">
+            <p>Architecture, interiors<br />&amp; real estate consultancy.</p>
+            <span>{hero.location || 'Abuja, Nigeria'}</span>
+            {hero.body && <p>{hero.body}</p>}
+            <Link href="/work/" className="studio-work-link">Explore the projects <span aria-hidden="true">→</span></Link>
+          </div>
+        </div>
+        <div className="studio-film">
           {isVideo ? (
             <HeroVideo src={publicMediaPath(hero.video)} poster={hero.videoPoster || hero.image} alt={hero.alt} />
           ) : isSlideshow ? (
@@ -95,7 +109,7 @@ export default function Home() {
                   loading={i === 0 ? 'eager' : 'lazy'}
                   fetchPriority={i === 0 ? 'high' : 'low'}
                   data-slide={i}
-                  className={`home-hero__media absolute inset-0 w-full h-full object-cover opacity-80 transition-opacity duration-1000 hero-slide ${i === 0 ? 'hero-slide--active' : 'opacity-0'}`}
+                  className={`cover-media absolute inset-0 w-full h-full object-cover transition-opacity duration-1000 hero-slide ${i === 0 ? 'hero-slide--active' : 'opacity-0'}`}
                 />
               ))}
               {/* Slideshow dots */}
@@ -124,7 +138,7 @@ export default function Home() {
                   dots.forEach(function(dot, i) {
                     dot.addEventListener('click', function() { goTo(i); });
                   });
-                  setInterval(function() {
+                  if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) setInterval(function() {
                     goTo((current + 1) % slides.length);
                   }, 5000);
                 })();
@@ -138,65 +152,43 @@ export default function Home() {
               sizes="100vw"
               loading="eager"
               fetchPriority="high"
-              className="home-hero__media absolute inset-0 w-full h-full object-cover opacity-80"
+              className="cover-media absolute inset-0 w-full h-full object-cover"
             />
           )}
         </div>
+      </section>
 
-        {/* Cover-sheet title block (wide screens only) */}
-        <dl className="hero-title-block">
-          <div className="hero-title-block__name">
-            <dt className="sr-only">Practice of</dt>
-            <dd>Abdulrahman, Architect</dd>
-          </div>
-          <div>
-            <dt>Practice</dt>
-            <dd>Architecture · Interiors · Consultancy</dd>
-          </div>
-          <div>
-            <dt>Location</dt>
-            <dd>Abuja, Nigeria</dd>
-          </div>
-          <div>
-            <dt>Since</dt>
-            <dd>2013</dd>
-          </div>
-          <div>
-            <dt>Sheet</dt>
-            <dd>{SHEETS.cover} Cover</dd>
-          </div>
-        </dl>
-        <div data-hero-content className="home-hero__content relative z-10 max-w-4xl">
-          {/* Dictionary definition hero */}
-          <h1 className="home-hero__wordmark font-display text-5xl md:text-8xl text-white font-light tracking-tight leading-none">
-            adavize<span className="sr-only">: Architecture, Interiors &amp; Real Estate Consultancy in Abuja, Nigeria</span>
-          </h1>
-          <p className="font-body text-base md:text-2xl text-zinc-300 tracking-wide font-light mt-3 mb-6">
-            /ˌɑːdɑːˈviːzeɪ/ &nbsp; n.
-          </p>
-          <p className="home-hero__definition font-display text-2xl md:text-4xl text-zinc-200 font-light italic leading-snug">
-            {hero.subheadline ?? 'bringer of fortune.'}
-          </p>
-          {hero.body && (
-            <p className="font-body text-sm md:text-base text-zinc-200 font-light mt-3 max-w-lg leading-relaxed">
-              {hero.body}
-            </p>
-          )}
-          {hero.location && (
-            <p className="font-body text-sm text-zinc-400 uppercase tracking-widest mt-4">
-              {hero.location}
-            </p>
-          )}
-          <div className="mt-8 flex gap-4 flex-wrap items-start">
-            <Link
-              prefetch={false}
-              href="/work"
-              className="hero-primary-action text-xs uppercase tracking-widest bg-white text-black px-6 py-3 hover:bg-zinc-200 transition-colors inline-flex items-center"
-            >
-              View Projects →
-            </Link>
-            <ContactButton variant="hero" />
-          </div>
+      {/* SELECTED WORK */}
+      <section id="work" data-motion-section className="project-showcase editorial-section editorial-section--bone px-6 md:px-12">
+        <SheetHeader
+          sheet={SHEETS.work}
+          title="Selected work"
+          cells={[{ label: 'Featured', value: `${pad2(Math.min(projects.length, 4))} of ${pad2(projects.length)}` }]}
+          link={{ href: '/work', label: 'View all' }}
+        />
+
+        <FeaturedProjects
+          projects={projects.map((project: any) => ({
+            slug: project.slug,
+            title: project.title,
+            category: project.category,
+            location: project.location,
+            description: project.description,
+            sheet: projectSheet(project.slug),
+            alt: project.alt_text,
+            image: imageAttributes(publicMediaPath(project.image)),
+          }))}
+        />
+
+        <div className="project-showcase__footer editorial-rule border-t">
+          <Link
+            prefetch={false}
+            href="/work"
+            className="project-showcase__archive-link"
+          >
+            <span>Explore the complete archive</span>
+            <span aria-hidden="true">{String(projects.length).padStart(2, '0')} projects</span>
+          </Link>
         </div>
       </section>
 
@@ -213,73 +205,7 @@ export default function Home() {
             ]}
             link={{ href: '/services/', label: 'All services' }}
           />
-          <ServiceList sheet={SHEETS.services} />
-        </div>
-      </section>
-
-      {/* SELECTED WORK */}
-      <section id="work" data-motion-section className="project-showcase editorial-section editorial-section--bone px-6 md:px-12">
-        <SheetHeader
-          sheet={SHEETS.work}
-          title="Selected work"
-          cells={[{ label: 'Featured', value: `${pad2(Math.min(projects.length, 4))} of ${pad2(projects.length)}` }]}
-          link={{ href: '/work', label: 'View all' }}
-        />
-
-        <div className="home-project-grid">
-          {projects.slice(0, 4).map((project: any, index: number) => (
-            <Link
-              prefetch={false}
-              href={`/work/${project.slug}`}
-              key={project.slug}
-              data-motion-card
-              className={`home-project-card group ${index === 0 ? 'home-project-card--lead' : ''}`}
-              aria-label={`View ${project.title}`}
-            >
-              <div className="home-project-card__media">
-                <ResponsiveImage
-                  src={publicMediaPath(project.image)}
-                  alt={project.alt_text}
-                  sizes={index === 0 ? '(max-width: 1023px) calc(100vw - 48px), calc(100vw - 96px)' : '(max-width: 767px) calc(100vw - 48px), (max-width: 1023px) calc((100vw - 80px) / 2), calc((100vw - 160px) / 3)'}
-                  className="home-project-card__image"
-                />
-              </div>
-              <div className="home-project-card__caption">
-                <div className="home-project-card__copy">
-                  <div className="home-project-card__context">
-                    <span>{project.category}</span>
-                    <span>{project.location}</span>
-                  </div>
-                  <h3 className="home-project-card__title">
-                    {project.title}
-                  </h3>
-                  {index === 0 && project.description && (
-                    <p className="home-project-card__description">{project.description}</p>
-                  )}
-                </div>
-                <span className="home-project-card__action" aria-hidden="true">
-                  <span className="home-project-card__drg">
-                    <span className="sheet-header__label">Drg</span>
-                    <span>{projectDrg(index)}</span>
-                  </span>
-                  <svg viewBox="0 0 24 24" fill="none">
-                    <path d="M5 19 19 5M8 5h11v11" />
-                  </svg>
-                </span>
-              </div>
-            </Link>
-          ))}
-        </div>
-
-        <div className="project-showcase__footer editorial-rule border-t">
-          <Link
-            prefetch={false}
-            href="/work"
-            className="project-showcase__archive-link"
-          >
-            <span>Explore the complete archive</span>
-            <span aria-hidden="true">{String(projects.length).padStart(2, '0')} projects</span>
-          </Link>
+          <ServiceList numbered />
         </div>
       </section>
 
@@ -312,11 +238,11 @@ export default function Home() {
               >
                 Full Profile →
               </Link>
-              <ContactButton variant="about" />
+              <ContactButton />
             </div>
           </div>
           <div className="lg:col-span-5 w-full flex justify-end">
-            <div data-motion-slide className="relative aspect-[4/5] w-full max-w-md bg-zinc-800 overflow-hidden shadow-2xl">
+            <div data-motion-slide className="relative aspect-[4/5] w-full max-w-md bg-zinc-800 overflow-hidden">
               <ResponsiveImage
                 src={publicMediaPath(profileData.image)}
                 alt={profileData.alt}

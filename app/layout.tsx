@@ -1,23 +1,19 @@
 import type { Metadata } from 'next'
-import { Inter, Cormorant_Garamond } from 'next/font/google'
+import localFont from 'next/font/local'
 import './globals.css'
 import ScrollMotion from './components/ScrollMotion'
 import Analytics from './components/Analytics'
 import StructuredData from './components/StructuredData'
 import { siteUrl, siteName, canonicalUrl, defaultTitle, defaultDescription } from '../lib/seo'
+import FloatingEnquiry from './components/FloatingEnquiry'
 import { contact } from '../lib/contact'
 
-const inter = Inter({
-  subsets: ['latin'],
-  variable: '--font-inter',
-  display: 'swap',
-})
-
-const cormorant = Cormorant_Garamond({
-  subsets: ['latin'],
-  weight: ['300', '400', '500'],
-  // Real italic for the hero definition, instead of a browser-slanted roman.
-  style: ['normal', 'italic'],
+const inter = localFont({ src: './fonts/inter.woff2', variable: '--font-inter', display: 'swap', weight: '100 900' })
+const cormorant = localFont({
+  src: [
+    { path: './fonts/cormorant.woff2', style: 'normal', weight: '300 500' },
+    { path: './fonts/cormorant-italic.woff2', style: 'italic', weight: '300 500' },
+  ],
   variable: '--font-cormorant',
   display: 'swap',
 })
@@ -61,6 +57,7 @@ export default function RootLayout({
           ],
         }} />
         {children}
+        <FloatingEnquiry />
         <Analytics />
       </body>
     </html>

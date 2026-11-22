@@ -5,7 +5,7 @@ import ReactMarkdown from 'react-markdown'
 import { notFound } from 'next/navigation'
 import StructuredData from '../../components/StructuredData'
 import SheetHeader from '../../components/SheetHeader'
-import { postSheet } from '../../../lib/sheets'
+import { SHEETS, postNote } from '../../../lib/sheets'
 import { pageMetadata, canonicalUrl, siteUrl, breadcrumbs } from '../../../lib/seo'
 
 interface PageProps {
@@ -65,7 +65,7 @@ export default async function BlogPostPage({ params }: PageProps) {
         breadcrumbs([{ name: 'Home', path: '/' }, { name: 'Journal', path: '/blog' }, { name: post.title, path: `/blog/${slug}` }]),
       ]} />
       {/* NAV */}
-      <NavBar forceLight />
+      <NavBar />
 
       <main id="main" tabIndex={-1}>
 
@@ -76,8 +76,8 @@ export default async function BlogPostPage({ params }: PageProps) {
             {post.title}
           </h1>
           <SheetHeader
-            sheet={postSheet(postIndex, sortedPosts.length)}
-            title="Journal"
+            sheet={SHEETS.journal}
+            title={postNote(postIndex, sortedPosts.length)}
             titleAs="div"
             className="page-sheet"
             cells={[{ label: 'Published', value: formatDate(post.date) }]}
