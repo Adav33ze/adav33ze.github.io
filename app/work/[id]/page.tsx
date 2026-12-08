@@ -4,7 +4,6 @@ import { notFound } from 'next/navigation'
 import ResponsiveImage from '../../components/ResponsiveImage'
 import StructuredData from '../../components/StructuredData'
 import SheetHeader from '../../components/SheetHeader'
-import { projectSheet } from '../../../lib/sheets'
 import { pageMetadata, canonicalUrl, siteUrl, breadcrumbs } from '../../../lib/seo'
 import portfolioData from '../../../data/portfolio.json'
 import ReactMarkdown from 'react-markdown'
@@ -102,7 +101,6 @@ export default async function ProjectPage({ params }: PageProps) {
         <div className="lg:col-span-4">
           <SheetHeader
             stack
-            sheet={projectSheet(project.slug)}
             cells={[
               { label: 'Location', value: project.location },
               { label: 'Typology', value: project.category },

@@ -870,7 +870,7 @@ body {
 }
 
 /* ==========================================================================
-   Drawing set: section headers as sheet title blocks
+   Section headers as ruled title blocks
    ========================================================================== */
 
 /* Each cell draws its own right and bottom rule and the block draws the
@@ -883,7 +883,7 @@ body {
   /* Fact cells give up width before the title does. */
   grid-auto-columns: minmax(7.5rem, 13rem);
   grid-auto-flow: column;
-  grid-template-columns: 8.5rem minmax(max-content, 1fr);
+  grid-template-columns: minmax(max-content, 1fr);
   margin-bottom: clamp(1.5rem, 3vw, 2.5rem);
   border-top: 1px solid var(--sheet-rule);
   border-left: 1px solid var(--sheet-rule);
@@ -913,14 +913,6 @@ body {
   letter-spacing: .14em;
   line-height: 1.2;
   text-transform: uppercase;
-}
-
-.sheet-header__number {
-  color: var(--sheet-number, var(--rust));
-  font-size: 1.375rem;
-  white-space: nowrap;
-  font-variant-numeric: tabular-nums;
-  line-height: 1;
 }
 
 .sheet-header__title {
@@ -962,8 +954,8 @@ body {
   overflow-wrap: anywhere;
 }
 
-/* On interior pages the <h1> is the drawing; the title block sits under it
-   and only names the sheet, so its title is set smaller. */
+/* On interior pages the <h1> names the page; the title block sits under it
+   as a label, so its title is set smaller. */
 .page-sheet {
   position: relative;
   z-index: 1;
@@ -994,7 +986,7 @@ body {
   text-align: right;
 }
 
-/* Compact reference above a sentence-length heading */
+/* Subsection headings (About: Introduction, What I Do…), set in a ruled box */
 .sheet-tag {
   display: inline-flex;
   align-items: baseline;
@@ -1004,23 +996,12 @@ body {
   border: 1px solid var(--ink);
 }
 
-.sheet-tag--ink {
-  --sheet-label: #aaa59a;
-  --sheet-number: #dc765d;
-  border-color: rgb(251 249 244 / 32%);
-}
-
-/* Numbered subsection headings (About: A-301.1 Introduction…) */
 .sheet-tag--heading {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
   gap: .55rem;
   margin-bottom: 0;
-}
-
-.sheet-tag--heading .sheet-header__number {
-  font-size: 1.125rem;
 }
 
 .sheet-tag__title {
@@ -1031,7 +1012,7 @@ body {
   text-transform: uppercase;
 }
 
-/* Work index cards: a ruled tag with the drawing number and typology */
+/* Work index cards: a ruled tag with the typology */
 .folio-card__tag {
   display: flex;
   flex-direction: column;
@@ -1053,57 +1034,16 @@ body {
   }
 }
 
-/* Service rows numbered as sub-items of their sheet */
-.service-list--sheet .service-list__link {
-  grid-template-columns: 6.5rem minmax(0, 1.05fr) minmax(0, 1fr) 1.5rem;
-}
-
-.service-list__ref {
-  color: #625e56;
-  font-size: .8125rem;
-  font-variant-numeric: tabular-nums;
-}
-
-/* Project cards: the arrow box carries the drawing number */
-.home-project-card__action {
-  display: flex;
-  gap: .9rem;
-  width: auto;
-  padding: 0 .9rem;
-  border-color: rgb(23 23 19 / 55%);
-}
-
-.home-project-card__drg {
-  display: flex;
-  flex-direction: column;
-  gap: .2rem;
-  font-size: .8125rem;
-  font-variant-numeric: tabular-nums;
-  line-height: 1;
-}
-
-.home-project-card:hover .home-project-card__drg .sheet-header__label,
-.home-project-card:focus-visible .home-project-card__drg .sheet-header__label {
-  color: inherit;
-}
-
-/* Tablet and phone: a wrapping row. The sheet number and title share the
-   first line, the facts share the next, and the link runs full width. */
+/* Tablet and phone: a wrapping row. The title takes the first line, the
+   facts share the next, and the link runs full width. */
 @media (max-width: 1023px) {
   .sheet-header {
     display: flex;
     flex-wrap: wrap;
   }
 
-  /* The sheet cell grows to fit a long number (A-501.6); the title's basis
-     leaves room for it, so the facts always start on the next line. */
-  .sheet-header__ref {
-    flex: 0 0 auto;
-    min-width: 7rem;
-  }
-
   .sheet-header__title {
-    flex: 1 1 calc(100% - 8.5rem);
+    flex: 1 1 100%;
   }
 
   .sheet-header__fact {
@@ -1118,18 +1058,6 @@ body {
 }
 
 @media (max-width: 767px) {
-  .sheet-header__ref {
-    min-width: 5.75rem;
-  }
-
-  .sheet-header__title {
-    flex-basis: calc(100% - 7.5rem);
-  }
-
-  .sheet-header__number {
-    font-size: 1.125rem;
-  }
-
   .sheet-header__cell {
     padding: .85rem 1rem;
   }
@@ -1139,31 +1067,6 @@ body {
     font-size: clamp(2.4rem, 11vw, 3.25rem);
   }
 
-  .service-list--sheet .service-list__link {
-    grid-template-columns: minmax(0, 1fr) 1.5rem;
-  }
-
-  .service-list--sheet .service-list__ref {
-    grid-column: 1 / -1;
-    grid-row: 1;
-  }
-
-  .service-list--sheet .service-list__title {
-    grid-row: 2;
-  }
-
-  .service-list--sheet .service-list__description {
-    grid-row: 3;
-  }
-
-  .service-list--sheet .service-list__arrow {
-    grid-row: 2;
-  }
-
-  .home-project-card__action {
-    width: auto;
-    height: 2.85rem;
-  }
 }
 /* The practice identity and project photography share the opening spread. */
 .studio-nav {

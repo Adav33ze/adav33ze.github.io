@@ -4,7 +4,7 @@ import portfolioData from '../../data/portfolio.json'
 import { publicMediaPath } from '../../lib/media'
 import ResponsiveImage from '../components/ResponsiveImage'
 import SheetHeader from '../components/SheetHeader'
-import { SHEETS, pad2, projectSheet } from '../../lib/sheets'
+import { pad2 } from '../../lib/sheets'
 import { pageMetadata } from '../../lib/seo'
 
 export const metadata = pageMetadata({
@@ -32,7 +32,6 @@ export default function WorkPage() {
             Residential, hospitality, and institutional projects across Abuja and beyond, from early concept through to completed construction.
           </p>
           <SheetHeader
-            sheet={SHEETS.work}
             title="Work"
             titleAs="div"
             className="page-sheet"
@@ -78,7 +77,6 @@ export default function WorkPage() {
                   )}
                 </div>
                 <span className="folio-card__tag self-start md:ml-4 md:shrink-0">
-                  <span className="sheet-header__label">Sheet {projectSheet(project.slug)}</span>
                   <span className="folio-card__category">{project.category}</span>
                 </span>
               </div>

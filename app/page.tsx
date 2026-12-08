@@ -2,8 +2,8 @@ import Link from 'next/link'
 import NavBar from './components/NavBar'
 import ServiceList from './components/ServiceList'
 import ContactButton from './components/ContactButton'
-import SheetHeader, { SheetTag } from './components/SheetHeader'
-import { SHEETS, pad2, projectSheet } from '../lib/sheets'
+import SheetHeader from './components/SheetHeader'
+import { pad2 } from '../lib/sheets'
 import { services } from '../lib/services'
 import portfolioData from '../data/portfolio.json'
 import blogData from '../data/blog.json'
@@ -161,7 +161,6 @@ export default function Home() {
       {/* SELECTED WORK */}
       <section id="work" data-motion-section className="project-showcase editorial-section editorial-section--bone px-6 md:px-12">
         <SheetHeader
-          sheet={SHEETS.work}
           title="Selected work"
           cells={[{ label: 'Featured', value: `${pad2(Math.min(projects.length, 4))} of ${pad2(projects.length)}` }]}
           link={{ href: '/work', label: 'View all' }}
@@ -174,7 +173,6 @@ export default function Home() {
             category: project.category,
             location: project.location,
             description: project.description,
-            sheet: projectSheet(project.slug),
             alt: project.alt_text,
             image: imageAttributes(publicMediaPath(project.image)),
           }))}
@@ -196,7 +194,6 @@ export default function Home() {
       <section id="services" aria-labelledby="home-services-title" data-motion-section className="editorial-section py-20 md:py-28 px-6 md:px-12 border-b">
         <div className="max-w-7xl mx-auto">
           <SheetHeader
-            sheet={SHEETS.services}
             title="Services"
             titleId="home-services-title"
             cells={[
@@ -205,7 +202,7 @@ export default function Home() {
             ]}
             link={{ href: '/services/', label: 'All services' }}
           />
-          <ServiceList numbered />
+          <ServiceList />
         </div>
       </section>
 
@@ -213,7 +210,6 @@ export default function Home() {
       <section id="about" data-motion-section className="editorial-section--ink py-32 md:py-44 px-6 md:px-12 border-t">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
           <div className="lg:col-span-7 max-w-2xl">
-            <SheetTag sheet={SHEETS.about} tone="ink" />
             <h2 className="section-title font-display text-4xl md:text-6xl font-light mb-10 leading-[.98] text-[#fbf9f4]">
               A decade of shaping spaces from concept to construction.
             </h2>
@@ -259,7 +255,6 @@ export default function Home() {
         <section data-motion-section className="editorial-section py-28 md:py-36 px-6 md:px-12 border-t">
           <div className="mb-16 md:mb-24">
             <SheetHeader
-              sheet={SHEETS.clients}
               title="What they say"
               cells={[{ label: 'Clients', value: pad2(testimonials.length) }]}
             />
@@ -288,7 +283,6 @@ export default function Home() {
         <section data-motion-section className="editorial-section editorial-section--bone py-28 md:py-36 px-6 md:px-12 border-t">
           <div className="mb-12">
             <SheetHeader
-              sheet={SHEETS.journal}
               title="Journal"
               cells={[{ label: 'Posts', value: pad2(posts.length) }]}
               link={{ href: '/blog', label: 'All posts' }}

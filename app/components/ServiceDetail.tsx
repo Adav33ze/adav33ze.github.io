@@ -5,7 +5,7 @@ import ResponsiveImage from './ResponsiveImage'
 import RenderingPackages from './RenderingPackages'
 import StructuredData from './StructuredData'
 import SheetHeader from './SheetHeader'
-import { pad2, serviceSheet } from '../../lib/sheets'
+import { pad2 } from '../../lib/sheets'
 import portfolioData from '../../data/portfolio.json'
 import { projectEnquiryMethods } from '../../lib/contact'
 import { publicMediaPath } from '../../lib/media'
@@ -48,7 +48,6 @@ export default function ServiceDetail({ service }: { service: Service }) {
               {hasPricing && <a href="#pricing" className="text-link text-xs uppercase tracking-widest">View rendering packages ↓</a>}
             </div>
             <SheetHeader
-              sheet={serviceSheet(service.slug, service.title)}
               title="Services"
               titleAs="div"
               className="page-sheet"

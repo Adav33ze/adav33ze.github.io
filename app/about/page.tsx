@@ -1,7 +1,6 @@
 import Link from 'next/link'
 import NavBar from '../components/NavBar'
-import SheetHeader, { SheetTag } from '../components/SheetHeader'
-import { SHEETS, detail } from '../../lib/sheets'
+import SheetHeader from '../components/SheetHeader'
 import { services, serviceHref } from '../../lib/services'
 import { contact } from '../../lib/contact'
 import { pageMetadata } from '../../lib/seo'
@@ -85,7 +84,6 @@ export default function AboutPage() {
           </div>
         </div>
         <SheetHeader
-          sheet={SHEETS.about}
           title="Profile"
           titleAs="div"
           className="page-sheet"
@@ -101,7 +99,7 @@ export default function AboutPage() {
       <section data-motion-section className="editorial-section editorial-section--bone py-28 md:py-36 px-6 md:px-12 border-b border-zinc-200">
         <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12">
           <div className="lg:col-span-4">
-            <h2 className="sheet-tag sheet-tag--heading"><span className="sheet-header__number">{detail(1, SHEETS.about)}</span><span className="sheet-tag__title">Introduction</span></h2>
+            <h2 className="sheet-tag sheet-tag--heading"><span className="sheet-tag__title">Introduction</span></h2>
           </div>
           <div className="lg:col-span-8 space-y-7 text-zinc-700 font-light leading-relaxed text-base md:text-xl max-w-3xl">
             <p>
@@ -129,7 +127,7 @@ export default function AboutPage() {
       <section data-motion-section className="editorial-section py-28 md:py-36 px-6 md:px-12 border-b border-zinc-200">
         <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12">
           <div className="lg:col-span-4">
-            <h2 className="sheet-tag sheet-tag--heading"><span className="sheet-header__number">{detail(2, SHEETS.about)}</span><span className="sheet-tag__title">What I Do</span></h2>
+            <h2 className="sheet-tag sheet-tag--heading"><span className="sheet-tag__title">What I Do</span></h2>
           </div>
           <div className="lg:col-span-8">
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -150,7 +148,7 @@ export default function AboutPage() {
       <section data-motion-section className="editorial-section editorial-section--bone py-28 md:py-36 px-6 md:px-12 border-b border-zinc-200">
         <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12">
           <div className="lg:col-span-4">
-            <h2 className="sheet-tag sheet-tag--heading"><span className="sheet-header__number">{detail(3, SHEETS.about)}</span><span className="sheet-tag__title">Experience</span></h2>
+            <h2 className="sheet-tag sheet-tag--heading"><span className="sheet-tag__title">Experience</span></h2>
           </div>
           <div className="lg:col-span-8 divide-y divide-zinc-100">
             {career.map((item, i) => (
@@ -173,7 +171,7 @@ export default function AboutPage() {
       <section data-motion-section className="editorial-section py-28 md:py-36 px-6 md:px-12 border-b border-zinc-200">
         <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12">
           <div className="lg:col-span-4">
-            <h2 className="sheet-tag sheet-tag--heading"><span className="sheet-header__number">{detail(4, SHEETS.about)}</span><span className="sheet-tag__title">Education</span></h2>
+            <h2 className="sheet-tag sheet-tag--heading"><span className="sheet-tag__title">Education</span></h2>
           </div>
           <div className="lg:col-span-8 divide-y divide-zinc-100">
             {education.map((item, i) => (
@@ -192,7 +190,6 @@ export default function AboutPage() {
       {/* CTA */}
       <section data-motion-section className="editorial-section--ink py-32 md:py-44 px-6 md:px-12 bg-black text-white">
         <div className="max-w-7xl mx-auto">
-          <SheetTag sheet={detail(5, SHEETS.about)} label="Detail" tone="ink" />
           <h2 className="section-title font-display text-5xl md:text-7xl font-light tracking-tight max-w-3xl mb-14 leading-[.95]">
             Have a project in mind? Let's talk it through.
           </h2>

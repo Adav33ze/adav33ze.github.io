@@ -1,7 +1,7 @@
 import Link from 'next/link'
 import NavBar from '../components/NavBar'
 import SheetHeader from '../components/SheetHeader'
-import { SHEETS, pad2, postNote } from '../../lib/sheets'
+import { pad2, postNote } from '../../lib/sheets'
 import blogData from '../../data/blog.json'
 import { pageMetadata } from '../../lib/seo'
 
@@ -35,7 +35,6 @@ export default function BlogPage() {
             Writing on Space & Construction
           </h1>
           <SheetHeader
-            sheet={SHEETS.journal}
             title="Journal"
             titleAs="div"
             className="page-sheet"

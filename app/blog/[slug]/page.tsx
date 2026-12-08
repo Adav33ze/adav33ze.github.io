@@ -5,7 +5,7 @@ import ReactMarkdown from 'react-markdown'
 import { notFound } from 'next/navigation'
 import StructuredData from '../../components/StructuredData'
 import SheetHeader from '../../components/SheetHeader'
-import { SHEETS, postNote } from '../../../lib/sheets'
+import { postNote } from '../../../lib/sheets'
 import { pageMetadata, canonicalUrl, siteUrl, breadcrumbs } from '../../../lib/seo'
 
 interface PageProps {
@@ -76,7 +76,6 @@ export default async function BlogPostPage({ params }: PageProps) {
             {post.title}
           </h1>
           <SheetHeader
-            sheet={SHEETS.journal}
             title={postNote(postIndex, sortedPosts.length)}
             titleAs="div"
             className="page-sheet"

@@ -9,7 +9,6 @@ export type FeaturedProject = {
   category: string
   location: string
   description?: string
-  sheet: string
   alt: string
   image: { src: string; srcSet?: string; width?: number; height?: number }
 }
@@ -72,10 +71,6 @@ export default function FeaturedProjects({ projects, count = 4 }: { projects: Fe
               )}
             </div>
             <span className="home-project-card__action" aria-hidden="true">
-              <span className="home-project-card__drg">
-                <span className="sheet-header__label">Sheet</span>
-                <span>{project.sheet}</span>
-              </span>
               <svg viewBox="0 0 24 24" fill="none">
                 <path d="M5 19 19 5M8 5h11v11" />
               </svg>
